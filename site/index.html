@@ -609,7 +609,7 @@ input[type=range]{accent-color:#4FA3FF}
 <span>③ <b>점검</b> · 분기 마지막 날 한 번만. 그 사이에는 숫자를 고치지 않기.</span>
 <span>④ <b>종료</b> · 1년 뒤 비교 기준보다 10%p 이상 뒤처지면 그 실험은 접고 돈은 코어로.</span>
 <span>⑤ <b>보충 금지</b> · 손실 난 실험에 본계좌 돈을 더 넣지 않기.</span>
-<span style="font-size: 11px; color: #9C92BC">비교 기준 수익률은 앱에 들어 있는 달러 가격(배당 제외)으로 계산해요. 시세는 ⚙ 설정 → 🔄 시세 업데이트로 최신화돼요.</span>
+<span style="font-size: 11px; color: #9C92BC">비교 기준 수익률은 앱에 들어 있는 달러 가격(배당 제외)으로 계산해요. 시세는 오른쪽 위 🔄 동기화로 최신화돼요.</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{labGoQuant}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid #7FD1C1; background: transparent; color: #7FD1C1; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">📐 퀀트 기초 ▶</button><button type="button" onClick="{{labGoImb}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid #C49BFF; background: transparent; color: #C49BFF; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">🤖 무한매수법 기록장 ▶</button><button type="button" onClick="{{labGoShop}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid #F3CF85; background: transparent; color: #F3CF85; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">월말 정비소 ▶</button></div>
 </div>
 </sc-if>
@@ -3946,7 +3946,7 @@ class Component extends DCLogic {
       vlErpV: erp != null ? (erp >= 0 ? '+' : '') + erp.toFixed(2) + '%p' : '', vlErpC: erp == null ? N : erp < 0.5 ? R : erp < 2 ? Y : G,
       vlErpCalc: erp != null ? '이익수익률(1 ÷ CAPE ' + capeNow.toFixed(1) + ') ' + (100 / capeNow).toFixed(2) + '%  −  10년 실질금리 ' + M.tips.v.toFixed(2) + '%' : '',
       vlErpNote: erp == null ? '' : erp < 0 ? '마이너스예요. 물가를 뺀 국채 금리가 주식의 이익수익률보다 높아서, 숫자로만 보면 주식이 위험을 지는 대가를 주지 못하는 구간이에요.' : erp < 0.5 ? '거의 0이에요. 주식을 들고 있는 추가 보상이 아주 얇은 구간이에요.' : erp < 2 ? '얇은 편이에요. 주식이 채권보다 확실히 낫다고 하기 어려운 구간이에요.' : '보통 이상이에요. 주식이 채권보다 매력적인 쪽이에요.',
-      mcShow: on && curTab === 'sum', mcHas: has, mcNone: !has, mcRows: rows, mcBtn: this.state.pxSyncing ? '⏳ 받는 중…' : '🔄 지표 · 시세 동기화',
+      mcShow: on && curTab === 'sum', mcHas: has, mcNone: !has, mcRows: rows, mcBtn: this.state.pxSyncing ? '⏳ 받는 중…' : '🔄 전부 동기화',
       mcAsof: at ? (at.getMonth() + 1) + '/' + at.getDate() + ' ' + String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0') + ' 기준' : '',
       mcHintOn: !!key, mcHint: key ? '지표로만 보면 달리오 4계절의 "' + SEA[key] + '"에 가까워요. 실업률 추세로 성장을, CPI 추세로 물가를 읽었어요. 최종 판단은 매미님이!' : '',
       mcPickLabel: same ? '✓ 달리오 탭에 반영돼 있어요' : '달리오 탭에 이 계절로 반영', mcPick: () => { if (!key) return; this.sfx('click'); this.cycSet({ growth: growth, infl: infl }); }
@@ -4096,7 +4096,10 @@ class Component extends DCLogic {
       const cols = {}, dates = {}, miss = [];
       // 앱 내장 장기 데이터(1993~, 배당 포함): SPY · QQQ · 원달러 환율
       if (D && D.d) { D.d.forEach((d, j) => { const k = ymd(d); dates[k] = 1; ['SPY', 'QQQ'].forEach((t) => { if (tk.indexOf(t) >= 0 && D[t.toLowerCase()][j] != null) (cols[t] = cols[t] || {})[k] = D[t.toLowerCase()][j]; }); if (D.fx[j] != null) (cols.USDKRW = cols.USDKRW || {})[k] = D.fx[j]; }); }
-      net.forEach((t, j) => { const txt = out[j]; if (!txt) { miss.push(t); return; } const L = txt.trim().split(/\r?\n/).slice(1); if (!L.length) { miss.push(t); return; } const m = cols[t] = {}; L.forEach((ln) => { const c = ln.split(','); const v = parseFloat(c[1]); if (c[0] && v > 0) { m[c[0]] = v; dates[c[0]] = 1; } }); });
+      // 나스닥에 배당 기록이 없거나 못 받은 종목은, 앱에 내장된 배당 포함 가격(2013~)이 있으면 그걸로
+      const CM = this.comp, fromComp = (t) => { if (!CM || !CM[t] || !D) return false; const m = cols[t] = {}; CM[t].forEach((v, k) => { const d = D.d[CM.i0 + k]; if (d != null && v != null) { m[ymd(d)] = v; dates[ymd(d)] = 1; } }); return true; };
+      net.forEach((t, j) => { if ((!out[j] || noDiv.indexOf(t) >= 0) && fromComp(t)) { out[j] = null; const q = noDiv.indexOf(t); if (q >= 0) noDiv.splice(q, 1); } });
+      net.forEach((t, j) => { const txt = out[j]; if (txt === null) return; if (!txt) { miss.push(t); return; } const L = txt.trim().split(/\r?\n/).slice(1); if (!L.length) { miss.push(t); return; } const m = cols[t] = {}; L.forEach((ln) => { const c = ln.split(','); const v = parseFloat(c[1]); if (c[0] && v > 0) { m[c[0]] = v; dates[c[0]] = 1; } }); });
       const names = tk.filter((t) => cols[t]).concat(cols.USDKRW ? ['USDKRW'] : []);
       const last = {}, lines = ['Date,' + names.join(',')];
       Object.keys(dates).sort().forEach((d) => { lines.push(d + ',' + names.map((h) => { const v = cols[h][d]; if (v != null) last[h] = v; return last[h] == null ? '' : +(+last[h]).toFixed(4); }).join(',')); });
