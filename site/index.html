@@ -213,17 +213,19 @@ input[type=range]{accent-color:#4FA3FF}
 <h1 style="margin: 0; font-size: 22px; font-weight: 800">⚙ 설정</h1>
 <div style="display: flex; flex-direction: column; gap: 2px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px"><span style="font-size: 16px; font-weight: 800; padding-bottom: 6px">소리</span><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 14px; font-weight: 700">효과음 · 배경음악</span><div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{setSoundSeg}}" as="sg" hint-placeholder-count="2"><button type="button" onClick="{{sg.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4E74; background: {{sg.bg}}; color: {{sg.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{sg.name}}</button></sc-for></div></div></div>
 <div style="display: flex; flex-direction: column; gap: 2px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px"><span style="font-size: 16px; font-weight: 800; padding-bottom: 6px">대시보드 기본값</span><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 14px; font-weight: 700">기본 통화</span><div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{setCur}}" as="sg" hint-placeholder-count="2"><button type="button" onClick="{{sg.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4E74; background: {{sg.bg}}; color: {{sg.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{sg.name}}</button></sc-for></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 14px; font-weight: 700">처음 여는 기간</span><div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{setPer}}" as="sg" hint-placeholder-count="2"><button type="button" onClick="{{sg.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4E74; background: {{sg.bg}}; color: {{sg.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{sg.name}}</button></sc-for></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 14px; font-weight: 700">가로축</span><div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{setAxis}}" as="sg" hint-placeholder-count="2"><button type="button" onClick="{{sg.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4E74; background: {{sg.bg}}; color: {{sg.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{sg.name}}</button></sc-for></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 14px; font-weight: 700">처음 표시할 종목</span><div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{setShow}}" as="sg" hint-placeholder-count="2"><button type="button" onClick="{{sg.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4E74; background: {{sg.bg}}; color: {{sg.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{sg.name}}</button></sc-for></div></div><sc-if value="{{setShowCustom}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; padding: 4px 0 8px"><span style="font-size: 12px; color: #9AA8BF">SPY는 항상 보여요. 함께 보여 줄 종목을 고르세요.</span><div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{setShowChips}}" as="sc" hint-placeholder-count="5"><button type="button" onClick="{{sc.pick}}" style="min-height: 32px; padding: 0 10px; border-radius: 16px; border: 1px solid #C49BFF; background: {{sc.bg}}; color: {{sc.fg}}; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{sc.mark}}{{sc.name}}</button></sc-for></div></div></sc-if><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 14px; font-weight: 700">시작 비중 (가이드형)</span><div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{setPreset}}" as="sg" hint-placeholder-count="5"><button type="button" onClick="{{sg.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4E74; background: {{sg.bg}}; color: {{sg.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{sg.name}}</button></sc-for></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 14px; font-weight: 700">총 투자금액 (만원)</span><input type="text" inputmode="decimal" aria-label="총 투자금액 초기값 (만원)" value="{{setTotal}}" onChange="{{setOnTotal}}" placeholder="예: 100000" style="width: 140px; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #3A4E74; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 15px; text-align: right"></input></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 14px; font-weight: 700">FIRE 계산기 현재 자산 (만원)</span><input type="text" inputmode="decimal" aria-label="FIRE 현재 자산 초기값 (만원)" value="{{setFire}}" onChange="{{setOnFire}}" placeholder="예: 100000" style="width: 140px; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #3A4E74; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 15px; text-align: right"></input></div><span style="font-size: 11px; color: #8393AE; padding-top: 6px">고르거나 입력하면 바로 적용되고, 다음에 앱을 열 때도 이 값으로 시작해요. 시작 비중을 '마지막 적용'으로 두면 대시보드에서 마지막으로 적용한 비중이 유지돼요.</span></div>
-<div style="display: flex; flex-direction: column; gap: 2px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px"><span style="font-size: 16px; font-weight: 800; padding-bottom: 6px">데이터</span><div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 13px; color: #9AA8BF">내장 시세</span><span style="font-size: 13px; font-weight: 700; color: #C3CDDD; text-align: right">{{setDataBuilt}}</span></div><div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 13px; color: #9AA8BF">Alpha Vantage</span><span style="font-size: 13px; font-weight: 700; color: {{setAvC}}; text-align: right">{{setDataAv}}</span></div><div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 13px; color: #9AA8BF">백테스팅 주가 파일</span><span style="font-size: 13px; font-weight: 700; color: #C3CDDD; text-align: right">{{setDataPh}}</span></div><div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 13px; color: #9AA8BF">저장</span><span style="font-size: 13px; font-weight: 700; color: {{setSaveC}}; text-align: right">{{setSaveSt}}</span></div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px"><span style="font-size: 16px; font-weight: 800">🔄 시세 업데이트</span>
+<div style="display: flex; flex-direction: column; gap: 2px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px"><span style="font-size: 16px; font-weight: 800; padding-bottom: 6px">데이터</span><div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 13px; color: #9AA8BF">내장 시세</span><span style="font-size: 13px; font-weight: 700; color: #C3CDDD; text-align: right">{{setDataBuilt}}</span></div><div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 13px; color: #9AA8BF">Alpha Vantage</span><span style="font-size: 13px; font-weight: 700; color: {{setAvC}}; text-align: right">{{setDataAv}}</span></div><div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 13px; color: #9AA8BF">백테스팅 데이터</span><span style="font-size: 13px; font-weight: 700; color: #C3CDDD; text-align: right">{{setDataPh}}</span></div><div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #1E2A44"><span style="font-size: 13px; color: #9AA8BF">저장</span><span style="font-size: 13px; font-weight: 700; color: {{setSaveC}}; text-align: right">{{setSaveSt}}</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px"><span style="font-size: 16px; font-weight: 800">🔄 동기화 · 버튼 하나로 전부</span>
 <sc-if value="{{pxSyncOn}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 8px; background: #0E1729; border: 2px solid #FFE58A; border-radius: 12px; padding: 12px">
-<span style="font-size: 15px; font-weight: 800; color: #FFE58A">⚡ 원터치 시세 동기화</span>
-<span style="font-size: 12px; color: #C3CDDD; line-height: 1.6">버튼 하나로 보유 종목 · 텐배거 리그 · 대가의 판정 · 대시보드 그래프 · 백테스팅을 오늘 가격까지 한 번에 바꿔요. 장중에는 지금 가격(지연 시세)이 들어가요. 앱을 열 때도 1시간이 지났으면 자동으로 받아요.</span>
+<span style="font-size: 15px; font-weight: 800; color: #FFE58A">⚡ 오른쪽 위 🔄 버튼과 같은 버튼</span>
+<span style="font-size: 12px; color: #C3CDDD; line-height: 1.6">한 번 누르면 아래 세 가지가 같이 바뀌어요. 앱을 열 때도 1시간이 지났으면 알아서 받아요.<br>① <b style="color: #F4F7FB">오늘 시세</b> · 정비소 보유 종목 · 텐배거 리그 · 대가의 판정 · 대시보드 그래프 (장중엔 지연 시세)<br>② <b style="color: #F4F7FB">경제지표</b> · 금리 · 물가 · 실업률 · VIX · 버핏지수 · 실질금리 (시장 사이클)<br>③ <b style="color: #F4F7FB">백테스팅 데이터</b> · 정비소 보유 종목의 최근 10년 시세 (하루 한 번, 종목이 바뀌면 바로)</span>
 <button type="button" onClick="{{pxSyncGo}}" style="align-self: flex-start; min-height: 46px; padding: 0 20px; border-radius: 12px; border: 0; background: #FFE58A; color: #0E1729; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{pxSyncLabel}}</button>
 <sc-if value="{{pxSyncHas}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #8FD3B0">{{pxSyncMsg}}</span></sc-if>
-<span style="font-size: 11px; color: #8393AE">마지막 동기화: {{pxSyncLast}}</span>
+<span style="font-size: 11px; color: #8393AE; line-height: 1.5">마지막 동기화: {{pxSyncLast}} · 백테스팅 데이터: {{btAutoTxt}}</span>
 </div>
 </sc-if>
+<button type="button" onClick="{{pxAltToggle}}" style="align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #3A4E74; background: transparent; color: #C3CDDD; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{pxAltLabel}}</button>
+<sc-if value="{{pxAltOpen}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 8px; background: #0E1729; border: 2px solid #8FD3B0; border-radius: 12px; padding: 12px">
 <span style="font-size: 14px; font-weight: 800; color: #8FD3B0">📈 시세 파일 올리기 (맥북 · 예비용)</span>
 <span style="font-size: 12px; color: #C3CDDD; line-height: 1.7">① 아래 <b>'종목 목록 받기'</b>로 hmm-tickers.csv를 다운로드 폴더에 저장 (보유 종목 · 텐배거 리그 · 대가의 판정 관심 종목이 다 들어가요. 종목을 바꿨을 때만 다시 받으면 돼요)<br>② 맥북 터미널에서 <b style="font-family: 'IBM Plex Mono', monospace">cd ~/Downloads && python3 update_prices.py</b><br>③ 다운로드 폴더에 생긴 <b>price-history.csv</b>를 아래에서 올리기</span>
@@ -246,6 +248,7 @@ input[type=range]{accent-color:#4FA3FF}
 <sc-if value="{{fvTokOff}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><input type="password" autocomplete="off" aria-label="핀비즈 API 토큰" value="{{fvTokIn}}" onChange="{{onFvTokIn}}" placeholder="핀비즈 API 토큰 (선택)" style="flex: 1 1 180px; min-height: 38px; padding: 0 10px; border-radius: 8px; border: 1px solid #2C3B58; background: #16223A; color: #E8EDF5; font: inherit; font-size: 16px"></input><button type="button" onClick="{{fvTokSave}}" style="min-height: 38px; padding: 0 12px; border-radius: 8px; border: 0; background: #7FB8FF; color: #0E1729; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">이 기기에 저장</button></div></sc-if>
 <span style="font-size: 11px; color: #8393AE; line-height: 1.6">토큰은 이 기기 브라우저에만 저장되고, 계정 저장·백업 코드에는 들어가지 않아요. 토큰이 없으면 elite.finviz.com에 로그인된 브라우저에서 받아져요. 한국 종목(KOFR)은 정비소에서 직접 입력해요.</span>
 </div>
+</sc-if>
 
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px"><span style="font-size: 16px; font-weight: 800">📂 파일 주고받기</span><span style="font-size: 12px; color: #9AA8BF; line-height: 1.5">엑셀 · CSV로 내려받고, 고쳐서 다시 올리는 곳을 한데 모았어요. 열 순서가 달라도 머리글 이름으로 읽어요.</span>
@@ -370,7 +373,7 @@ input[type=range]{accent-color:#4FA3FF}
 <sc-if value="{{mcHas}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{mcRows}}" as="mr" hint-placeholder-count="10"><div style="display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 7px 0; border-top: 1px solid #1E2A44"><span style="font-size: 13px; font-weight: 700">{{mr.n}}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; text-align: right">{{mr.v}}</span><span style="font-size: 11px; color: {{mr.c}}">{{mr.note}}</span><span style="font-size: 11px; color: #9AA8BF; text-align: right">{{mr.ch}}</span></div></sc-for>
 <sc-if value="{{mcHintOn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: flex-start; background: #FFFDF6; color: #1B2A44; border: 3px solid #1B2A44; border-radius: 12px; padding: 8px 10px; box-shadow: 3px 3px 0 #1B2A44"><img src="{{__a_feaf2288d6770e7df3dad2a29278ff40}}" alt="" style="width: 32px; height: 32px; border-radius: 50%"></img><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; line-height: 1.5">{{mcHint}}</span><button type="button" onClick="{{mcPick}}" style="align-self: flex-start; min-height: 32px; padding: 0 12px; border-radius: 8px; border: 2px solid #1B2A44; background: #FFE58A; color: #1B2A44; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{mcPickLabel}}</button></div></div></sc-if>
-<span style="font-size: 11px; color: #8393AE; line-height: 1.5">{{mcAsof}} · 출처: 미 재무부(국채 금리), FRED(미 연준 통계), CBOE(VIX), multpl(CAPE). 변화는 약 3개월 전 대비. 판단의 참고 자료일 뿐 투자 권유가 아니에요.</span>
+<span style="font-size: 11px; color: #8393AE; line-height: 1.5">{{mcAsof}} · 출처: 미 재무부(국채 금리), FRED(미 연준 통계 · 버핏지수 · 실질금리), CBOE(VIX). 위험프리미엄은 시장 사이클의 CAPE 값으로 계산. 변화는 약 3개월 전 대비. 판단의 참고 자료일 뿐 투자 권유가 아니에요.</span>
 </sc-if>
 <sc-if value="{{mcNone}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #C3CDDD">위 버튼을 누르면 금리 · 물가 · 실업률 · 신용 스프레드 · VIX · CAPE를 받아와요.</span></sc-if>
 </div>
@@ -502,6 +505,27 @@ input[type=range]{accent-color:#4FA3FF}
 </div>
 <span style="font-size: 11px; color: #8393AE; line-height: 1.6">참고: 2026년 8월 CAPE는 약 41.2로 1,700여 개 월간 기록 중 상위 1% 수준이었어요. 기록 최고는 1999년 12월 44.2, 1929년 고점은 32.6, 장기 중간값은 약 17. 최신 값은 multpl.com이나 실러 교수 홈페이지에서 확인해 넣어 주세요. CAPE가 높아도 몇 년씩 더 오를 수 있어서 타이밍 도구로는 약해요.</span>
 </div>
+<div style="display: flex; flex-direction: column; gap: 10px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px">
+<span style="font-size: 16px; font-weight: 800">버핏지수 · 주식위험프리미엄</span>
+<span style="font-size: 12px; color: #C3CDDD; line-height: 1.6">CAPE는 "이익에 비해 비싼가"를 보는 지표예요. 여기에 두 가지를 더 봐요. <b style="color: #F4F7FB">버핏지수</b>는 "나라 경제(GDP)에 비해 주식 전체 값이 얼마나 큰가", <b style="color: #F4F7FB">주식위험프리미엄</b>은 "안전한 국채 대신 주식을 들고 있는 대가가 얼마나 남았나"예요. 🔄 동기화 때 같이 받아요.</span>
+<sc-if value="{{vlBfHas}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px; background: #0E1729; border-radius: 12px; padding: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap"><b style="font-size: 14px">📏 버핏지수 (주식 시가총액 ÷ GDP)</b><b style="font-size: 22px; color: {{vlBfC}}; font-family: 'IBM Plex Mono', monospace">{{vlBfV}}</b></div>
+<div style="position: relative; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #8FD3B0 0%, #C3CDDD 50%, #F3CF85 75%, #FF9B7A 90%, #E05A5A 100%)"><div style="position: absolute; top: -4px; left: {{vlBfL}}; width: 6px; height: 20px; margin-left: -3px; border-radius: 3px; background: #F4F7FB; box-shadow: 0 0 0 2px #0E1729"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 10px; color: #9AA8BF"><span>1951년 이후 최저</span><span>중간</span><span>최고</span></div>
+<span style="font-size: 12px; color: #C3CDDD; line-height: 1.6">{{vlBfNote}}</span>
+</div>
+</sc-if>
+<sc-if value="{{vlErpHas}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px; background: #0E1729; border-radius: 12px; padding: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap"><b style="font-size: 14px">⚖️ 주식위험프리미엄 (실러 방식)</b><b style="font-size: 22px; color: {{vlErpC}}; font-family: 'IBM Plex Mono', monospace">{{vlErpV}}</b></div>
+<span style="font-size: 12px; color: #C3CDDD; line-height: 1.6">{{vlErpCalc}}</span>
+<span style="font-size: 12px; color: #E8EDF5; line-height: 1.6"><b>{{vlErpNote}}</b></span>
+</div>
+</sc-if>
+<sc-if value="{{vlNone}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #9AA8BF">오른쪽 위 🔄를 누르면 버핏지수와 10년 실질금리를 받아 와요.</span></sc-if>
+<span style="font-size: 11px; color: #8393AE; line-height: 1.6">버핏지수 출처: FRED · 미 연준 자금순환표(Z.1)의 비금융 기업 주식 시가총액 ÷ 명목 GDP (분기, 1951년~). 가장 최근 분기 말 이후는 S&amp;P 500 등락으로 오늘 값을 추정해요. 해외 매출이 큰 기업이 늘어서 예전보다 높게 나오는 경향이 있어요. 주식위험프리미엄은 위 CAPE 값과 FRED의 10년 물가연동국채(TIPS) 금리로 계산해요. 셋 다 "비싸다·싸다"를 재는 온도계이지, 언제 떨어질지 알려 주는 시계는 아니에요.</span>
+</div>
 </sc-if>
 </section>
 </sc-if>
@@ -585,7 +609,7 @@ input[type=range]{accent-color:#4FA3FF}
 <span>③ <b>점검</b> · 분기 마지막 날 한 번만. 그 사이에는 숫자를 고치지 않기.</span>
 <span>④ <b>종료</b> · 1년 뒤 비교 기준보다 10%p 이상 뒤처지면 그 실험은 접고 돈은 코어로.</span>
 <span>⑤ <b>보충 금지</b> · 손실 난 실험에 본계좌 돈을 더 넣지 않기.</span>
-<span style="font-size: 11px; color: #9C92BC">비교 기준 수익률은 앱에 들어 있는 달러 가격(배당 제외)으로 계산해요. 시세는 ⚙ 설정 → 🔄 시세 업데이트로 최신화돼요.</span>
+<span style="font-size: 11px; color: #9C92BC">비교 기준 수익률은 앱에 들어 있는 달러 가격(배당 제외)으로 계산해요. 시세는 오른쪽 위 🔄 동기화로 최신화돼요.</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{labGoQuant}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid #7FD1C1; background: transparent; color: #7FD1C1; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">📐 퀀트 기초 ▶</button><button type="button" onClick="{{labGoImb}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid #C49BFF; background: transparent; color: #C49BFF; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">🤖 무한매수법 기록장 ▶</button><button type="button" onClick="{{labGoShop}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid #F3CF85; background: transparent; color: #F3CF85; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">월말 정비소 ▶</button></div>
 </div>
 </sc-if>
@@ -1029,11 +1053,11 @@ input[type=range]{accent-color:#4FA3FF}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; background: #1B1830; border: 1px solid #5B4A80; border-radius: 16px; padding: 14px">
 <button type="button" onClick="{{btToggle}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0; border: 0; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer; text-align: left"><span style="font-size: 16px; font-weight: 800">🔁 내 계좌 그대로 되돌려 보기 <span style="font-size: 13px; color: #C49BFF">(백테스팅)</span></span><span style="font-size: 12px; color: #C49BFF">열기 / 닫기</span></button>
-<span style="font-size: 12px; color: #9AA8BF; line-height: 1.5">지금 보유 비중 그대로 과거를 달렸다면 어땠을까? 맥북에서 돌린 price-history.csv를 올리면 계산합니다.</span>
+<span style="font-size: 12px; color: #9AA8BF; line-height: 1.5">지금 보유 비중 그대로 과거를 달렸다면 어땠을까? 🔄 동기화 때 보유 종목의 10년 시세를 알아서 받아 와요. 파일 올릴 필요 없어요.</span>
 <sc-if value="{{btOpen}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
-<button type="button" onClick="{{goSet}}" style="min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #C49BFF; background: transparent; color: #C49BFF; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">⚙ 설정에서 주가 파일 올리기</button>
-<sc-if value="{{btHas}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8FD3B0">✓ {{btFileName}}</span></sc-if>
+<button type="button" onClick="{{btGo}}" style="min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #C49BFF; background: transparent; color: #C49BFF; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{btGoLabel}}</button>
+<sc-if value="{{btHas}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8FD3B0">✓ {{btFileShow}}</span></sc-if>
 </div>
 <sc-if value="{{btHasErr}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #FF9B7A">{{btErr}}</span></sc-if>
 <sc-if value="{{btHas}}" hint-placeholder-val="{{ false }}">
@@ -1056,7 +1080,7 @@ input[type=range]{accent-color:#4FA3FF}
 <span style="font-size: 11px; color: #8393AE; line-height: 1.5">{{btNote}} '목표 비중으로 맞췄다면'은 같은 종목을 바퀴별 목표 비중(대시보드 연결)으로 다시 나눈 결과예요. 과거 결과가 미래를 보장하지 않습니다.</span>
 </sc-if>
 </sc-if>
-<sc-if value="{{btNone}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #9AA8BF; line-height: 1.6">맥북 터미널에서 <b>python3 update_prices.py</b>를 실행하면 다운로드 폴더에 price-history.csv가 생겨요. 그 파일을 ⚙ 설정 → 🔄 시세 업데이트에서 올려 주세요.</span></sc-if>
+<sc-if value="{{btNone}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #C3CDDD; line-height: 1.6">위 버튼을 누르면 보유 종목의 최근 10년 시세(배당 포함)를 받아 바로 계산해요. 오른쪽 위 🔄 동기화를 누를 때도 같이 받아져요.</span></sc-if>
 </sc-if>
 </div>
 <span style="font-size: 12px; color: #9AA8BF">🔄 시세 업데이트 · 💾 파일 주고받기 · 백업 코드 · 초기화는 오른쪽 위 ⚙ 설정에서 할 수 있어요.</span>
@@ -2407,7 +2431,7 @@ class Component extends DCLogic {
     let mb = 0; while (mb < L && (prevY[mb] < 0 || d[prevY[mb]] < 19990310)) mb++;
     this.marketMin = mb;
     this.speedOpts = [{ name: '0.5배', v: 0.5 }, { name: '1배', v: 1 }, { name: '2배', v: 2 }, { name: '4배', v: 4 }];
-    this.state = { tab: 0, idx: 99999, playing: false, speed: 1, tour: { on: false, k: 0 }, navSub: false, titleSub: false, xAxis: 'dd', sound: false, sleep: { preset: 'rain', mins: 30, on: false, left: 0, endAt: 0 }, page: 'title', life: { status: 'ready', paused: false, speed: 1, auto: false, tick: 0 }, game: { view: 'hub', era: 'covid', status: 'ready', result: null, best: 0 }, tut: { view: 'map', course: 0, step: 0, picks: {}, done: {}, best: {} }, mode: 'account', cur: 'usd', cam: false, ddLimit: 25, fire: { asset: '100000', spend: '400', save: '0', ret: '6', infl: '2.5', wr: '4' }, custom: { from: 20200102, to: 99999999 }, dcaAmt: 100, dcaEdit: null, show: { QQQ: false, '사륜구동': false, TQQQ: false, SOXL: false, KOSPI200: false }, applied: Object.assign({}, this.presets[0].w), preset: 'A', form: { total: 100000, wt: Object.assign({}, this.presets[0].w) }, edit: null };
+    this.state = { tab: 0, idx: 99999, playing: false, speed: 1, tour: { on: false, k: 0 }, navSub: false, titleSub: false, xAxis: 'dd', sound: false, sleep: { preset: 'rain', mins: 30, on: false, left: 0, endAt: 0 }, page: 'title', life: { status: 'ready', paused: false, speed: 1, auto: false, tick: 0 }, game: { view: 'hub', era: 'covid', status: 'ready', result: null, best: 0 }, tut: { view: 'map', course: 0, step: 0, picks: {}, done: {}, best: {} }, mode: 'account', cur: 'usd', cam: false, ddLimit: 25, fire: { asset: '100000', spend: '400', save: '0', ret: '6', infl: '2.5', wr: '4' }, custom: { from: 20200102, to: 99999999 }, dcaAmt: 100, dcaEdit: null, show: { QQQ: false, '사륜구동': false, TQQQ: false, SOXL: false, KOSPI200: false, '내 계좌': true }, applied: Object.assign({}, this.presets[0].w), preset: 'A', form: { total: 100000, wt: Object.assign({}, this.presets[0].w) }, edit: null };
     this.timer = null;
     const Q = { TL: '잃고 아픔', TR: '벌었지만 아픔', BL: '잃었지만 얕음', BR: '목표 구간' };
     this.Q = Q;
@@ -3903,6 +3927,11 @@ class Component extends DCLogic {
     add('sahm', '삼의 법칙 (침체 신호)', '', (o) => o.v >= 0.5 ? '0.5 이상 · 침체 신호 켜짐' : o.v >= 0.3 ? '0.3 이상 · 주의' : '꺼짐', (o) => (o.v >= 0.5 ? R : o.v >= 0.3 ? Y : G));
     add('hy', '하이일드 스프레드', '%p', (o) => o.v < 3 ? '아주 좁음 · 신용 느슨 (막스: 탐욕 쪽)' : o.v < 5 ? '보통' : '넓음 · 신용 긴장 (공포 쪽)', (o) => (o.v < 3 ? Y : o.v < 5 ? G : R));
     add('vix', 'VIX 공포지수', '', (o) => o.v < 15 ? '아주 평온 · 방심 주의' : o.v < 25 ? '보통' : o.v < 35 ? '불안' : '공포 · 패닉', (o) => (o.v < 15 ? Y : o.v < 25 ? G : R));
+    add('tips', '10년 실질금리 (TIPS)', '%', (o) => o.v >= 2 ? '2% 이상 · 채권도 꽤 매력적' : o.v >= 1 ? '보통' : '낮음', (o) => (o.v >= 2 ? Y : G));
+    const BF = M.buffett, capeNow = (() => { this.cycLoad(); const c = parseFloat((this.state.cyc || {}).cape); return isFinite(c) && c > 0 ? c : (M.cape ? M.cape.v : null); })();
+    if (BF) rows.push({ n: '버핏지수 (시총 ÷ GDP)', v: BF.v.toFixed(0) + '%', ch: BF.p12 != null ? (BF.v > BF.p12 ? '▲ ' : '▼ ') + '1년 전 ' + BF.p12.toFixed(0) + '%' : '', note: '1951년 이후 상위 ' + Math.max(0.1, (1 - BF.rank) * 100).toFixed(1) + '% · 평균 ' + BF.avg.toFixed(0) + '%', c: BF.rank >= 0.9 ? R : BF.rank >= 0.7 ? Y : G });
+    const erp = capeNow && M.tips ? 100 / capeNow - M.tips.v : null;
+    if (erp != null) rows.push({ n: '주식위험프리미엄 (1/CAPE − 실질금리)', v: (erp >= 0 ? '+' : '') + erp.toFixed(2) + '%p', ch: '', note: erp < 0.5 ? '거의 0 이하 · 주식의 추가 보상이 얇음' : erp < 2 ? '얇은 편' : '보통 이상', c: erp < 0.5 ? R : erp < 2 ? Y : G });
     if (M.cape) rows.push({ n: '실러 CAPE', v: M.cape.v.toFixed(1) + '배', ch: '', note: M.cape.v >= 30 ? '역사적으로 비싼 구간 (평균 약 17)' : M.cape.v >= 25 ? '비쌈' : '보통 이하', c: M.cape.v >= 30 ? R : M.cape.v >= 25 ? Y : G });
     let growth = '', infl = '';
     if (M.unrate && M.unrate.p3 != null) growth = (M.unrate.v - M.unrate.p3 >= 0.2 || (M.sahm && M.sahm.v >= 0.3)) ? 'down' : 'up';
@@ -3911,7 +3940,13 @@ class Component extends DCLogic {
     const S = this.state.cyc || {}, same = key && S.growth === growth && S.infl === infl;
     const at = J && J.asof ? new Date(J.asof) : null;
     return {
-      mcShow: on && curTab === 'sum', mcHas: has, mcNone: !has, mcRows: rows, mcBtn: this.state.pxSyncing ? '⏳ 받는 중…' : '🔄 지표 · 시세 동기화',
+      vlBfHas: !!BF, vlErpHas: erp != null, vlNone: !BF && erp == null,
+      vlBfV: BF ? BF.v.toFixed(0) + '%' : '', vlBfC: BF ? (BF.rank >= 0.9 ? R : BF.rank >= 0.7 ? Y : G) : N, vlBfL: BF ? Math.min(99, BF.rank * 100).toFixed(1) + '%' : '0%',
+      vlBfNote: BF ? (BF.est ? BF.d.replace(/-/g, '.') + ' 추정치예요 (' + BF.q.slice(0, 4) + '년 ' + (Math.floor((+BF.q.slice(5, 7) - 1) / 3) + 1) + '분기 말 공식 값 ' + BF.qv.toFixed(0) + '%에 그 뒤 S&P 500 등락을 반영). ' : BF.d.replace(/-/g, '.') + ' 기준. ') + '1951년 이후 분기 기록의 ' + (BF.rank * 100).toFixed(1) + '%가 지금보다 낮았어요. 장기 평균은 ' + BF.avg.toFixed(0) + '%, 공식 값 최고 기록은 ' + BF.hi[0].slice(0, 4) + '년 ' + BF.hi[1].toFixed(0) + '%예요.' : '',
+      vlErpV: erp != null ? (erp >= 0 ? '+' : '') + erp.toFixed(2) + '%p' : '', vlErpC: erp == null ? N : erp < 0.5 ? R : erp < 2 ? Y : G,
+      vlErpCalc: erp != null ? '이익수익률(1 ÷ CAPE ' + capeNow.toFixed(1) + ') ' + (100 / capeNow).toFixed(2) + '%  −  10년 실질금리 ' + M.tips.v.toFixed(2) + '%' : '',
+      vlErpNote: erp == null ? '' : erp < 0 ? '마이너스예요. 물가를 뺀 국채 금리가 주식의 이익수익률보다 높아서, 숫자로만 보면 주식이 위험을 지는 대가를 주지 못하는 구간이에요.' : erp < 0.5 ? '거의 0이에요. 주식을 들고 있는 추가 보상이 아주 얇은 구간이에요.' : erp < 2 ? '얇은 편이에요. 주식이 채권보다 확실히 낫다고 하기 어려운 구간이에요.' : '보통 이상이에요. 주식이 채권보다 매력적인 쪽이에요.',
+      mcShow: on && curTab === 'sum', mcHas: has, mcNone: !has, mcRows: rows, mcBtn: this.state.pxSyncing ? '⏳ 받는 중…' : '🔄 전부 동기화',
       mcAsof: at ? (at.getMonth() + 1) + '/' + at.getDate() + ' ' + String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0') + ' 기준' : '',
       mcHintOn: !!key, mcHint: key ? '지표로만 보면 달리오 4계절의 "' + SEA[key] + '"에 가까워요. 실업률 추세로 성장을, CPI 추세로 물가를 읽었어요. 최종 판단은 매미님이!' : '',
       mcPickLabel: same ? '✓ 달리오 탭에 반영돼 있어요' : '달리오 탭에 이 계절로 반영', mcPick: () => { if (!key) return; this.sfx('click'); this.cycSet({ growth: growth, infl: infl }); }
@@ -4034,12 +4069,52 @@ class Component extends DCLogic {
       const last = {}, lines = ['Date,' + cols.join(',')]; Object.keys(byDate).sort().forEach((d) => { lines.push(d + ',' + cols.map((h) => { if (byDate[d][h] != null) last[h] = byDate[d][h]; return last[h] == null ? '' : last[h]; }).join(',')); });
       return [lines.join('\n') + '\n', miss.filter(Boolean).join(',')];
     }).then(([txt, miss]) => {
+      if (this.btAutoStale()) this.setState({ pxSyncMsg: auto ? '' : '오늘 시세 완료 · 백테스팅용 보유 종목 과거 시세도 받는 중이에요…' });
+      return this.btAuto(false).then((bm) => [txt, miss, bm]);
+    }).then(([txt, miss, bm]) => {
       try { window.localStorage.setItem('hmm_px_sync', String(Date.now())); } catch (e) { }
       const msg = this.pxBuild(txt, 'live-sync.csv', { noBt: true }); if (!auto) this.sfx('coin');
-      done('✓ ' + this.pxSyncLastTxt() + ' 동기화 · ' + msg.replace(/^✓\s*/, '').replace(' · 백테스팅 반영', '') + (miss ? ' · 못 찾은 종목: ' + miss : ''));
+      done('✓ ' + this.pxSyncLastTxt() + ' 동기화 · ' + msg.replace(/^✓\s*/, '').replace(' · 백테스팅 반영', '') + (miss ? ' · 못 찾은 종목: ' + miss : '') + (bm ? ' · 백테스팅 ' + bm : ''));
     }).catch(() => done(auto ? '' : '시세 서버에 연결하지 못했어요. 잠시 후 다시 눌러 주세요. 계속 안 되면 맥북 시세 파일로 올려 주세요.'));
   }
   pxSyncAuto() { if (!this.pxSyncAvail() || window.__hmmAutoSync) return; window.__hmmAutoSync = 1; setTimeout(() => { if (Date.now() - this.pxSyncT() < 3600e3) return; this.pxSync(true); }, 1200); }
+  // ================= 백테스팅용 장기 시세: 정비소 보유 종목을 그대로 (/api/history) =================
+  btAutoTickers() { this.shopLoad(); const t = ['SPY']; (this.state.shop.rows || []).forEach((r) => { const k = String(r.t || '').trim().toUpperCase(); if (k && (parseFloat(r.q) || 0) > 0 && /^[A-Z0-9][A-Z0-9.\-]{0,9}$/.test(k) && t.indexOf(k) < 0) t.push(k); }); return t; }
+  btAutoMeta() { try { return JSON.parse(window.localStorage.getItem('hmm_ph_auto') || 'null') || {}; } catch (e) { return {}; } }
+  btAutoStale() { const M = this.btAutoMeta(), key = this.btAutoTickers().slice().sort().join(','); this.btLoad(); return !this._ph || M.key !== key || Date.now() - (M.t || 0) > 20 * 3600e3; }
+  btAuto(force) {
+    if (!this.pxSyncAvail() || this._btAutoBusy) return Promise.resolve('');
+    if (!force && !this.btAutoStale()) return Promise.resolve('');
+    this._btAutoBusy = true; this.setState({ btAutoing: true });
+    const tk = this.btAutoTickers(), D = this._D, built = { SPY: D && D.spy, QQQ: D && D.qqq };
+    const net = tk.filter((t) => !built[t]);
+    const noDiv = [], one = (t) => fetch('/api/history?s=' + encodeURIComponent(t)).then((r) => { if (!r.ok) return ''; if (r.headers.get('X-HMM-Adj') === 'price' && !/^\d{6}$|^KOFR$/.test(t)) noDiv.push(t); return r.text(); }).catch(() => '');
+    const out = new Array(net.length); let i = 0;
+    const worker = async () => { while (i < net.length) { const k = i++; out[k] = await one(net[k]); } };
+    return Promise.all([worker(), worker(), worker(), worker()]).then(() => {
+      const ymd = (d) => String(d).slice(0, 4) + '-' + String(d).slice(4, 6) + '-' + String(d).slice(6, 8);
+      const cols = {}, dates = {}, miss = [];
+      // 앱 내장 장기 데이터(1993~, 배당 포함): SPY · QQQ · 원달러 환율
+      if (D && D.d) { D.d.forEach((d, j) => { const k = ymd(d); dates[k] = 1; ['SPY', 'QQQ'].forEach((t) => { if (tk.indexOf(t) >= 0 && D[t.toLowerCase()][j] != null) (cols[t] = cols[t] || {})[k] = D[t.toLowerCase()][j]; }); if (D.fx[j] != null) (cols.USDKRW = cols.USDKRW || {})[k] = D.fx[j]; }); }
+      // 나스닥에 배당 기록이 없거나 못 받은 종목은, 앱에 내장된 배당 포함 가격(2013~)이 있으면 그걸로
+      const CM = this.comp, fromComp = (t) => { if (!CM || !CM[t] || !D) return false; const m = cols[t] = {}; CM[t].forEach((v, k) => { const d = D.d[CM.i0 + k]; if (d != null && v != null) { m[ymd(d)] = v; dates[ymd(d)] = 1; } }); return true; };
+      net.forEach((t, j) => { if ((!out[j] || noDiv.indexOf(t) >= 0) && fromComp(t)) { out[j] = null; const q = noDiv.indexOf(t); if (q >= 0) noDiv.splice(q, 1); } });
+      net.forEach((t, j) => { const txt = out[j]; if (txt === null) return; if (!txt) { miss.push(t); return; } const L = txt.trim().split(/\r?\n/).slice(1); if (!L.length) { miss.push(t); return; } const m = cols[t] = {}; L.forEach((ln) => { const c = ln.split(','); const v = parseFloat(c[1]); if (c[0] && v > 0) { m[c[0]] = v; dates[c[0]] = 1; } }); });
+      const names = tk.filter((t) => cols[t]).concat(cols.USDKRW ? ['USDKRW'] : []);
+      const last = {}, lines = ['Date,' + names.join(',')];
+      Object.keys(dates).sort().forEach((d) => { lines.push(d + ',' + names.map((h) => { const v = cols[h][d]; if (v != null) last[h] = v; return last[h] == null ? '' : +(+last[h]).toFixed(4); }).join(',')); });
+      const text = lines.join('\n') + '\n', p = this.btParse(text);
+      this._btAutoBusy = false;
+      if (!p || names.length < 2) { this.setState({ btAutoing: false, btAutoMsg: '과거 시세를 받지 못했어요. 잠시 후 다시 눌러 주세요.' }); return ''; }
+      const nm = 'auto:보유 종목 ' + (names.length - 1) + '개';
+      this._ph = p; this._phName = nm; this._btMemo = null;
+      try { window.localStorage.setItem('hmm_ph_v1', text); window.localStorage.setItem('hmm_ph_name', nm); window.localStorage.setItem('hmm_ph_auto', JSON.stringify({ t: Date.now(), key: tk.slice().sort().join(','), miss: miss, noDiv: noDiv })); } catch (e) { }
+      const msg = [miss.length ? '못 받은 종목: ' + miss.join(', ') : '', noDiv.length ? '배당 빠진 종목: ' + noDiv.join(', ') : ''].filter(Boolean).join(' · ');
+      try { this.buildData(this.state.applied); } catch (e) { }
+      this.setState({ btAutoing: false, btAutoMsg: msg });
+      return msg;
+    }).catch(() => { this._btAutoBusy = false; this.setState({ btAutoing: false, btAutoMsg: '과거 시세를 저장하지 못했어요.' }); return ''; });
+  }
   // ================= 시세 파일로 앱 데이터 이어 붙이기 =================
   pxExtGet() { if (this._pxLoaded) return this._pxCache; this._pxLoaded = true; this._pxCache = null; try { const r = window.localStorage && window.localStorage.getItem('hmm_px_ext'); if (r) this._pxCache = JSON.parse(r); } catch (e) { } return this._pxCache; }
   pxFile(e) {
@@ -4138,7 +4213,9 @@ class Component extends DCLogic {
     const B = this.state.bt || {}, opt = { per: B.per || 'all', mode: B.mode || 'proxy', reb: B.reb || 'm', cur: B.cur || 'krw' };
     const set = (patch) => { this._btMemo = null; this.setState({ bt: Object.assign({}, B, patch) }); };
     const seg = (k, list) => list.map((x) => ({ name: x[1], bg: opt[k] === x[0] ? '#F3CF85' : 'transparent', fg: opt[k] === x[0] ? '#0E1729' : '#C3CDDD', pick: () => set({ [k]: x[0] }) }));
-    const base = { btOpen: !!B.open, btToggle: () => set({ open: !B.open }), btOnFile: (e) => this.btFile(e), btErr: B.err || '', btHasErr: !!B.err, btHas: !!this._ph, btNone: !this._ph, btFileName: this._phName || '',
+    const base = { btOpen: !!B.open, btToggle: () => set({ open: !B.open }), btOnFile: (e) => this.btFile(e), btErr: B.err || '', btHasErr: !!B.err, btHas: !!this._ph, btNone: !this._ph, btFileName: this._phName || '', btFileShow: (() => { const D = this._ph && this._ph.dates; const nm = String(this._phName || '').replace(/^auto:/, ''); return D ? nm + ' · ' + String(D[0]).slice(0, 4) + '.' + String(D[0]).slice(4, 6) + '~' + String(D[D.length - 1]).slice(0, 4) + '.' + String(D[D.length - 1]).slice(4, 6) + (this.state.btAutoMsg ? ' · ' + this.state.btAutoMsg : '') : ''; })(),
+      btGo: () => { if (!this.pxSyncAvail()) { this.sfx('click'); this.setState({ page: 'settings', pxAlt: true }); return; } this.sfx('click'); set({ open: true }); this.btAuto(true).then(() => { this._btMemo = null; this.setState({}); }); },
+      btGoLabel: !this.pxSyncAvail() ? '⚙ 설정에서 주가 파일 올리기' : this.state.btAutoing ? '⏳ 보유 종목 과거 시세 받는 중…' : this._ph ? '🔄 지금 보유 종목으로 다시 받기' : '📥 보유 종목 과거 시세 받아서 돌려 보기',
       btPer: seg('per', [['all', '전체'], ['10', '10년'], ['5', '5년'], ['3', '3년'], ['1', '1년']]), btMode: seg('mode', [['proxy', '상장 전엔 나머지로'], ['common', '모두 있는 날부터']]), btReb: seg('reb', [['m', '매달 리밸런싱'], ['n', '리밸런싱 없음']]), btCur: seg('cur', [['krw', '원화'], ['usd', '달러']]) };
     if (!this._ph || !B.open) return base;
     const W = {}; hold.forEach((h) => { if (h.t && h.v > 0) W[h.t] = (W[h.t] || 0) + h.v; });
@@ -5040,7 +5117,7 @@ class Component extends DCLogic {
   }
   cycVals() {
     this.cycLoad(); const S = this.state.cyc;
-    const tabs = [['sum', '종합'], ['egg', '코스톨라니 달걀'], ['dalio', '달리오 4계절'], ['cape', '실러 CAPE'], ['dc', '데드캣 측정기'], ['cal', '📅 캘린더']];
+    const tabs = [['sum', '종합'], ['egg', '코스톨라니 달걀'], ['dalio', '달리오 4계절'], ['cape', '밸류에이션'], ['dc', '데드캣 측정기'], ['cal', '📅 캘린더']];
     const goTab = (t) => () => { this.sfx('click'); if (t === 'dc') { this.setState({ page: 'deadcat' }); return; } if (this.state.page !== 'cycle') this.setState({ page: 'cycle' }); this.cycSet({ tab: t }); };
     const curTab = this.state.page === 'deadcat' ? 'dc' : S.tab;
     // Kostolany
@@ -5670,7 +5747,7 @@ class Component extends DCLogic {
       setDataBuilt: this.label(this.last) + ' 종가까지 (앱에 내장)',
       setDataAv: this.state.avOn ? '연결됨' + (extQ ? ' · ' + extQ + ' 종가까지 받음' : '') : '연결 안 됨 (공유 링크에서 Alpha Vantage를 연결하면 최신 시세 사용)',
       setAvC: this.state.avOn ? '#8FD3B0' : '#9AA8BF',
-      setDataPh: ph ? (this._phName || 'price-history.csv') + ' · ' + phSpan : '아직 없음',
+      setDataPh: ph ? String(this._phName || 'price-history.csv').replace(/^auto:/, '🔄 자동 · ') + ' · ' + phSpan : '아직 없음',
       setSaveSt: this.state.syncOn ? 'claude.ai 계정에 저장 중 (어느 기기에서 열어도 같아요)' + (this.state.syncMsg ? ' · ' + this.state.syncMsg : '') : this.kvOk() ? '이 기기에만 저장 중 (공유 링크로 열면 계정에 저장돼요)' : '이 화면에서는 자동 저장이 막혀 있어요. 아래 백업 코드를 써 주세요.', setSaveC: this.state.syncOn ? '#8FD3B0' : this.kvOk() ? '#F3CF85' : '#FFB59C',
       setBkOpen: !!this.state.bkOpen, setBkToggle: () => this.setState({ bkOpen: !this.state.bkOpen, bkMsg: '' }), setBkCode: this.state.bkOpen ? this.backupCode() : '', setBkMsg: this.state.bkMsg || '',
       setBkCopy: () => { const code = this.backupCode(); try { navigator.clipboard.writeText(code).then(() => this.setState({ bkMsg: '복사했어요! 메모 앱에 붙여 넣어 두세요.' })).catch(() => this.setState({ bkMsg: '자동 복사가 막혔어요. 위 칸의 코드를 길게 눌러 전체 선택 후 복사하세요.' })); } catch (e) { this.setState({ bkMsg: '자동 복사가 막혔어요. 위 칸의 코드를 길게 눌러 전체 선택 후 복사하세요.' }); } },
@@ -5678,13 +5755,15 @@ class Component extends DCLogic {
       setBkLoad: () => { const ok = this.restoreCode(this.state.bkIn || ''); this.setState({ bkMsg: ok ? '불러왔어요! 정비소 · 대가의 판정 · 텐배거 · 튜토리얼 · 대시보드 비중이 모두 돌아왔습니다.' : '코드를 읽지 못했어요. 처음부터 끝까지 빠짐없이 붙여 넣었는지 확인해 주세요.', bkIn: ok ? '' : this.state.bkIn }); },
       setResetTut: ask('tut', () => { this.state.tut = { view: 'map', course: 0, step: 0, picks: {}, done: {}, best: {} }; try { window.localStorage.removeItem('hmm_tut_v1'); } catch (e) { } }), setResetTutLabel: conf === 'tut' ? '정말 초기화할까요? 한 번 더 누르기' : '튜토리얼 진행 · 배지 초기화',
       setResetShop: ask('shop', () => { this.shopSet(this.shopDefault()); }), setResetShopLabel: conf === 'shop' ? '정말 초기화할까요? 한 번 더 누르기' : '정비소 보유 종목 초기화',
-      setResetPh: ask('ph', () => { this._ph = null; this._phName = ''; this._btMemo = null; try { window.localStorage.removeItem('hmm_ph_v1'); } catch (e) { } }), setResetPhLabel: conf === 'ph' ? '정말 지울까요? 한 번 더 누르기' : '백테스팅 주가 파일 지우기',
+      setResetPh: ask('ph', () => { this._ph = null; this._phName = ''; this._btMemo = null; try { window.localStorage.removeItem('hmm_ph_v1'); } catch (e) { } }), setResetPhLabel: conf === 'ph' ? '정말 지울까요? 한 번 더 누르기' : '백테스팅 데이터 지우기',
       setResetAll: ask('all', () => { try { ['hmm_shop_v1', 'hmm_value_v1', 'hmm_ten_v1', 'hmm_tut_v1', 'hmm_ph_v1', 'hmm_ph_name', 'hmm_dash_w_v1', 'hmm_settings_v1', 'hmm_av_ext', 'hmm_bags_best'].forEach((k) => window.localStorage.removeItem(k)); } catch (e) { } this._set = {}; this._ph = null; this.state.tut = { view: 'map', course: 0, step: 0, picks: {}, done: {}, best: {} }; this.shopSet(this.shopDefault()); }), setResetAllLabel: conf === 'all' ? '정말 전부 지울까요? 한 번 더 누르기' : '모든 저장 내용 지우기',
       fvUrl: (() => { let tk = ''; try { tk = window.localStorage.getItem('hmm_fv_token') || ''; } catch (e) { } return 'https://elite.finviz.com/export/screener?v=111&t=' + this.fvTickers().join(',') + (tk ? '&auth=' + encodeURIComponent(tk) : ''); })(),
       fvTokOff: (() => { try { return !window.localStorage.getItem('hmm_fv_token'); } catch (e) { return true; } })(), fvTokSet: (() => { try { return !!window.localStorage.getItem('hmm_fv_token'); } catch (e) { return false; } })(), fvTokIn: this.state.fvTokIn || '', onFvTokIn: (e) => this.setState({ fvTokIn: e.target.value }),
       fvTokSave: () => { const v = (this.state.fvTokIn || '').trim(); if (!v) return; try { window.localStorage.setItem('hmm_fv_token', v); } catch (e) { } this.setState({ fvTokIn: '', fvMsg: '토큰을 이 기기에 저장했어요. 이제 ①을 누르면 로그인 없이 바로 받아져요.' }); },
       fvTokDel: () => { try { window.localStorage.removeItem('hmm_fv_token'); } catch (e) { } this.setState({ fvMsg: '이 기기에서 토큰을 지웠어요.' }); }, fvN: this.fvTickers().length + '개 종목', fvFile: (e) => this.fvPriceFile(e), fvMsg: this.state.fvMsg || '', fvHasMsg: !!this.state.fvMsg,
-      pxSyncOn: this.pxSyncAvail(), pxSyncGo: () => this.pxSync(false), pxSyncHas: !!this.state.pxSyncMsg, pxSyncMsg: this.state.pxSyncMsg || '', pxSyncLabel: this.state.pxSyncing ? '⏳ 받아오는 중…' : '🔄 지금 시세 동기화', pxSyncIco: this.state.pxSyncing ? '⏳' : '🔄', pxSyncAgoTxt: this.state.pxSyncing ? '받는 중' : (this.pxSyncAgo() || '동기화'), pxSyncTitle: '시세 동기화 (마지막: ' + this.pxSyncLastTxt() + ')', pxSyncLast: this.pxSyncLastTxt(), setMl: this.pxSyncAvail() ? '0' : 'auto',
+      pxAltOpen: !this.pxSyncAvail() || !!this.state.pxAlt, pxAltToggle: () => this.setState({ pxAlt: !this.state.pxAlt }), pxAltLabel: this.state.pxAlt ? '예비 방법 닫기 ▲' : '서버가 안 될 때 · 예비 방법 (맥북 파일 · 핀비즈) ▼',
+      btAutoTxt: (() => { this.btLoad(); if (this.state.btAutoing) return '받는 중…'; if (!this._ph) return '아직 없음 (🔄를 누르면 받아요)'; const M = this.btAutoMeta(), D = this._ph.dates, sp = String(D[0]).slice(0, 4) + '~' + String(D[D.length - 1]).replace(/(\d{4})(\d{2})(\d{2})/, '$1.$2.$3'); return (/^auto:/.test(this._phName || '') ? this._phName.slice(5) : (this._phName || '올린 파일')) + ' · ' + sp + (M.miss && M.miss.length ? ' · 못 받은 종목 ' + M.miss.join(', ') : '') + (M.noDiv && M.noDiv.length ? ' · 배당 빠짐 ' + M.noDiv.join(', ') : ''); })(),
+      pxSyncOn: this.pxSyncAvail(), pxSyncGo: () => this.pxSync(false), pxSyncHas: !!this.state.pxSyncMsg, pxSyncMsg: this.state.pxSyncMsg || '', pxSyncLabel: this.state.pxSyncing ? '⏳ 받아오는 중…' : '🔄 지금 전부 동기화', pxSyncIco: this.state.pxSyncing ? '⏳' : '🔄', pxSyncAgoTxt: this.state.pxSyncing ? '받는 중' : (this.pxSyncAgo() || '동기화'), pxSyncTitle: '시세 · 경제지표 · 백테스팅 데이터 동기화 (마지막: ' + this.pxSyncLastTxt() + ')', pxSyncLast: this.pxSyncLastTxt(), setMl: this.pxSyncAvail() ? '0' : 'auto',
       pxFileIn: (e) => this.pxFile(e), pxTkDl: () => this.pxTickersDl(), pxTkTxt: this.state.pxTkTxt || '', pxTkHas: !!this.state.pxTkTxt, pxTkN: (() => { try { this.shopLoad(); this.tLoad(); const S = {}; (this.state.shop.rows || []).forEach((r) => { if (r.t) S[String(r.t).trim().toUpperCase()] = 1; }); (this.state.tenL.list || []).forEach((x) => { if (x.tk) S[String(x.tk).trim().toUpperCase()] = 1; }); this.vTickers().forEach((t) => { S[t] = 1; }); return Object.keys(S).length; } catch (e) { return 0; } })(), pxMsg: this.state.pxMsg || '', pxHasMsg: !!this.state.pxMsg, pxStatus: '지금 그래프 데이터: ' + this.label(this.last) + ' 종가까지' + (this._pxX ? ' (올린 파일로 이어 붙임)' : ' (앱 내장)'),
       setMsg: this.state.setMsg || '', setPhFile: (e) => this.btFile(e), btErr: (this.state.bt || {}).err || '', btHasErr: !!(this.state.bt || {}).err,
       setTour: () => { this.sfx('click'); this._tourList = null; this._tourRet = null; this.tourGo(0); }
@@ -5983,6 +6062,21 @@ class Component extends DCLogic {
     const yrs = (b - st) / 252, cum = v[b] / v[st] - 1;
     return { cum: cum * 100, cagr: yrs >= 1 ? (Math.pow(1 + cum, 1 / yrs) - 1) * 100 : null, mdd: mdd * 100, st: st };
   }
+  // 대시보드 '내 계좌': 정비소 보유 종목을 지금 평가액 비중 그대로, 매달 맞춰 굴렸다면 (백테스팅 데이터 사용)
+  myAcct(cur) {
+    try {
+      this.btLoad(); const P = this._ph; if (!P) return null;
+      this.shopLoad(); const sh = this.state.shop || {}, n = (x) => { const v = parseFloat(String(x == null ? '' : x).replace(/,/g, '')); return isFinite(v) ? v : 0; };
+      const fx = n(sh.fx) || this.fx[this.fx.length - 1], W = {};
+      (sh.rows || []).forEach((r) => { const t = String(r.t || '').trim().toUpperCase(), q = n(r.q), p = n(r.p); if (t && q > 0 && p > 0) W[t] = (W[t] || 0) + q * p * (r.c === 'USD' ? fx : 1); });
+      if (!Object.keys(W).length) return null;
+      const R = this.btRun(W, { per: 'all', mode: 'proxy', reb: 'm', cur: cur === 'krw' ? 'krw' : 'usd' }); if (!R || !R.used.length) return null;
+      const m = new Map(); R.dates.forEach((d, i) => m.set(d, R.mine[i]));
+      let last = null; const v = this.d.map((d) => { if (m.has(d)) last = m.get(d) * 100; return last; });
+      this._myAcctInfo = { used: R.used, miss: R.miss, from: R.dates[0] };
+      return { v: v };
+    } catch (e) { return null; }
+  }
   buildData(w) {
     const mk = (cur) => {
       const ets = [
@@ -5993,6 +6087,7 @@ class Component extends DCLogic {
         { name: 'SOXL', color: '#5EE6D0', v: this.lev.SOXL[cur] },
         { name: 'KOSPI200', color: '#B5E35A', v: this.k200[cur] }
       ];
+      const me = this.myAcct(cur); if (me) ets.push({ name: '내 계좌', color: '#FFE58A', v: me.v });
       ets.forEach((e) => { let pk = 0; e.peak = e.v.map((x) => { if (x === null) return null; pk = Math.max(pk, x); return pk; }); });
       return ets;
     };
@@ -6046,7 +6141,7 @@ class Component extends DCLogic {
   short(j) { const x = this.d[j]; const m = Math.floor(x / 100) % 100, dd = x % 100; return Math.floor(x / 10000) + '.' + (m < 10 ? '0' : '') + m + '.' + (dd < 10 ? '0' : '') + dd; }
   tab(k, mode, cur, shAll) {
     mode = mode || this.state.mode; cur = cur || this.state.cur;
-    const sh = (this.state && !shAll) ? this.state.show : { QQQ: true, '사륜구동': true, TQQQ: true, SOXL: true, KOSPI200: true };
+    const sh = (this.state && !shAll) ? this.state.show : { QQQ: true, '사륜구동': true, TQQQ: true, SOXL: true, KOSPI200: true, '내 계좌': true };
     const cu = this.state ? this.state.custom : null;
     const key = k + '_' + mode + '_' + cur + '_' + JSON.stringify(sh) + (this.tabs[k].custom && cu ? '_' + cu.from + '_' + cu.to : '');
     if (this.cache[key]) return this.cache[key];
@@ -6234,6 +6329,8 @@ class Component extends DCLogic {
   pp(v) { if (v === null || v === undefined) return '—'; return (v > 0.05 ? '+' : (v < -0.05 ? '−' : '')) + Math.abs(v).toFixed(1) + '%p'; }
   neg(x) { return x < 0.05 ? '0.0%' : '−' + x.toFixed(1) + '%'; }
   renderVals() {
+    // 정비소 종목·백테스팅 데이터가 바뀌면 대시보드 '내 계좌'를 다시 계산
+    try { this.shopLoad(); this.btLoad(); const mk = JSON.stringify([((this.state.shop || {}).rows || []).map((r) => [r.t, r.q, r.p, r.c]), (this.state.shop || {}).fx, this._phName, this._ph ? this._ph.dates.length : 0]); if (mk !== this._myAcctKey) { this._myAcctKey = mk; this.buildData(this.state.applied); } } catch (e) { }
     const k = this.state.tab, cur = this.state.cur, S0 = this.tab(k), T = S0.T;
     const timeOn = this.state.xAxis === 'time' && !S0.rel;
     let S = S0;
