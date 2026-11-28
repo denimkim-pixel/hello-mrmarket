@@ -17,14 +17,14 @@ async function nasdaq(sym, T0) {
     const rows = h?.data?.tradesTable?.rows; if (!rows || !rows.length) { if (Date.now() - T0 > 6000) return null; continue; }
     const px = new Map(); rows.forEach((r) => { const d = mdy(r.date), c = num(r.close); if (d && c > 0) px.set(d, c); });
     if (!px.size) continue;
-    // 배당 (실패하면 가격만)
+    // 배당 (실패하면 가격만) — 종목에 따라 반대쪽 분류에만 배당 기록이 있어서 둘 다 시도
     let div = new Map(), adj = 'price';
-    const left = 9000 - (Date.now() - T0);
-    if (left > 1200) {
-      const dv = await j(`https://api.nasdaq.com/api/quote/${q}/dividends?assetclass=${ac}`, Math.min(3500, left - 400)).catch((e) => { LOG.push('div ' + (e.message || e.name)); return null; });
+    for (const ac2 of [ac, ac === 'etf' ? 'stocks' : 'etf']) {
+      const left = 9000 - (Date.now() - T0); if (left < 1200) break;
+      const dv = await j(`https://api.nasdaq.com/api/quote/${q}/dividends?assetclass=${ac2}`, Math.min(3500, left - 400)).catch((e) => { LOG.push('div ' + ac2 + ' ' + (e.message || e.name)); return null; });
       const dr = dv?.data?.dividends?.rows;
-      if (Array.isArray(dr) && dr.length) { dr.forEach((r) => { const d = mdy(r.exOrEffDate), a = num(r.amount); if (d && a > 0) div.set(d, (div.get(d) || 0) + a); }); adj = 'div'; }
-      else LOG.push('div shape ' + JSON.stringify(dv).slice(0, 700));
+      if (Array.isArray(dr) && dr.length) { dr.forEach((r) => { const d = mdy(r.exOrEffDate), a = num(r.amount); if (d && a > 0) div.set(d, (div.get(d) || 0) + a); }); adj = 'div'; break; }
+      LOG.push('div ' + ac2 + ' empty');
     }
     return { px, div, adj, ac };
   }
@@ -46,6 +46,13 @@ export default async (req) => {
   const R = await (/^\d{6}$/.test(k) ? naver(k) : nasdaq(sym, T0)).catch((e) => { LOG.push(String(e && e.message)); return null; });
   if (url.searchParams.get('debug') === '1') return new Response(JSON.stringify({ sym, ms: Date.now() - T0, log: LOG, n: R && R.px.size, first: R && [...R.px.keys()].sort()[0], divN: R && R.div.size, adj: R && R.adj, ac: R && R.ac, divs: R && [...R.div].slice(0, 5) }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
   if (!R) return new Response('시세를 받지 못했어요: ' + sym, { status: 502, headers: { 'Cache-Control': 'no-store' } });
+  // 나스닥 가격은 분할 반영인데 옛 배당은 분할 전 금액일 수 있음 → 최근 배당수익률 대비 정수배로 튀는 옛 배당은 그 배수로 나눠 보정
+  if (R.div.size >= 4) {
+    const pxAt = (d) => { let v = null; for (const k of [...R.px.keys()].sort()) { if (k <= d) v = R.px.get(k); else break; } return v; };
+    const ds = [...R.div.keys()].sort(), ys = ds.map((d) => { const p = pxAt(d); return p ? R.div.get(d) / p : null; });
+    const rec = ys.slice(-8).filter((x) => x > 0).sort((a, b) => a - b), med = rec[Math.floor(rec.length / 2)];
+    if (med > 0) ds.forEach((d, i) => { const r = ys[i] / med; if (ys[i] && r >= 1.8) { R.div.set(d, R.div.get(d) / Math.round(r)); LOG.push('split-fix ' + d + ' /' + Math.round(r)); } });
+  }
   // 총수익 가격: 배당락일에 배당만큼 다시 투자했다고 보고 이어 붙임 (마지막 날 = 실제 종가와 같게 맞춤)
   const dates = [...R.px.keys()].sort(), tr = new Array(dates.length);
   tr[0] = R.px.get(dates[0]);
