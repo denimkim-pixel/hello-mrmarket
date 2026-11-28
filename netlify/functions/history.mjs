@@ -23,8 +23,8 @@ async function nasdaq(sym, T0) {
     if (left > 1200) {
       const dv = await j(`https://api.nasdaq.com/api/quote/${q}/dividends?assetclass=${ac}`, Math.min(3500, left - 400)).catch((e) => { LOG.push('div ' + (e.message || e.name)); return null; });
       const dr = dv?.data?.dividends?.rows;
-      if (Array.isArray(dr)) { dr.forEach((r) => { const d = mdy(r.exOrEffDate), a = num(r.amount); if (d && a > 0) div.set(d, (div.get(d) || 0) + a); }); adj = 'div'; }
-      else LOG.push('div shape ' + JSON.stringify(dv).slice(0, 100));
+      if (Array.isArray(dr) && dr.length) { dr.forEach((r) => { const d = mdy(r.exOrEffDate), a = num(r.amount); if (d && a > 0) div.set(d, (div.get(d) || 0) + a); }); adj = 'div'; }
+      else LOG.push('div shape ' + JSON.stringify(dv).slice(0, 700));
     }
     return { px, div, adj, ac };
   }

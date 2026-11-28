@@ -4034,12 +4034,48 @@ class Component extends DCLogic {
       const last = {}, lines = ['Date,' + cols.join(',')]; Object.keys(byDate).sort().forEach((d) => { lines.push(d + ',' + cols.map((h) => { if (byDate[d][h] != null) last[h] = byDate[d][h]; return last[h] == null ? '' : last[h]; }).join(',')); });
       return [lines.join('\n') + '\n', miss.filter(Boolean).join(',')];
     }).then(([txt, miss]) => {
+      if (this.btAutoStale()) this.setState({ pxSyncMsg: auto ? '' : '오늘 시세 완료 · 백테스팅용 보유 종목 과거 시세도 받는 중이에요…' });
+      return this.btAuto(false).then((bm) => [txt, miss, bm]);
+    }).then(([txt, miss, bm]) => {
       try { window.localStorage.setItem('hmm_px_sync', String(Date.now())); } catch (e) { }
       const msg = this.pxBuild(txt, 'live-sync.csv', { noBt: true }); if (!auto) this.sfx('coin');
-      done('✓ ' + this.pxSyncLastTxt() + ' 동기화 · ' + msg.replace(/^✓\s*/, '').replace(' · 백테스팅 반영', '') + (miss ? ' · 못 찾은 종목: ' + miss : ''));
+      done('✓ ' + this.pxSyncLastTxt() + ' 동기화 · ' + msg.replace(/^✓\s*/, '').replace(' · 백테스팅 반영', '') + (miss ? ' · 못 찾은 종목: ' + miss : '') + (bm ? ' · 백테스팅 ' + bm : ''));
     }).catch(() => done(auto ? '' : '시세 서버에 연결하지 못했어요. 잠시 후 다시 눌러 주세요. 계속 안 되면 맥북 시세 파일로 올려 주세요.'));
   }
   pxSyncAuto() { if (!this.pxSyncAvail() || window.__hmmAutoSync) return; window.__hmmAutoSync = 1; setTimeout(() => { if (Date.now() - this.pxSyncT() < 3600e3) return; this.pxSync(true); }, 1200); }
+  // ================= 백테스팅용 장기 시세: 정비소 보유 종목을 그대로 (/api/history) =================
+  btAutoTickers() { this.shopLoad(); const t = ['SPY']; (this.state.shop.rows || []).forEach((r) => { const k = String(r.t || '').trim().toUpperCase(); if (k && (parseFloat(r.q) || 0) > 0 && /^[A-Z0-9][A-Z0-9.\-]{0,9}$/.test(k) && t.indexOf(k) < 0) t.push(k); }); return t; }
+  btAutoMeta() { try { return JSON.parse(window.localStorage.getItem('hmm_ph_auto') || 'null') || {}; } catch (e) { return {}; } }
+  btAutoStale() { const M = this.btAutoMeta(), key = this.btAutoTickers().slice().sort().join(','); this.btLoad(); return !this._ph || M.key !== key || Date.now() - (M.t || 0) > 20 * 3600e3; }
+  btAuto(force) {
+    if (!this.pxSyncAvail() || this._btAutoBusy) return Promise.resolve('');
+    if (!force && !this.btAutoStale()) return Promise.resolve('');
+    this._btAutoBusy = true; this.setState({ btAutoing: true });
+    const tk = this.btAutoTickers(), D = this._D, built = { SPY: D && D.spy, QQQ: D && D.qqq };
+    const net = tk.filter((t) => !built[t]);
+    const one = (t) => fetch('/api/history?s=' + encodeURIComponent(t)).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+    const out = new Array(net.length); let i = 0;
+    const worker = async () => { while (i < net.length) { const k = i++; out[k] = await one(net[k]); } };
+    return Promise.all([worker(), worker(), worker(), worker()]).then(() => {
+      const ymd = (d) => String(d).slice(0, 4) + '-' + String(d).slice(4, 6) + '-' + String(d).slice(6, 8);
+      const cols = {}, dates = {}, miss = [];
+      // 앱 내장 장기 데이터(1993~, 배당 포함): SPY · QQQ · 원달러 환율
+      if (D && D.d) { D.d.forEach((d, j) => { const k = ymd(d); dates[k] = 1; ['SPY', 'QQQ'].forEach((t) => { if (tk.indexOf(t) >= 0 && D[t.toLowerCase()][j] != null) (cols[t] = cols[t] || {})[k] = D[t.toLowerCase()][j]; }); if (D.fx[j] != null) (cols.USDKRW = cols.USDKRW || {})[k] = D.fx[j]; }); }
+      net.forEach((t, j) => { const txt = out[j]; if (!txt) { miss.push(t); return; } const L = txt.trim().split(/\r?\n/).slice(1); if (!L.length) { miss.push(t); return; } const m = cols[t] = {}; L.forEach((ln) => { const c = ln.split(','); const v = parseFloat(c[1]); if (c[0] && v > 0) { m[c[0]] = v; dates[c[0]] = 1; } }); });
+      const names = tk.filter((t) => cols[t]).concat(cols.USDKRW ? ['USDKRW'] : []);
+      const last = {}, lines = ['Date,' + names.join(',')];
+      Object.keys(dates).sort().forEach((d) => { lines.push(d + ',' + names.map((h) => { const v = cols[h][d]; if (v != null) last[h] = v; return last[h] == null ? '' : +(+last[h]).toFixed(4); }).join(',')); });
+      const text = lines.join('\n') + '\n', p = this.btParse(text);
+      this._btAutoBusy = false;
+      if (!p || names.length < 2) { this.setState({ btAutoing: false, btAutoMsg: '과거 시세를 받지 못했어요. 잠시 후 다시 눌러 주세요.' }); return ''; }
+      const nm = 'auto:보유 종목 ' + (names.length - 1) + '개';
+      this._ph = p; this._phName = nm; this._btMemo = null;
+      try { window.localStorage.setItem('hmm_ph_v1', text); window.localStorage.setItem('hmm_ph_name', nm); window.localStorage.setItem('hmm_ph_auto', JSON.stringify({ t: Date.now(), key: tk.slice().sort().join(','), miss: miss })); } catch (e) { }
+      const msg = miss.length ? '못 받은 종목: ' + miss.join(', ') : '';
+      this.setState({ btAutoing: false, btAutoMsg: msg });
+      return msg;
+    }).catch(() => { this._btAutoBusy = false; this.setState({ btAutoing: false, btAutoMsg: '과거 시세를 저장하지 못했어요.' }); return ''; });
+  }
   // ================= 시세 파일로 앱 데이터 이어 붙이기 =================
   pxExtGet() { if (this._pxLoaded) return this._pxCache; this._pxLoaded = true; this._pxCache = null; try { const r = window.localStorage && window.localStorage.getItem('hmm_px_ext'); if (r) this._pxCache = JSON.parse(r); } catch (e) { } return this._pxCache; }
   pxFile(e) {
