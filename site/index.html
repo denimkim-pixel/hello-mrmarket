@@ -610,6 +610,15 @@ input[type=range]{accent-color:#4FA3FF}
 <div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C9B88E">연 배당 (세후)</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 700">{{shDivAfter}}</span></div>
 <div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C9B88E">계좌 배당수익률</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 700">{{shDivYield}}</span></div>
 </div>
+<div style="display: flex; flex-direction: column; gap: 6px; background: #1A150C; border-radius: 12px; padding: 10px 8px 8px">
+<span style="font-size: 12px; font-weight: 800; color: #F3CF85; padding-left: 4px">📅 월별 배당 (세후 · 만원)</span>
+<div role="img" aria-label="월별 배당 막대그래프" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; height: 150px">
+<sc-for list="{{shDivMon}}" as="mo" hint-placeholder-count="12"><div style="display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; gap: 0"><span style="font-size: 9px; color: #E8DFC8; text-align: center; font-family: 'IBM Plex Mono', monospace; white-space: nowrap; overflow: hidden">{{mo.v}}</span><div style="display: flex; flex-direction: column-reverse; border-radius: 3px 3px 0 0; overflow: hidden"><sc-for list="{{mo.segs}}" as="sg" hint-placeholder-count="2"><div style="height: {{sg.h}}; background: {{sg.c}}"></div></sc-for></div></div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px"><sc-for list="{{shDivMon}}" as="mo" hint-placeholder-count="12"><span style="font-size: 10px; text-align: center; color: {{mo.lc}}; font-weight: {{mo.fw}}">{{mo.m}}</span></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 10px; padding-left: 4px"><sc-for list="{{shDivLeg}}" as="lg" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: #E8DFC8"><span style="width: 9px; height: 9px; border-radius: 2px; background: {{lg.c}}"></span>{{lg.t}}</span></sc-for></div>
+<span style="font-size: 11px; color: #C9B88E; padding-left: 4px">{{shDivMonSay}}</span>
+</div>
 <div style="display: flex; flex-direction: column; gap: 5px">
 <sc-for list="{{shDivRows}}" as="dv" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 76px 52px; gap: 8px; align-items: center"><b style="font-size: 12px">{{dv.t}}</b><div style="height: 10px; border-radius: 5px; background: #1A150C; overflow: hidden"><div style="height: 100%; width: {{dv.w}}; background: #F3CF85"></div></div><span style="font-size: 12px; text-align: right; font-family: 'IBM Plex Mono', monospace">{{dv.a}}</span><span style="font-size: 11px; color: #C9B88E; text-align: right">{{dv.y}}</span></div></sc-for>
 </div>
@@ -2601,7 +2610,7 @@ class Component extends DCLogic {
   divTickers() { this.shopLoad(); const t = []; (this.state.shop.rows || []).forEach((r) => { const k = String(r.t || '').trim().toUpperCase(); if (k && r.c === 'USD' && (parseFloat(r.q) || 0) > 0 && /^[A-Z][A-Z.\-]{0,9}$/.test(k) && t.indexOf(k) < 0) t.push(k); }); return t; }
   divSync(force) {
     if (!this.pxSyncAvail()) return Promise.resolve();
-    const G = this.divGet(), tk = this.divTickers(), need = tk.filter((k) => !(k in G.m));
+    const G = this.divGet(), tk = this.divTickers(), need = tk.filter((k) => !(k in G.m) || (G.m[k] && !G.m[k].pays));
     if (!force && !need.length && Date.now() - (G.t || 0) < 20 * 3600e3) return Promise.resolve();
     const groups = []; for (let i = 0; i < tk.length; i += 8) groups.push(tk.slice(i, i + 8));
     return Promise.all(groups.map((g) => fetch('/api/dividends?s=' + g.join(',')).then((r) => (r.ok ? r.json() : {})).catch(() => ({})))).then((rs) => {
@@ -2612,7 +2621,8 @@ class Component extends DCLogic {
   }
   divCalc() {
     this.shopLoad(); const sh = this.state.shop || {}, n = (x) => { const v = parseFloat(String(x == null ? '' : x).replace(/,/g, '')); return isFinite(v) ? v : 0; };
-    const fx = n(sh.fx) || this.fx[this.fx.length - 1], G = this.divGet(), rows = [], miss = [], est = [];
+    const fx = n(sh.fx) || this.fx[this.fx.length - 1], G = this.divGet(), rows = [], miss = [], est = [], mon = Array.from({ length: 12 }, () => ({}));
+    const SCHED = { SPY: [1, 4, 7, 10], IVV: [1, 4, 7, 10], VOO: [1, 4, 7, 10], VTI: [1, 4, 7, 10], QQQ: [1, 4, 7, 10], QQQM: [1, 4, 7, 10], SGOV: 'm', JEPQ: 'm', JEPI: 'm', BIL: 'm', TLT: 'm', IEF: 'm', SHY: 'm', BND: 'm', AGG: 'm', QYLD: 'm', XYLD: 'm', DIVO: 'm' };
     let total = 0, annual = 0, after = 0;
     (sh.rows || []).forEach((r) => {
       const t = String(r.t || '').trim().toUpperCase(), q = n(r.q), p = n(r.p); if (!t || q <= 0) return;
@@ -2621,11 +2631,14 @@ class Component extends DCLogic {
       if (usd) { const g = G.m[t]; if (g && g.ttm >= 0) dps = g.ttm; else if (this.divY[t] != null && p > 0) { dps = p * this.divY[t] / 100; est.push(t); } else miss.push(t); }
       else if (t === 'KOFR' || t === '449170') dps = 0; else miss.push(t);
       if (dps == null) return;
-      const a = q * dps * (usd ? fx : 1); annual += a; after += a * (usd ? 0.85 : 0.846);
+      const a = q * dps * (usd ? fx : 1), tax = usd ? 0.85 : 0.846; annual += a; after += a * tax;
+      const g = usd ? G.m[t] : null, add = (m, v) => { if (m >= 1 && m <= 12 && v > 0) mon[m - 1][t] = (mon[m - 1][t] || 0) + v; };
+      if (g && Array.isArray(g.pays) && g.pays.length) g.pays.forEach((x) => add(x[0], q * x[1] * fx * tax));
+      else if (a > 0) { const sc = SCHED[t] === 'm' ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : SCHED[t] || [3, 6, 9, 12]; sc.forEach((m) => add(m, a * tax / sc.length)); }
       if (a > 0) rows.push({ t: t, a: a, y: val > 0 ? a / val * 100 : 0 });
     });
     rows.sort((x, y) => y.a - x.a);
-    return { total: total, annual: annual, after: after, rows: rows, miss: miss, est: est, asof: G.t };
+    return { total: total, annual: annual, after: after, rows: rows, miss: miss, est: est, asof: G.t, mon: mon };
   }
   // ================= 내 계좌 그대로 되돌려 보기 (백테스트) =================
   btParse(text) {
@@ -3230,6 +3243,14 @@ class Component extends DCLogic {
       ...(() => { const V = this.divCalc(), man = (x) => this.fmtMan1(x / 10000) + '만원', dt = V.asof ? new Date(V.asof) : null; return {
         shDivOn: V.annual > 0, shDivNone: !(V.annual > 0),
         shDivAnnual: man(V.annual), shDivAfter: man(V.after), shDivMonth: man(V.after / 12), shDivYield: V.total > 0 ? (V.annual / V.total * 100).toFixed(2) + '%' : '—',
+        ...(() => { const COL = ['#F3CF85', '#8FD3B0', '#4FA3FF', '#C49BFF', '#FF9B7A'], top = V.rows.slice(0, 5).map((x) => x.t), col = (t) => { const i = top.indexOf(t); return i >= 0 ? COL[i] : '#7A8699'; };
+          const tot = V.mon.map((o) => Object.keys(o).reduce((p, k) => p + o[k], 0)), mx = Math.max.apply(null, tot.concat([1])), cm = new Date().getMonth();
+          const hi = tot.indexOf(Math.max.apply(null, tot)), lo = tot.indexOf(Math.min.apply(null, tot));
+          return {
+            shDivMon: V.mon.map((o, i) => ({ m: (i + 1) + '월', v: tot[i] > 0 ? (tot[i] >= 1e6 ? (tot[i] / 1e4).toFixed(0) : (tot[i] / 1e4).toFixed(1)) : '', lc: i === cm ? '#FFE58A' : '#C9B88E', fw: i === cm ? '900' : '600',
+              segs: Object.keys(o).sort((a, b) => top.indexOf(a) - top.indexOf(b)).map((k) => ({ c: col(k), h: Math.max(1, Math.round(o[k] / mx * 120)) + 'px' })) })),
+            shDivLeg: top.map((t) => ({ t: t, c: col(t) })).concat(V.rows.length > 5 ? [{ t: '기타', c: '#7A8699' }] : []),
+            shDivMonSay: tot.some((x) => x > 0) ? '많이 들어오는 달 ' + (hi + 1) + '월 ' + man(tot[hi]) + ' · 적은 달 ' + (lo + 1) + '월 ' + man(tot[lo]) + ' (세후, 돈이 들어오는 달 기준)' : '' }; })(),
         shDivRows: V.rows.slice(0, 6).map((x) => ({ t: x.t, a: man(x.a), y: x.y.toFixed(2) + '%', w: Math.max(3, Math.round(x.a / (V.rows[0] ? V.rows[0].a : 1) * 100)) + '%' })),
         shDivWarn: V.annual > 2e7, shDivNote: [dt ? '최근 12개월 실제 배당 기준 (' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' 동기화)' : '아직 동기화 전이라 대표 종목은 평균 배당률로 추정', V.est.length ? '추정: ' + V.est.join(', ') : '', V.miss.length ? '배당 정보 없음: ' + V.miss.join(', ') : ''].filter(Boolean).join(' · '),
         shDivGo: () => { this.sfx('click'); this.divSync(true); } }; })(),
