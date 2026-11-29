@@ -50,13 +50,13 @@ async function buffett() {
   if (sp && sp.length) { let a = null; for (const [dd, x] of sp) { if (dd <= iso(qe)) a = x; else break; } const [ld, lv] = sp[sp.length - 1]; if (a && ld > iso(qe)) { v = qv * lv / a; d = ld; est = true; } }
   const vals = hist.map((x) => x[1]), avg = vals.reduce((p, q) => p + q, 0) / vals.length, rank = vals.filter((x) => x < v).length / vals.length;
   const hi = hist.reduce((m, x) => (x[1] > m[1] ? x : m), hist[0]);
-  return { v: +v.toFixed(1), d, q: qd, qv: +qv.toFixed(1), est, avg: +avg.toFixed(1), rank: +rank.toFixed(3), hi: [hi[0], +hi[1].toFixed(1)], from: hist[0][0], p12: (() => { const t = hist.length - 5; return t >= 0 ? +hist[t][1].toFixed(1) : null; })() };
+  return { hs: hist.map(([dd, x]) => [dd.slice(0, 7), +x.toFixed(1)]), v: +v.toFixed(1), d, q: qd, qv: +qv.toFixed(1), est, avg: +avg.toFixed(1), rank: +rank.toFixed(3), hi: [hi[0], +hi[1].toFixed(1)], from: hist[0][0], p12: (() => { const t = hist.length - 5; return t >= 0 ? +hist[t][1].toFixed(1) : null; })() };
 }
 
 export default async () => {
   const F = { tips: 'DFII10', fed: 'DFEDTARU', cpi: 'CPIAUCSL', core: 'CPILFESL', unrate: 'UNRATE', sahm: 'SAHMREALTIME', hy: 'BAMLH0A0HYM2' };
   const keys = Object.keys(F);
-  const [tr, vx, cp, ef, bf, ...fr] = await Promise.all([safe(treasury()), safe(vix()), safe(cape()), safe(effr()), safe(buffett()), ...keys.map((k) => safe(fred(F[k])))]);
+  const [tr, vx, cp, ef, bf, th, ...fr] = await Promise.all([safe(treasury()), safe(vix()), safe(cape()), safe(effr()), safe(buffett()), safe(fred('DFII10', '2023-09-01')), ...keys.map((k) => safe(fred(F[k])))]);
   const S = {}, src = {};
   if (tr) { if (tr['10y'].length) S['10y'] = tr['10y']; if (tr['2y'].length) S['2y'] = tr['2y']; if (S['10y'] && S['2y']) { const m2 = new Map(S['2y']); S.spread = S['10y'].filter(([d]) => m2.has(d)).map(([d, v]) => [d, +(v - m2.get(d)).toFixed(2)]); } src.rates = 'treasury'; }
   keys.forEach((k, i) => { if (fr[i] && fr[i].length) { S[k] = fr[i]; src[k] = process.env.FRED_API_KEY ? 'fred-api' : 'fred-csv'; } });
@@ -67,6 +67,8 @@ export default async () => {
   Object.entries(S).forEach(([k, rows]) => { if (!rows || !rows.length) return; const [d, v] = rows[rows.length - 1]; out[k] = { v: +v.toFixed(2), d, p3: back(rows, 91), p12: back(rows, 365) }; });
   if (cp) out.cape = { v: cp, d: iso(new Date()) };
   if (bf) { out.buffett = bf; src.buffett = 'fred-z1'; }
+  // 10년 실질금리 월평균 (2023.09~) — 주식위험프리미엄 그래프용
+  if (th && th.length) { const mm = {}; th.forEach(([d, x]) => { const k = d.slice(0, 7); (mm[k] = mm[k] || []).push(x); }); out.tipsH = Object.keys(mm).sort().map((k) => [k, +(mm[k].reduce((p, q) => p + q, 0) / mm[k].length).toFixed(2)]); }
   const body = JSON.stringify({ asof: new Date().toISOString(), m: out, src, fredKey: !!process.env.FRED_API_KEY });
   return new Response(body, { status: Object.keys(out).length ? 200 : 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 };
