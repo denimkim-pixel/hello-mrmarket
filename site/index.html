@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0E1729"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="미스터마켓">
-<meta name="robots" content="noindex,nofollow"><style id="pwa-safe">html{background:#0E1729}@supports(padding:env(safe-area-inset-top)){body{box-sizing:border-box;padding-top:env(safe-area-inset-top)!important;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}}</style>
+<meta name="robots" content="noindex,nofollow"><style id="pwa-safe">html{background:#0E1729}@supports(padding:env(safe-area-inset-top)){body{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top) + 14px)!important;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}}</style>
 <meta property="og:type" content="website"><meta property="og:title" content="헬로 미스터마켓 · 투자 페이스메이커"><meta property="og:description" content="송매미와 함께하는 사륜구동 투자 점검 · 성균관대 핀테크 MBA 창의적 종합설계">
 <meta property="og:image" content="https://hello-mrmarket.netlify.app/og.jpg"><meta property="og:url" content="https://hello-mrmarket.netlify.app/"><title>헬로 미스터마켓 · 투자 페이스메이커</title><style>html,body{margin:0;background:#0E1729}</style></head>
 <body><div id="app"></div>
@@ -18,6 +18,7 @@ input[type=range]{accent-color:#4FA3FF}
 #time-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:64px;height:40px;background:transparent;border:0;cursor:pointer}
 #time-slider::-moz-range-thumb{width:64px;height:40px;background:transparent;border:0;cursor:pointer}
 #time-slider:focus-visible{outline:2px solid #A9D2FF;outline-offset:6px}
+@supports(height:100dvh){.hmm-title{height:calc(100dvh - 58px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important}}
 @media (max-width: 900px){.hmm-plot{height:auto !important;aspect-ratio:1 / 1;min-height:0 !important;max-height:calc(100vh - 160px)}}
 </style>
 </helmet>
@@ -57,7 +58,7 @@ input[type=range]{accent-color:#4FA3FF}
 </div>
 </sc-if>
 <sc-if value="{{isTitle}}" hint-placeholder-val="{{ false }}">
-<section aria-label="헬로 미스터마켓 시작 화면" style="position: relative; width: 100%; height: calc(100vh - 32px); min-height: 520px; border-radius: 18px; overflow: hidden; background: #A9DAF5">
+<section aria-label="헬로 미스터마켓 시작 화면" class="hmm-title" style="position: relative; width: 100%; height: calc(100vh - 32px); min-height: 520px; border-radius: 18px; overflow: hidden; background: #A9DAF5">
 <canvas ref="{{titleRef}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <button type="button" aria-pressed="{{soundOn}}" aria-label="{{soundAria}}" title="{{soundAria}}" onClick="{{toggleSound}}" style="position: absolute; top: 10px; right: 10px; z-index: 2; min-height: 40px; min-width: 44px; padding: 0 10px; border-radius: 10px; border: 3px solid #1B2A44; background: #FFFFFF; color: #1B2A44; font: inherit; cursor: pointer; box-shadow: 3px 3px 0 #1B2A44; display: inline-flex; align-items: center; justify-content: center"><sc-if value="{{soundOn}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z"></path><path d="M15.5 9 Q17.5 12 15.5 15"></path><path d="M18 6.5 Q22 12 18 17.5"></path></svg></sc-if><sc-if value="{{soundOff}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z"></path><path d="M16 9.5 L21 14.5"></path><path d="M21 9.5 L16 14.5"></path></svg></sc-if></button>
 <div style="position: absolute; left: 0; right: 0; top: 4%; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 0 12px">
