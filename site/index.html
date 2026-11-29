@@ -25,7 +25,24 @@ input[type=range]{accent-color:#4FA3FF}
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 16px; line-height: 1.5; box-sizing: border-box; padding: 12px 12px 32px">
-<div onPointerDown="{{auUnlock}}" onTouchEnd="{{auUnlock}}" onClick="{{auUnlock}}" style="max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px">
+<div onPointerDown="{{auUnlock}}" onTouchEnd="{{auUnlock}}" onClick="{{auUnlock}}" style="max-width: {{bcWrapW}}; margin: {{bcWrapM}}; padding-bottom: {{bcPadB}}; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{bcPhone}}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="방송 프롬프터" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: rgba(8, 12, 22, 0.94); border-top: 2px solid #FFE58A">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; color: #FFE58A; font-weight: 800">🎬 {{bcStep}}</span><div style="display: flex; gap: 6px"><button type="button" onClick="{{bcPrev}}" aria-label="이전 문장" style="min-width: 40px; min-height: 34px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">◀</button><button type="button" onClick="{{bcPause}}" aria-label="일시정지 또는 재생" style="min-width: 40px; min-height: 34px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">{{bcPauseIco}}</button><button type="button" onClick="{{bcFwd}}" aria-label="다음 문장" style="min-width: 40px; min-height: 34px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">▶</button><button type="button" onClick="{{bcExit}}" aria-label="방송 끝내기" style="min-width: 40px; min-height: 34px; border-radius: 8px; border: 1px solid #8A4A5E; background: transparent; color: #FFB3C7; font: inherit; cursor: pointer">✕</button></div></div>
+<span style="font-size: 22px; font-weight: 900; color: #FFFFFF; line-height: 1.45">{{bcLine}}</span>
+<span style="font-size: 13px; color: #8393AE; line-height: 1.4">{{bcNext}}</span>
+</div>
+</sc-if>
+<sc-if value="{{bcSq}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: fixed; left: 4px; top: 4px; width: 664px; height: 664px; z-index: 9998; pointer-events: none; background: linear-gradient(#FFE58A, #FFE58A) top left / 18px 3px no-repeat, linear-gradient(#FFE58A, #FFE58A) top left / 3px 18px no-repeat, linear-gradient(#FFE58A, #FFE58A) top right / 18px 3px no-repeat, linear-gradient(#FFE58A, #FFE58A) top right / 3px 18px no-repeat, linear-gradient(#FFE58A, #FFE58A) bottom left / 18px 3px no-repeat, linear-gradient(#FFE58A, #FFE58A) bottom left / 3px 18px no-repeat, linear-gradient(#FFE58A, #FFE58A) bottom right / 18px 3px no-repeat, linear-gradient(#FFE58A, #FFE58A) bottom right / 3px 18px no-repeat"></div>
+<div role="region" aria-label="방송 프롬프터" style="position: fixed; left: 690px; top: 12px; right: 12px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 16px; background: rgba(8, 12, 22, 0.96); border: 2px solid #FFE58A">
+<span style="font-size: 12px; color: #FFE58A; font-weight: 800">🎬 {{bcStep}} · 녹화 영역은 왼쪽 노란 모서리 안 (640×640)</span>
+<span style="font-size: 30px; font-weight: 900; color: #FFFFFF; line-height: 1.45">{{bcLine}}</span>
+<span style="font-size: 16px; color: #8393AE; line-height: 1.5">{{bcNext}}</span>
+<div style="display: flex; gap: 8px"><button type="button" onClick="{{bcPrev}}" style="min-width: 52px; min-height: 40px; border-radius: 10px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">◀ 이전</button><button type="button" onClick="{{bcPause}}" style="min-width: 52px; min-height: 40px; border-radius: 10px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">{{bcPauseIco}}</button><button type="button" onClick="{{bcFwd}}" style="min-width: 52px; min-height: 40px; border-radius: 10px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">다음 ▶</button><button type="button" onClick="{{bcExit}}" style="min-width: 52px; min-height: 40px; border-radius: 10px; border: 1px solid #8A4A5E; background: transparent; color: #FFB3C7; font: inherit; cursor: pointer">✕ 끝내기</button></div>
+</div>
+</sc-if>
+
 <sc-if value="{{notTitle}}" hint-placeholder-val="{{ true }}">
 <nav aria-label="메인 메뉴" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
 <div style="order: 2; flex: 1 1 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
@@ -221,6 +238,15 @@ input[type=range]{accent-color:#4FA3FF}
 </sc-if>
 
 </div>
+<div style="display: flex; flex-direction: column; gap: 10px; background: linear-gradient(180deg, #2A2418, #16223A); border: 2px solid #FFE58A; border-radius: 16px; padding: 14px">
+<span style="font-size: 17px; font-weight: 900; color: #FFE58A">🎬 방송 모드 · 유튜브 딸깍</span>
+<span style="font-size: 13px; color: #E8EDF5; line-height: 1.6">오늘 숫자로 대본을 써서, 화면을 알아서 넘기며 프롬프터로 띄워요. 화면 녹화를 켜고 읽기만 하면 돼요.<br><span style="color: #C3CDDD">콜드 오픈 → 오늘 → 대시보드 레이스(자동 재생) → 밸류에이션 → 찐 바닥 → 정비소 배당 → 질문으로 마무리</span></span>
+<div role="group" aria-label="촬영 화면" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{bcFrames}}" as="bf" hint-placeholder-count="2"><button type="button" onClick="{{bf.pick}}" style="min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid #FFE58A; background: {{bf.bg}}; color: {{bf.fg}}; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{bf.name}}</button></sc-for></div>
+<button type="button" onClick="{{bcHideTg}}" style="align-self: flex-start; min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #5A6C8F; background: transparent; color: #E8EDF5; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{bcHideTxt}}</button>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{bcStart}}" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: #FFE58A; color: #0E1729; font: inherit; font-size: 16px; font-weight: 900; cursor: pointer">▶ 방송 시작</button><button type="button" onClick="{{bcPrevTg}}" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #FFE58A; background: transparent; color: #FFE58A; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">📝 대본 미리 보기</button></div>
+<sc-if value="{{bcPrevOpen}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; background: #0E1729; border-radius: 12px; padding: 12px"><sc-for list="{{bcScript}}" as="sc" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 13px; color: #FFE58A">{{sc.t}}</b><span style="font-size: 13px; color: #E8EDF5; line-height: 1.6">{{sc.body}}</span></div></sc-for></div></sc-if>
+<span style="font-size: 11px; color: #8393AE; line-height: 1.6">아이폰: 제어 센터의 화면 기록을 켜고 ▶ 방송 시작. 프롬프터가 아래에 떠요(편집 때 아래를 잘라 쓰세요). 맥북: 왼쪽 640×640 노란 모서리 안만 녹화(Shift+⌘+5 → 선택 영역), 프롬프터는 오른쪽에 떠요. ◀ ⏸ ▶로 속도를 조절하고, 문장은 읽는 속도에 맞춰 넘어가요.</span>
+</div>
 <div style="display: flex; flex-direction: column; gap: 10px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px"><span style="font-size: 16px; font-weight: 800">📂 파일 주고받기</span><span style="font-size: 12px; color: #9AA8BF; line-height: 1.5">엑셀 · CSV로 내려받고, 고쳐서 다시 올리는 곳을 한데 모았어요. 열 순서가 달라도 머리글 이름으로 읽어요.</span>
 <div style="display: flex; flex-direction: column; gap: 8px; background: #0E1729; border: 1px solid #26344F; border-radius: 12px; padding: 12px">
 <span style="font-size: 15px; font-weight: 800">정비소 · 보유 종목</span>
@@ -299,7 +325,7 @@ input[type=range]{accent-color:#4FA3FF}
 </div>
 </sc-if>
 <sc-if value="{{cyBm}}" hint-placeholder-val="{{ false }}">
-<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<div aria-label="찐 바닥 측정기" style="position: relative; display: flex; flex-direction: column; gap: 12px">
 <button type="button" onClick="{{bmKittyTap}}" aria-label="고양이 쓰다듬기" style="position: absolute; z-index: 5; left: {{bmKittyX}}; top: {{bmKittyY}}; width: 76px; height: 76px; padding: 0; border: 0; background: transparent; cursor: pointer; transition: left 0.7s cubic-bezier(.3,1.4,.5,1), top 0.7s cubic-bezier(.3,1.4,.5,1); -webkit-tap-highlight-color: transparent"><img src="{{bmKittySrc}}" alt="" style="--f: {{bmKittyFlip}}; width: 100%; height: auto; image-rendering: pixelated; transform: scaleX(var(--f)); animation: {{bmKittyAnim}}; pointer-events: none"><sc-if value="{{bmKittySayOn}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; bottom: 70px; {{bmKittySaySide}}: 0; white-space: nowrap; background: #FFFDF6; color: #1B2A44; border: 2px solid #1B2A44; border-radius: 10px; padding: 3px 8px; font-size: 12px; font-weight: 800">{{bmKittySay}}</span></sc-if></button>
 <div style="display: flex; flex-direction: column; gap: 6px; background: linear-gradient(180deg, #3A2338, #24182A); border: 1px solid #8A4A5E; border-radius: 16px; padding: 14px">
 <span style="font-size: 18px; font-weight: 900; color: #FFD6E2; padding-right: 70px">🐾 찐 바닥 측정기</span>
@@ -448,7 +474,7 @@ input[type=range]{accent-color:#4FA3FF}
 </div>
 <span style="font-size: 11px; color: #8393AE; line-height: 1.6">참고: 2026년 8월 CAPE는 약 41.2로 1,700여 개 월간 기록 중 상위 1% 수준이었어요. 기록 최고는 1999년 12월 44.2, 1929년 고점은 32.6, 장기 중간값은 약 17. 최신 값은 multpl.com이나 실러 교수 홈페이지에서 확인해 넣어 주세요. CAPE가 높아도 몇 년씩 더 오를 수 있어서 타이밍 도구로는 약해요.</span>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px">
+<div data-bc="vl" style="display: flex; flex-direction: column; gap: 10px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px">
 <span style="font-size: 16px; font-weight: 800">버핏지수 · 주식위험프리미엄</span>
 <span style="font-size: 12px; color: #C3CDDD; line-height: 1.6">CAPE는 "이익에 비해 비싼가"를 보는 지표예요. 여기에 두 가지를 더 봐요. <b style="color: #F4F7FB">버핏지수</b>는 "나라 경제(GDP)에 비해 주식 전체 값이 얼마나 큰가", <b style="color: #F4F7FB">주식위험프리미엄</b>은 "안전한 국채 대신 주식을 들고 있는 대가가 얼마나 남았나"예요. 🔄 동기화 때 같이 받아요.</span>
 <sc-if value="{{vlBfHas}}" hint-placeholder-val="{{ false }}">
@@ -599,7 +625,7 @@ input[type=range]{accent-color:#4FA3FF}
 <button type="button" onClick="{{shopZeroToggle}}" style="align-self: flex-start; min-height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #9AA8BF; font: inherit; font-size: 12px; cursor: pointer">{{shopZeroLabel}} ({{shopZeroN}})</button>
 </sc-if>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; background: #2A2418; border: 1px solid #5A4520; border-radius: 16px; padding: 14px">
+<div data-bc="div" style="display: flex; flex-direction: column; gap: 10px; background: #2A2418; border: 1px solid #5A4520; border-radius: 16px; padding: 14px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 17px; font-weight: 900; color: #F3CF85">💰 배당 예상 · 내 계좌</span><button type="button" onClick="{{shDivGo}}" style="min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F3CF85; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">🔄 배당 다시 받기</button></div>
 <sc-if value="{{shDivOn}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px">
@@ -829,7 +855,7 @@ input[type=range]{accent-color:#4FA3FF}
 <span style="position: absolute; left: 8.4%; top: {{t.top}}; transform: translate(-100%, -50%); white-space: nowrap; padding-right: 4px">{{t.text}}</span>
 </sc-for>
 </div>
-<div aria-hidden="true" style="position: absolute; left: 52.5%; bottom: 0; transform: translateX(-50%); font-size: 13px; color: #C3CDDD; white-space: nowrap">{{yTitle}}</div>
+<div aria-hidden="true" style="position: absolute; left: 52.5%; top: 92%; transform: translateX(-50%); font-size: 12px; color: #C3CDDD; white-space: nowrap; max-width: 92%; overflow: hidden; text-overflow: ellipsis">{{yTitle}}</div>
 <div aria-hidden="true" style="position: absolute; left: 9%; top: 0; font-size: 12px; color: #C3CDDD; white-space: nowrap">{{xTitle}}</div>
 </sc-if>
 </div>
@@ -3413,6 +3439,84 @@ class Component extends DCLogic {
     out.vlErpAvg = avg;
     return out;
   }
+  // ================= 🎬 방송 모드: 오늘 숫자로 대본을 쓰고, 화면을 알아서 넘기며 프롬프터로 띄움 =================
+  bcScenes() {
+    const cur = this.state.cur, R = this.summaryVals(), rows = R.sumRows || [], spy = rows[0] || {}, pf = rows[2] || {}, me = rows.find((r) => r.name === '내 계좌');
+    const C = this.coachVals(), MC = this.mcGet && this.mcGet(), M = (MC && MC.m) || {}, now = this.bmNow(), hide = this.state.bcHide !== false;
+    const BF = M.buffett, capeNow = (() => { this.cycLoad(); const c = parseFloat((this.state.cyc || {}).cape); return isFinite(c) && c > 0 ? c : (M.cape ? M.cape.v : null); })();
+    const erp = capeNow && M.tips ? 100 / capeNow - M.tips.v : null, dd = (now.dd * 100).toFixed(1);
+    const goPage = (page, extra) => () => { this.stop(); this.setState(Object.assign({ page: page }, extra || {})); };
+    const goCycle = (tab) => () => { this.stop(); this.cycLoad(); this.cycSet({ tab: tab }); this.setState({ page: 'cycle' }); };
+    const S = [];
+    S.push({ t: '콜드 오픈', go: goPage('home'), sel: '[aria-label="오늘의 요약"]', lines: [
+      now.dd >= 0.03 ? 'S&P 500, 고점 대비 −' + dd + '%.' : 'S&P 500, 고점 바로 아래예요.',
+      BF ? '그런데 버핏지수는 ' + BF.v.toFixed(0) + '%. 1951년 이후 상위 ' + Math.max(0.1, (1 - BF.rank) * 100).toFixed(1) + '%입니다.' : '오늘 숫자부터 보겠습니다.',
+      '사륜구동 투자 일지, 오늘의 계기판입니다.'] });
+    S.push({ t: '오늘', go: goPage('home'), sel: '[aria-label="오늘의 요약"]', lines: [
+      (me ? '제 실제 계좌는' : '제 사륜구동 배분은') + ' 고점 대비 ' + (C.brPf || '') + ', 제가 정한 한도는 ' + (C.brLim || '') + '입니다.',
+      C.brTodo ? String(C.brTodo).replace(/<[^>]+>/g, '') : '오늘 할 일은 계획대로, 아무것도 안 하기입니다.'].filter(Boolean) });
+    S.push({ t: '대시보드 레이스', go: () => { this.stop(); this.setState({ page: 'dash', mode: 'account' }); this.pickTab(0); setTimeout(() => { if (this.state.bc && this.state.bc.on) this.start(); }, 1400); }, sel: '[aria-label="사분면 그래프"]', lines: [
+      '올해 레이스를 처음부터 다시 돌려 보겠습니다.',
+      'SPY는 올해 ' + (spy.ytd || '') + ', 지금 고점 대비 ' + (spy.dd || '') + '.',
+      '사륜구동은 ' + (pf.ytd || '') + ', 고점 대비 ' + (pf.dd || '') + '.',
+      me ? '제 실제 계좌는 올해 ' + me.ytd + ', 고점 대비 ' + me.dd + '입니다.' : '',
+      '왼쪽 위로 갈수록, 덜 아프게 번 겁니다.'].filter(Boolean) });
+    if (BF || erp != null) S.push({ t: '밸류에이션', go: goCycle('cape'), sel: '[data-bc="vl"]', lines: [
+      BF ? '버핏지수 ' + BF.v.toFixed(0) + '%. 장기 평균 ' + BF.avg.toFixed(0) + '%의 ' + (BF.v / BF.avg).toFixed(1) + '배입니다.' : '',
+      erp != null ? '주식위험프리미엄은 ' + (erp >= 0 ? '+' : '−') + Math.abs(erp).toFixed(2) + '%p. ' + (erp < 0 ? '물가를 뺀 국채 금리가 주식 이익수익률보다 높습니다.' : erp < 2 ? '주식을 들고 있는 대가가 얇은 구간입니다.' : '주식이 채권보다 매력적인 쪽입니다.') : '',
+      '다만 이건 온도계일 뿐, 언제 떨어질지 알려 주는 시계는 아닙니다.'].filter(Boolean) });
+    const lad = this.bmLadder(Math.max(0.1, Math.min(0.4, Math.floor(now.depth * 10) / 10))), d0 = lad.deeper[0];
+    S.push({ t: '찐 바닥 측정기', go: () => { goCycle('bottom')(); setTimeout(() => { const b = document.querySelector('button[aria-label="고양이 쓰다듬기"]'); if (b && this.state.bc && this.state.bc.on) b.click(); }, 2600); }, sel: '[aria-label="찐 바닥 측정기"]', lines: now.depth >= 0.1 && d0 ? [
+      '과거 고점에서 −' + Math.round(Math.max(0.1, Math.floor(now.depth * 10) / 10) * 100) + '% 넘게 빠진 하락 ' + lad.n + '번.',
+      '그중 ' + d0.k + '번은 −' + Math.round(d0.y * 100) + '% 이상까지 갔습니다.',
+      '그래서 반등이 와도, 한 번에 넣지 않습니다. 나눠서, 정비일에.'] : [
+      '지금은 고점 근처라 찐 바닥을 따질 때가 아닙니다.',
+      '과거엔 −10% 넘게 빠진 하락의 절반 가까이가 −20%까지 갔습니다.',
+      '그래서 미리 정해 둡니다. 빠지면 나눠서, 정비일에.'] });
+    const V = this.divCalc ? this.divCalc() : null;
+    if (V && V.annual > 0) { const tot = V.mon.map((o) => Object.keys(o).reduce((p, k) => p + o[k], 0)), hi = tot.indexOf(Math.max.apply(null, tot)), man = (x) => this.fmtMan1(x / 10000) + '만 원';
+      S.push({ t: '정비소 · 배당', go: goPage('shop'), sel: '[data-bc="div"]', lines: hide ? [
+        '제 계좌 배당수익률은 연 ' + (V.annual / V.total * 100).toFixed(2) + '%.',
+        '가장 많이 들어오는 달은 ' + (hi + 1) + '월입니다.'] : [
+        '1년 예상 배당은 세후 ' + man(V.after) + ', 한 달 평균 ' + man(V.after / 12) + '.',
+        '가장 많이 들어오는 달은 ' + (hi + 1) + '월, ' + man(tot[hi]) + '입니다.'] }); }
+    S.push({ t: '마무리 질문', go: goPage('home'), sel: '[aria-label="오늘의 요약"]', lines: [
+      '수익률은 시장이 정하고, 낙폭은 제가 정합니다.',
+      '여러분은 지금, 몇 % 하락까지 버틸 수 있나요? 댓글로 알려 주세요.'] });
+    return S;
+  }
+  bcGo(s, l) {
+    clearTimeout(this._bcT); const bc = this.state.bc || {}, S = this._bcS || [];
+    if (s >= S.length) { this.bcEnd(); return; }
+    if (s < 0) { s = 0; l = 0; }
+    const sceneChanged = s !== bc.s || !bc.on;
+    this.setState({ bc: Object.assign({}, bc, { on: true, s: s, l: l }) });
+    if (sceneChanged) { S[s].go(); setTimeout(() => { const el = S[s].sel && document.querySelector(S[s].sel); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600); }
+    if (!bc.paused) this.bcTick();
+  }
+  bcTick() {
+    clearTimeout(this._bcT); const bc = this.state.bc || {}, S = this._bcS || []; if (!bc.on || bc.paused || !S[bc.s]) return;
+    const line = S[bc.s].lines[bc.l] || '', ms = Math.max(2600, line.length * 140 + 900);
+    this._bcT = setTimeout(() => { const b = this.state.bc || {}; if (!b.on || b.paused) return; const sc = S[b.s]; if (b.l + 1 < sc.lines.length) this.bcGo(b.s, b.l + 1); else this.bcGo(b.s + 1, 0); }, ms);
+  }
+  bcEnd() { clearTimeout(this._bcT); this.stop(); this.setState({ bc: Object.assign({}, this.state.bc || {}, { on: false, paused: false }) }); }
+  bcVals() {
+    const bc = this.state.bc || {}, on = !!bc.on, sq = bc.frame === 'square', S = on ? (this._bcS || []) : [], sc = S[bc.s] || { lines: [] };
+    const step = (ds) => () => { const b = this.state.bc || {}, sc2 = S[b.s]; if (!sc2) return; let s = b.s, l = b.l + ds; if (l >= sc2.lines.length) { s += 1; l = 0; } else if (l < 0) { s -= 1; l = s >= 0 && S[s] ? S[s].lines.length - 1 : 0; } this.bcGo(s, l); };
+    const frameChip = (id, name) => ({ name: name, bg: (bc.frame || 'phone') === id ? '#FFE58A' : 'transparent', fg: (bc.frame || 'phone') === id ? '#0E1729' : '#E8EDF5', pick: () => this.setState({ bc: Object.assign({}, this.state.bc || {}, { frame: id }) }) });
+    return {
+      bcOn: on, bcSq: on && sq, bcPhone: on && !sq,
+      bcWrapW: on && sq ? '640px' : '1400px', bcWrapM: on && sq ? '0' : '0 auto', bcPadB: on && !sq ? '190px' : '0',
+      bcLine: sc.lines[bc.l] || '', bcNext: sc.lines[bc.l + 1] || (S[bc.s + 1] ? '▶ 다음: ' + S[bc.s + 1].t : '끝'),
+      bcStep: on ? (bc.s + 1) + ' / ' + S.length + ' · ' + sc.t : '',
+      bcPrev: step(-1), bcFwd: step(1), bcPause: () => { const b = Object.assign({}, this.state.bc || {}); b.paused = !b.paused; this.setState({ bc: b }, () => { if (!b.paused) this.bcTick(); else clearTimeout(this._bcT); }); }, bcPauseIco: bc.paused ? '▶' : '⏸', bcExit: () => this.bcEnd(),
+      bcFrames: [frameChip('phone', '📱 아이폰 화면 녹화'), frameChip('square', '🖥 맥북 1:1 (640×640)')],
+      bcHideOn: this.state.bcHide !== false, bcHideTxt: this.state.bcHide !== false ? '🙈 금액 숨기기 켜짐 (%만 말해요)' : '💰 금액도 말하기', bcHideTg: () => this.setState({ bcHide: this.state.bcHide === false }),
+      bcStart: () => { this.auUnlock(); this._bcS = this.bcScenes(); this.setState({ bc: Object.assign({}, this.state.bc || {}, { on: false, paused: false, s: -1, l: 0 }) }, () => this.bcGo(0, 0)); },
+      bcPrevOpen: !!this.state.bcPrevOpen, bcPrevTg: () => this.setState({ bcPrevOpen: !this.state.bcPrevOpen }),
+      bcScript: this.state.bcPrevOpen ? this.bcScenes().map((x, k) => ({ t: (k + 1) + '. ' + x.t, body: x.lines.join(' ') })) : []
+    };
+  }
   // ================= 찐 바닥 측정기: 과거 하락장에서 "더 떨어질 확률" 기저율 =================
   // 실러 월별 총수익(1871~1992, 배당·물가 반영) + SPY 일별(1993~, 배당 포함)으로 하락 구간을 모아 통계를 냄. 매수 신호가 아니라 '한 번에 몰아 사지 않기' 브레이크.
   bmSeries() {
@@ -4559,7 +4663,7 @@ class Component extends DCLogic {
     { const tu0 = this.state.tut, keep = {}; Object.keys(tu0).forEach((k) => { if (['view', 'course', 'step', 'picks'].indexOf(k) < 0) keep[k] = tu0[k]; }); const js = JSON.stringify(keep); if (js !== this._tutSaved) { this._tutSaved = js; try { window.localStorage && window.localStorage.setItem('hmm_tut_v1', js); } catch (e) { } } }
     if (this._sdoc) this.syncKick();
     try { if (['shop', 'cycle'].indexOf(this.state.page) >= 0 && this._lastTool !== this.state.page) { this._lastTool = this.state.page; window.localStorage.setItem('hmm_last_tool', this.state.page); } } catch (e) { }
-    const TV = Object.assign(this.startVals(), this.coachVals(), this.fdVals(), this.tutVals(), this.lifeVals(), this.summaryVals(), this.slVals(), this.tourVals(), this.impVals(), this.setVals(), (() => { const t = this.dashWheelTg(); return { dTgC: t['코어'], dTgD: t['방어'], dTgI: t['인컴'], dTgS: t['전략'] }; })(), { dGoShop: () => { this.sfx('click'); this.setState({ page: 'shop' }); } }, this.state.page === 'shop' ? this.shopVals() : {}, this.state.page === 'cycle' ? this.cycVals() : { isCycle: false, goCycle: () => { this.sfx('click'); this.setState({ page: 'cycle' }); } });
+    const TV = Object.assign(this.bcVals(), this.startVals(), this.coachVals(), this.fdVals(), this.tutVals(), this.lifeVals(), this.summaryVals(), this.slVals(), this.tourVals(), this.impVals(), this.setVals(), (() => { const t = this.dashWheelTg(); return { dTgC: t['코어'], dTgD: t['방어'], dTgI: t['인컴'], dTgS: t['전략'] }; })(), { dGoShop: () => { this.sfx('click'); this.setState({ page: 'shop' }); } }, this.state.page === 'shop' ? this.shopVals() : {}, this.state.page === 'cycle' ? this.cycVals() : { isCycle: false, goCycle: () => { this.sfx('click'); this.setState({ page: 'cycle' }); } });
     return Object.assign(TV, {
       auUnlock: () => this.auUnlock(), soundOn: this.state.sound, soundLabel: '', soundOff: !this.state.sound, soundAria: this.state.sound ? '소리 켜짐 (누르면 끄기)' : '소리 꺼짐 (누르면 켜기)',
       toggleSound: () => { this.auUnlock(); this.auSetSound(!this.state.sound); },
