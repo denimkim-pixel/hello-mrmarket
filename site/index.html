@@ -600,6 +600,23 @@ input[type=range]{accent-color:#4FA3FF}
 <button type="button" onClick="{{shopZeroToggle}}" style="align-self: flex-start; min-height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #9AA8BF; font: inherit; font-size: 12px; cursor: pointer">{{shopZeroLabel}} ({{shopZeroN}})</button>
 </sc-if>
 </div>
+<div style="display: flex; flex-direction: column; gap: 10px; background: #2A2418; border: 1px solid #5A4520; border-radius: 16px; padding: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 17px; font-weight: 900; color: #F3CF85">💰 배당 예상 · 내 계좌</span><button type="button" onClick="{{shDivGo}}" style="min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F3CF85; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">🔄 배당 다시 받기</button></div>
+<sc-if value="{{shDivOn}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px">
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C9B88E">연 배당 (세전)</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 800">{{shDivAnnual}}</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C9B88E">월 평균 (세후)</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 800; color: #8FD3B0">{{shDivMonth}}</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C9B88E">연 배당 (세후)</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 700">{{shDivAfter}}</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C9B88E">계좌 배당수익률</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 700">{{shDivYield}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<sc-for list="{{shDivRows}}" as="dv" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 76px 52px; gap: 8px; align-items: center"><b style="font-size: 12px">{{dv.t}}</b><div style="height: 10px; border-radius: 5px; background: #1A150C; overflow: hidden"><div style="height: 100%; width: {{dv.w}}; background: #F3CF85"></div></div><span style="font-size: 12px; text-align: right; font-family: 'IBM Plex Mono', monospace">{{dv.a}}</span><span style="font-size: 11px; color: #C9B88E; text-align: right">{{dv.y}}</span></div></sc-for>
+</div>
+<sc-if value="{{shDivWarn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #FFB59C; line-height: 1.5">개인 계좌라면 이자·배당이 연 2,000만 원을 넘는 해에는 금융소득 종합과세 대상이에요. (법인 계좌는 해당 없음)</span></sc-if>
+</sc-if>
+<sc-if value="{{shDivNone}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #C9B88E">위에 보유 종목과 수량을 넣고 🔄 동기화를 누르면 계산돼요.</span></sc-if>
+<span style="font-size: 11px; color: #9A8A66; line-height: 1.6">{{shDivNote}} · 세후는 미국 주식 원천징수 15%, 국내 15.4%로 단순 계산했어요. 지난 1년 배당이 내년에도 같다는 보장은 없어요.</span>
+</div>
 <div style="display: flex; flex-direction: column; gap: 10px; background: #1B1830; border: 1px solid #5B4A80; border-radius: 16px; padding: 14px">
 <button type="button" onClick="{{btToggle}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0; border: 0; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer; text-align: left"><span style="font-size: 16px; font-weight: 800">🔁 내 계좌 그대로 되돌려 보기 <span style="font-size: 13px; color: #C49BFF">(백테스팅)</span></span><span style="font-size: 12px; color: #C49BFF">열기 / 닫기</span></button>
 <span style="font-size: 12px; color: #9AA8BF; line-height: 1.5">지금 보유 비중 그대로 과거를 달렸다면 어땠을까? 🔄 동기화 때 보유 종목의 10년 시세를 알아서 받아 와요. 파일 올릴 필요 없어요.</span>
@@ -2578,6 +2595,37 @@ class Component extends DCLogic {
   kvOk() { if (this._kvOk !== undefined) return this._kvOk; try { const k = '__hmm_t'; window.localStorage.setItem(k, '1'); this._kvOk = window.localStorage.getItem(k) === '1'; window.localStorage.removeItem(k); } catch (e) { this._kvOk = false; } return this._kvOk; }
   backupCode() { try { return btoa(unescape(encodeURIComponent(JSON.stringify(this.syncPayload())))); } catch (e) { return ''; } }
   restoreCode(code) { try { const d = JSON.parse(decodeURIComponent(escape(atob(String(code).trim())))); return this.applyPayload(d); } catch (e) { return false; } }
+  // ================= 배당 예상: 정비소 보유 종목 × 최근 12개월 실제 배당 (/api/dividends) =================
+  divGet() { try { return JSON.parse(window.localStorage.getItem('hmm_divs') || 'null') || { t: 0, m: {} }; } catch (e) { return { t: 0, m: {} }; } }
+  divTickers() { this.shopLoad(); const t = []; (this.state.shop.rows || []).forEach((r) => { const k = String(r.t || '').trim().toUpperCase(); if (k && r.c === 'USD' && (parseFloat(r.q) || 0) > 0 && /^[A-Z][A-Z.\-]{0,9}$/.test(k) && t.indexOf(k) < 0) t.push(k); }); return t; }
+  divSync(force) {
+    if (!this.pxSyncAvail()) return Promise.resolve();
+    const G = this.divGet(), tk = this.divTickers(), need = tk.filter((k) => !(k in G.m));
+    if (!force && !need.length && Date.now() - (G.t || 0) < 20 * 3600e3) return Promise.resolve();
+    const groups = []; for (let i = 0; i < tk.length; i += 8) groups.push(tk.slice(i, i + 8));
+    return Promise.all(groups.map((g) => fetch('/api/dividends?s=' + g.join(',')).then((r) => (r.ok ? r.json() : {})).catch(() => ({})))).then((rs) => {
+      const m = Object.assign({}, G.m); rs.forEach((o) => Object.keys(o || {}).forEach((k) => { if (o[k]) m[k] = o[k]; else if (!(k in m)) m[k] = null; }));
+      try { window.localStorage.setItem('hmm_divs', JSON.stringify({ t: Date.now(), m: m })); } catch (e) { }
+      this.setState({ divTick: Date.now() });
+    });
+  }
+  divCalc() {
+    this.shopLoad(); const sh = this.state.shop || {}, n = (x) => { const v = parseFloat(String(x == null ? '' : x).replace(/,/g, '')); return isFinite(v) ? v : 0; };
+    const fx = n(sh.fx) || this.fx[this.fx.length - 1], G = this.divGet(), rows = [], miss = [], est = [];
+    let total = 0, annual = 0, after = 0;
+    (sh.rows || []).forEach((r) => {
+      const t = String(r.t || '').trim().toUpperCase(), q = n(r.q), p = n(r.p); if (!t || q <= 0) return;
+      const usd = r.c === 'USD', val = q * p * (usd ? fx : 1); total += val;
+      let dps = null;
+      if (usd) { const g = G.m[t]; if (g && g.ttm >= 0) dps = g.ttm; else if (this.divY[t] != null && p > 0) { dps = p * this.divY[t] / 100; est.push(t); } else miss.push(t); }
+      else if (t === 'KOFR' || t === '449170') dps = 0; else miss.push(t);
+      if (dps == null) return;
+      const a = q * dps * (usd ? fx : 1); annual += a; after += a * (usd ? 0.85 : 0.846);
+      if (a > 0) rows.push({ t: t, a: a, y: val > 0 ? a / val * 100 : 0 });
+    });
+    rows.sort((x, y) => y.a - x.a);
+    return { total: total, annual: annual, after: after, rows: rows, miss: miss, est: est, asof: G.t };
+  }
   // ================= 내 계좌 그대로 되돌려 보기 (백테스트) =================
   btParse(text) {
     const lines = String(text).replace(/^\uFEFF/, '').replace(/\r/g, '').split('\n').filter((l) => l.trim());
@@ -2788,7 +2836,7 @@ class Component extends DCLogic {
       return [lines.join('\n') + '\n', miss.filter(Boolean).join(',')];
     }).then(([txt, miss]) => {
       if (this.btAutoStale()) this.setState({ pxSyncMsg: auto ? '' : '오늘 시세 완료 · 백테스팅용 보유 종목 과거 시세도 받는 중이에요…' });
-      return this.btAuto(false).then((bm) => [txt, miss, bm]);
+      return this.btAuto(false).then((bm) => this.divSync(false).catch(() => { }).then(() => [txt, miss, bm]));
     }).then(([txt, miss, bm]) => {
       try { window.localStorage.setItem('hmm_px_sync', String(Date.now())); } catch (e) { }
       const msg = this.pxBuild(txt, 'live-sync.csv', { noBt: true }); if (!auto) this.sfx('coin');
@@ -3178,6 +3226,12 @@ class Component extends DCLogic {
     const st = this.state.sleep, P = this.slPresets();
     const mm = Math.floor((st.left || 0) / 60), ss = (st.left || 0) % 60;
     return {
+      ...(() => { const V = this.divCalc(), man = (x) => this.fmtMan1(x / 10000) + '만원', dt = V.asof ? new Date(V.asof) : null; return {
+        shDivOn: V.annual > 0, shDivNone: !(V.annual > 0),
+        shDivAnnual: man(V.annual), shDivAfter: man(V.after), shDivMonth: man(V.after / 12), shDivYield: V.total > 0 ? (V.annual / V.total * 100).toFixed(2) + '%' : '—',
+        shDivRows: V.rows.slice(0, 6).map((x) => ({ t: x.t, a: man(x.a), y: x.y.toFixed(2) + '%', w: Math.max(3, Math.round(x.a / (V.rows[0] ? V.rows[0].a : 1) * 100)) + '%' })),
+        shDivWarn: V.annual > 2e7, shDivNote: [dt ? '최근 12개월 실제 배당 기준 (' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' 동기화)' : '아직 동기화 전이라 대표 종목은 평균 배당률로 추정', V.est.length ? '추정: ' + V.est.join(', ') : '', V.miss.length ? '배당 정보 없음: ' + V.miss.join(', ') : ''].filter(Boolean).join(' · '),
+        shDivGo: () => { this.sfx('click'); this.divSync(true); } }; })(),
       slPresets: P.map((p) => ({ name: p.name, desc: p.desc, bg: st.preset === p.id ? '#C9B8FF' : 'rgba(255,255,255,0.06)', fg: st.preset === p.id ? '#1B1630' : '#E6E0FF', pick: () => { this.setState({ sleep: Object.assign({}, this.state.sleep, { preset: p.id }) }); if (this.state.sleep.on) setTimeout(() => this.slStart(), 0); } })),
       slTimers: [15, 30, 45, 60, 0].map((v) => ({ label: v ? v + '분' : '계속', bg: st.mins === v ? '#C9B8FF' : 'rgba(255,255,255,0.06)', fg: st.mins === v ? '#1B1630' : '#E6E0FF', pick: () => { this.setState({ sleep: Object.assign({}, this.state.sleep, { mins: v }) }); if (this.state.sleep.on) setTimeout(() => this.slStart(), 0); } })),
       slOn: !!st.on, slBtn: st.on ? '멈추기' : '틀기',
