@@ -4220,6 +4220,7 @@ class Component extends DCLogic {
   pp(v) { if (v === null || v === undefined) return '—'; return (v > 0.05 ? '+' : (v < -0.05 ? '−' : '')) + Math.abs(v).toFixed(1) + '%p'; }
   neg(x) { return x < 0.05 ? '0.0%' : '−' + x.toFixed(1) + '%'; }
   renderVals() {
+    if (this.state.mode === 'market') this.state.mode = 'account';
     // 정비소 종목·백테스팅 데이터가 바뀌면 대시보드 '내 계좌'를 다시 계산
     try { this.shopLoad(); this.btLoad(); const mk = JSON.stringify([((this.state.shop || {}).rows || []).map((r) => [r.t, r.q, r.p, r.c]), (this.state.shop || {}).fx, this._phName, this._ph ? this._ph.dates.length : 0]); if (mk !== this._myAcctKey) { this._myAcctKey = mk; this.buildData(this.state.applied); } } catch (e) { }
     const k = this.state.tab, cur = this.state.cur, S0 = this.tab(k), T = S0.T;
@@ -4598,7 +4599,7 @@ class Component extends DCLogic {
       qBL: S.rel ? '덜 벌고 덜 아픔' : S.time ? '잃었지만 금방 회복' : '잃었지만 얕음', qBR: S.rel ? '더 벌고 덜 아픔' : '목표 구간',
       thText: thVisible ? (S.time ? '1년' : '한도 −15%') : '', thOn: thVisible ? 1 : 0, thTop: (ty / 6.2).toFixed(2) + '%',
       axisSw: mk([{ id: 'dd', name: '낙폭 깊이' }, { id: 'time', name: '잠긴 기간' }], this.state.xAxis || 'dd', (m) => { this.camView = null; this.setState({ xAxis: m }); }), axisSwOn: !S0.rel,
-      modes: mk([{ id: 'account', name: '일시불' }, { id: 'dca', name: '적립식' }, { id: 'relative', name: 'SPY 대비' }, { id: 'market', name: '시장' }], this.state.mode, (m) => this.setMode(m)),
+      modes: mk([{ id: 'account', name: '일시불' }, { id: 'dca', name: '적립식' }, { id: 'relative', name: 'SPY 대비' }], this.state.mode, (m) => this.setMode(m)),
       curs: mk([{ id: 'usd', name: '달러' }, { id: 'krw', name: '원화' }], cur, (c) => this.setCur(c)),
       speeds: this.speedOpts.map((o) => ({ name: o.name, sel: o.v === this.state.speed ? 'true' : 'false', bg: o.v === this.state.speed ? '#4FA3FF' : 'transparent', fg: o.v === this.state.speed ? '#0E1729' : '#C3CDDD', pick: () => this.setSpeed(o.v) })),
       tabs: this.tabs.map((t, n) => ({ name: t.name, sel: n === k ? 'true' : 'false', bg: n === k ? '#4FA3FF' : 'transparent', fg: n === k ? '#0E1729' : '#C3CDDD', pick: () => this.pickTab(n) })),
