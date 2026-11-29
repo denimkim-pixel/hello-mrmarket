@@ -4255,9 +4255,9 @@ class Component extends DCLogic {
       fx: '', cash: '0', tg: { '코어': '45', '방어': '25', '인컴': '15', '전략': '15' }, gold: '20', us: '4.00', kr: '3.00', saved: '' };
   }
   shopLoad() {
-    if (this.shopInit) return; this.shopInit = true;
+    if (this.shopInit || !this.state || !this.state.page) return;
     let d = null; try { const raw = window.localStorage && window.localStorage.getItem('hmm_shop_v1'); if (raw) d = JSON.parse(raw); } catch (e) { d = null; }
-    this.state.shop = Object.assign(this.shopDefault(), d || {});
+    this.state.shop = Object.assign(this.shopDefault(), d || {}); this.shopInit = true;
   }
   shopSave(sh) { try { window.localStorage && window.localStorage.setItem('hmm_shop_v1', JSON.stringify(sh)); } catch (e) { } }
   shopSet(patch) { const sh = Object.assign({}, this.state.shop, patch); sh.saved = new Date().toISOString().slice(0, 16).replace('T', ' '); this.shopSave(sh); this.setState({ shop: sh }); }
@@ -6065,6 +6065,7 @@ class Component extends DCLogic {
   // 대시보드 '내 계좌': 정비소 보유 종목을 지금 평가액 비중 그대로, 매달 맞춰 굴렸다면 (백테스팅 데이터 사용)
   myAcct(cur) {
     try {
+      if (!this.state || !this.state.page) return null;
       this.btLoad(); const P = this._ph; if (!P) return null;
       this.shopLoad(); const sh = this.state.shop || {}, n = (x) => { const v = parseFloat(String(x == null ? '' : x).replace(/,/g, '')); return isFinite(v) ? v : 0; };
       const fx = n(sh.fx) || this.fx[this.fx.length - 1], W = {};
