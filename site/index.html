@@ -223,19 +223,6 @@ input[type=range]{accent-color:#4FA3FF}
 <span style="font-size: 11px; color: #8393AE; line-height: 1.5">마지막 동기화: {{pxSyncLast}} · 백테스팅 데이터: {{btAutoTxt}}</span>
 </div>
 </sc-if>
-<button type="button" onClick="{{pxAltToggle}}" style="align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #3A4E74; background: transparent; color: #C3CDDD; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{pxAltLabel}}</button>
-<sc-if value="{{pxAltOpen}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 8px; background: #0E1729; border: 2px solid #8FD3B0; border-radius: 12px; padding: 12px">
-<span style="font-size: 14px; font-weight: 800; color: #8FD3B0">📈 시세 파일 올리기 (맥북 · 예비용)</span>
-<span style="font-size: 12px; color: #C3CDDD; line-height: 1.7">① 아래 <b>'종목 목록 받기'</b>로 hmm-tickers.csv를 다운로드 폴더에 저장 (정비소 보유 종목이 들어가요. 종목을 바꿨을 때만 다시 받으면 돼요)<br>② 맥북 터미널에서 <b style="font-family: 'IBM Plex Mono', monospace">cd ~/Downloads && python3 update_prices.py</b><br>③ 다운로드 폴더에 생긴 <b>price-history.csv</b>를 아래에서 올리기</span>
-<button type="button" onClick="{{pxTkDl}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 2px solid #8FD3B0; background: transparent; color: #8FD3B0; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">① 종목 목록 받기 ({{pxTkN}}개)</button>
-<label style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 10px; background: #8FD3B0; color: #0E1729; font-size: 14px; font-weight: 800; cursor: pointer">③ 시세 파일 올리기<input type="file" accept=".csv,text/csv" onChange="{{pxFileIn}}" style="display: none"></input></label>
-<span style="font-size: 12px; color: #9AA8BF">{{pxStatus}}</span>
-<sc-if value="{{pxHasMsg}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #8FD3B0">{{pxMsg}}</span></sc-if>
-<sc-if value="{{pxTkHas}}" hint-placeholder-val="{{ false }}"><textarea readonly="readonly" aria-label="종목 목록" value="{{pxTkTxt}}" style="width: 100%; box-sizing: border-box; min-height: 64px; padding: 6px 8px; border-radius: 8px; border: 1px solid #2C3B58; background: #16223A; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.4; user-select: text; -webkit-user-select: text"></textarea></sc-if>
-<span style="font-size: 11px; color: #8393AE; line-height: 1.6">한 번 올리면 오늘 · 대시보드 그래프가 빠진 날짜까지 채워지고, 정비소 보유 종목의 현재가와 백테스팅도 같이 바뀌어요. 기기마다 한 번씩 올려 주세요.</span>
-</div>
-</sc-if>
 
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; background: linear-gradient(180deg, #2A2418, #16223A); border: 2px solid #FFE58A; border-radius: 16px; padding: 14px">
@@ -2879,7 +2866,7 @@ class Component extends DCLogic {
       return this.btAuto(false).then((bm) => this.divSync(false).catch(() => { }).then(() => [txt, miss, bm]));
     }).then(([txt, miss, bm]) => {
       try { window.localStorage.setItem('hmm_px_sync', String(Date.now())); } catch (e) { }
-      const msg = this.pxBuild(txt, 'live-sync.csv', { noBt: true }); if (!auto) this.sfx('coin');
+      const msg = this.pxBuild(txt, 'live-sync.csv', { noBt: true, auto: !!auto }); if (!auto) this.sfx('coin');
       done('✓ ' + this.pxSyncLastTxt() + ' 동기화 · ' + msg.replace(/^✓\s*/, '').replace(' · 백테스팅 반영', '') + (miss ? ' · 못 찾은 종목: ' + miss : '') + (bm ? ' · 백테스팅 ' + bm : ''));
     }).catch(() => done(auto ? '' : '시세 서버에 연결하지 못했어요. 잠시 후 다시 눌러 주세요. 계속 안 되면 맥북 시세 파일로 올려 주세요.'));
   }
@@ -2976,9 +2963,11 @@ class Component extends DCLogic {
       prevVals = cur; fxPrev = fxv;
     });
     try { window.localStorage.setItem('hmm_px_ext', JSON.stringify(X)); } catch (er) { return '저장 공간이 부족해 그래프를 이어 붙이지 못했어요.'; }
-    const canReload = !this.inFrame() || !!(window.claude && window.claude.use);
-    if (canReload) setTimeout(() => { try { window.location.reload(); } catch (er) { } }, 1600);
-    return '✓ ' + add.length + '일치 시세를 이어 붙였어요 (' + lastTxt + '까지) · 보유 종목 ' + nShop + '개' + vTxt + ' · 백테스팅 반영. ' + (canReload ? '잠시 후 앱이 새로 열려요.' : '그래프는 앱을 다시 열면 반영돼요 (이 미리보기 화면에선 자동으로 새로 열 수 없어요).');
+    const canReload = !this.inFrame() || !!(window.claude && window.claude.use), quiet = !!(opt && opt.auto);
+    // 자동 동기화는 사용 중에 새로 고치지 않음(메뉴가 먹통·소리 끊김) → 앱을 내려 둘 때(백그라운드) 조용히 반영
+    if (canReload && quiet) { if (!window.__hmmLater) { window.__hmmLater = 1; document.addEventListener('visibilitychange', () => { if (document.hidden) { try { window.location.reload(); } catch (er) { } } }); } }
+    else if (canReload) setTimeout(() => { try { window.location.reload(); } catch (er) { } }, 1600);
+    return '✓ ' + add.length + '일치 시세를 이어 붙였어요 (' + lastTxt + '까지) · 보유 종목 ' + nShop + '개' + vTxt + ' · 백테스팅 반영. ' + (canReload && quiet ? '그래프는 앱을 잠깐 내렸다 다시 열면 반영돼요.' : canReload ? '잠시 후 앱이 새로 열려요.' : '그래프는 앱을 다시 열면 반영돼요 (이 미리보기 화면에선 자동으로 새로 열 수 없어요).');
   }
   btFile(e) {
     const f = e && e.target && e.target.files && e.target.files[0]; if (!f) return; const rd = new FileReader();
@@ -3506,7 +3495,7 @@ class Component extends DCLogic {
     const frameChip = (id, name) => ({ name: name, bg: (bc.frame || 'phone') === id ? '#FFE58A' : 'transparent', fg: (bc.frame || 'phone') === id ? '#0E1729' : '#E8EDF5', pick: () => this.setState({ bc: Object.assign({}, this.state.bc || {}, { frame: id }) }) });
     return {
       bcOn: on, bcSq: on && sq, bcPhone: on && !sq,
-      bcWrapW: on && sq ? '640px' : '1400px', bcWrapM: on && sq ? '0' : '0 auto', bcPadB: on && !sq ? '190px' : '0',
+      bcWrapW: on && sq ? '640px' : '1400px', bcWrapM: on && sq ? '0' : '0 auto', bcPadB: on && !sq ? '190px' : '76px',
       bcLine: sc.lines[bc.l] || '', bcNext: sc.lines[bc.l + 1] || (S[bc.s + 1] ? '▶ 다음: ' + S[bc.s + 1].t : '끝'),
       bcStep: on ? (bc.s + 1) + ' / ' + S.length + ' · ' + sc.t : '',
       bcPrev: step(-1), bcFwd: step(1), bcPause: () => { const b = Object.assign({}, this.state.bc || {}); b.paused = !b.paused; this.setState({ bc: b }, () => { if (!b.paused) this.bcTick(); else clearTimeout(this._bcT); }); }, bcPauseIco: bc.paused ? '▶' : '⏸', bcExit: () => this.bcEnd(),
