@@ -613,7 +613,9 @@ input[type=range]{accent-color:#4FA3FF}
 </sc-if>
 </div>
 <div data-bc="div" style="display: flex; flex-direction: column; gap: 10px; background: #2A2418; border: 1px solid #5A4520; border-radius: 16px; padding: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 17px; font-weight: 900; color: #F3CF85">💰 배당 예상 · 내 계좌</span><button type="button" onClick="{{shDivGo}}" style="min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F3CF85; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">🔄 배당 다시 받기</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 17px; font-weight: 900; color: #F3CF85">💰 배당 예상 · 내 계좌</span><div style="display: flex; gap: 6px"><button type="button" onClick="{{shDivGo}}" style="min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F3CF85; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">🔄 다시 받기</button><button type="button" onClick="{{fd_sDiv.toggle}}" style="min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F3CF85; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{fd_sDiv.lab}}</button></div></div>
+<sc-if value="{{fd_sDiv.closed}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #E8DFC8">연 배당 세후 {{shDivAfter}} · 월 평균 {{shDivMonth}} · 배당수익률 {{shDivYield}}</span></sc-if>
+<sc-if value="{{fd_sDiv.open}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{shDivOn}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px">
 <div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C9B88E">연 배당 (세전)</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 800">{{shDivAnnual}}</span></div>
@@ -637,7 +639,26 @@ input[type=range]{accent-color:#4FA3FF}
 </sc-if>
 <sc-if value="{{shDivNone}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #C9B88E">위에 보유 종목과 수량을 넣고 🔄 동기화를 누르면 계산돼요.</span></sc-if>
 <span style="font-size: 11px; color: #9A8A66; line-height: 1.6">{{shDivNote}} · 세후는 미국 주식 원천징수 15%, 국내 15.4%로 단순 계산했어요. 지난 1년 배당이 내년에도 같다는 보장은 없어요.</span>
+</sc-if>
 </div>
+<div data-bc="fire" style="display: flex; flex-direction: column; gap: 10px; background: #13281F; border: 1px solid #2F6B52; border-radius: 16px; padding: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 17px; font-weight: 900; color: #8FD3B0">🏁 FIRE 계산기 · 내 계좌</span><button type="button" onClick="{{fd_sFire.toggle}}" style="min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #2F6B52; background: transparent; color: #8FD3B0; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{fd_sFire.lab}}</button></div>
+<span style="font-size: 13px; color: #CFE9DC; line-height: 1.5">{{sfHead}}</span>
+<sc-if value="{{fd_sFire.open}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px; color: #CFE9DC"><span>목표 {{sfTarget}}</span><b>{{sfProg}}</b></div><div style="height: 12px; border-radius: 6px; background: #0B1A14; overflow: hidden"><div style="height: 100%; width: {{sfProgW}}; background: linear-gradient(90deg, #2F9E74, #8FD3B0)"></div></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px">
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #9CC7B4">도달 예상</span><span style="font-size: 20px; font-weight: 900">{{sfWhen}}</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #9CC7B4">지금 멈추면 생활비 유지</span><span style="font-size: 20px; font-weight: 900; color: {{sfLastC}}">{{sfLast}}</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #9CC7B4">배당이 생활비를 채우는 비율</span><span style="font-size: 16px; font-weight: 800">{{sfDiv}}</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #9CC7B4">한도({{sfLimTxt}}) 폭락 시 인출률</span><span style="font-size: 16px; font-weight: 800; color: {{sfStressC}}">{{sfStress}}</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px">
+<sc-for list="{{sfIn}}" as="fi" hint-placeholder-count="6"><label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #9CC7B4">{{fi.label}}<span style="display: flex; align-items: center; gap: 4px"><input type="text" inputmode="decimal" value="{{fi.value}}" placeholder="{{fi.ph}}" onInput="{{fi.on}}" style="flex: 1; min-width: 0; min-height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid #2F6B52; background: #0B1A14; color: #F4F7FB; font: inherit; font-size: 14px"><span style="color: #9CC7B4">{{fi.unit}}</span></span></label></sc-for>
+</div>
+<span style="font-size: 11px; color: #7FA898; line-height: 1.6">목표 자산 = 1년 생활비 ÷ 안전 인출률. 현재 자산을 비워 두면 정비소 평가액을 써요. 수익률은 물가를 뺀 실질 기준으로 매달 굴려 계산해요. 배당 비율은 위 배당 예상(세후)으로 계산해요. 교육용 추정이에요.</span>
+</sc-if>
+</div>
+
 <div style="display: flex; flex-direction: column; gap: 10px; background: #1B1830; border: 1px solid #5B4A80; border-radius: 16px; padding: 14px">
 <button type="button" onClick="{{btToggle}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0; border: 0; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer; text-align: left"><span style="font-size: 16px; font-weight: 800">🔁 내 계좌 그대로 되돌려 보기 <span style="font-size: 13px; color: #C49BFF">(백테스팅)</span></span><span style="font-size: 12px; color: #C49BFF">열기 / 닫기</span></button>
 <span style="font-size: 12px; color: #9AA8BF; line-height: 1.5">지금 보유 비중 그대로 과거를 달렸다면 어땠을까? 🔄 동기화 때 보유 종목의 10년 시세를 알아서 받아 와요. 파일 올릴 필요 없어요.</span>
@@ -2433,6 +2454,8 @@ class Component extends DCLogic {
     if (!this.silentEl && typeof Audio !== 'undefined') {
       try { const el = new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='); el.loop = true; el.setAttribute('playsinline', ''); const pr = el.play(); if (pr && pr.catch) pr.catch(() => { this.silentEl = null; }); this.silentEl = el; } catch (e) { }
     }
+    if (!window.__hmmAuVis) { window.__hmmAuVis = 1; const pause = () => { try { this.auStop(); if (this.AU && this.AU.ctx.state === 'running') this.AU.ctx.suspend(); if (this.silentEl) this.silentEl.pause(); } catch (e) { } };
+      document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }); window.addEventListener('pagehide', pause); window.addEventListener('blur', () => { if (document.hidden) pause(); }); }
     if (!this.AU) {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       const ctx = new AC(), master = ctx.createGain(), mus = ctx.createGain(), sfx = ctx.createGain();
@@ -3269,6 +3292,24 @@ class Component extends DCLogic {
         shDivRows: V.rows.slice(0, 6).map((x) => ({ t: x.t, a: man(x.a), y: x.y.toFixed(2) + '%', w: Math.max(3, Math.round(x.a / (V.rows[0] ? V.rows[0].a : 1) * 100)) + '%' })),
         shDivWarn: V.annual > 2e7, shDivNote: [dt ? '최근 12개월 실제 배당 기준 (' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' 동기화)' : '아직 동기화 전이라 대표 종목은 평균 배당률로 추정', V.est.length ? '추정: ' + V.est.join(', ') : '', V.miss.length ? '배당 정보 없음: ' + V.miss.join(', ') : ''].filter(Boolean).join(' · '),
         shDivGo: () => { this.sfx('click'); this.divSync(true); } }; })(),
+      ...(() => { let F = this.state.sfire; if (!F) { try { F = JSON.parse(window.localStorage.getItem('hmm_fire_v1') || 'null'); } catch (e) { } F = Object.assign({ asset: '', spend: '400', save: '0', ret: '6', infl: '2.5', wr: '4' }, F || {}); this.state.sfire = F; }
+        const V = this.divCalc(), nn = (x, d) => { const v = parseFloat(String(x == null ? '' : x).replace(/,/g, '')); return isFinite(v) ? v : d; };
+        const acc = V.total / 1e4, A0 = nn(F.asset, acc), sp = nn(F.spend, 0) * 12, sv = nn(F.save, 0), rr = nn(F.ret, 0) / 100, inf = nn(F.infl, 0) / 100, wr = Math.max(0.5, nn(F.wr, 4)) / 100;
+        const target = sp / wr, real = (1 + rr) / (1 + inf) - 1, rm = Math.pow(1 + real, 1 / 12) - 1;
+        let yrs = null; if (A0 >= target) yrs = 0; else { let a = A0; for (let m = 1; m <= 720; m++) { a = a * (1 + rm) + sv; if (a >= target) { yrs = m / 12; break; } } }
+        let last = null; { let a = A0; for (let m = 1; m <= 1200; m++) { a = a * (1 + rm) - sp / 12; if (a <= 0) { last = m / 12; break; } } }
+        const PL = this.plLoad() || {}, lim = (+PL.lim) || this.state.ddLimit || 20, stA = A0 * (1 - lim / 100), stW = stA > 0 ? sp / stA * 100 : 0;
+        const eok = (man) => man >= 10000 ? (man / 10000).toFixed(man >= 100000 ? 1 : 2).replace(/\.?0+$/, '') + '억' : Math.round(man).toLocaleString('ko-KR') + '만';
+        const fin = (k, label, unit, ph) => ({ label: label, unit: unit, ph: ph || '', value: F[k], on: (e) => { const f2 = Object.assign({}, this.state.sfire); f2[k] = e.target.value; this.setState({ sfire: f2 }); try { window.localStorage.setItem('hmm_fire_v1', JSON.stringify(f2)); } catch (er) { } } });
+        return {
+          sfHead: sp > 0 ? '한 달 ' + eok(sp / 12) + '원을 쓰려면 ' + eok(target) + '원이 필요해요. 지금 ' + eok(A0) + '원 (' + (F.asset === '' ? '정비소 평가액' : '직접 입력') + ').' : '월 생활비를 넣으면 계산해요.',
+          sfTarget: eok(target) + '원', sfProg: target > 0 ? Math.min(999, A0 / target * 100).toFixed(0) + '%' : '—', sfProgW: Math.min(100, target > 0 ? A0 / target * 100 : 0).toFixed(1) + '%',
+          sfWhen: yrs === null ? '60년 안엔 어려움' : yrs === 0 ? '이미 도달 🎉' : yrs.toFixed(1) + '년 후',
+          sfLast: last === null ? '100년 이상' : last.toFixed(0) + '년', sfLastC: last === null || last >= 50 ? '#8FD3B0' : last >= 30 ? '#F3CF85' : '#FFB59C',
+          sfDiv: sp > 0 ? (V.after / 1e4 / sp * 100).toFixed(0) + '% (월 ' + eok(V.after / 1e4 / 12) + '원)' : '—',
+          sfLimTxt: '−' + lim + '%', sfStress: (sp / Math.max(1, A0) * 100).toFixed(1) + '% → ' + stW.toFixed(1) + '%', sfStressC: stW > 5 ? '#FFB59C' : '#8FD3B0',
+          sfIn: [fin('spend', '월 생활비', '만원'), fin('save', '월 추가 적립', '만원'), fin('ret', '예상 연 수익률', '%'), fin('infl', '물가상승률', '%'), fin('wr', '안전 인출률', '%'), fin('asset', '현재 자산 (비우면 자동)', '만원', Math.round(acc).toLocaleString('ko-KR'))]
+        }; })(),
       slPresets: P.map((p) => ({ name: p.name, desc: p.desc, bg: st.preset === p.id ? '#C9B8FF' : 'rgba(255,255,255,0.06)', fg: st.preset === p.id ? '#1B1630' : '#E6E0FF', pick: () => { this.setState({ sleep: Object.assign({}, this.state.sleep, { preset: p.id }) }); if (this.state.sleep.on) setTimeout(() => this.slStart(), 0); } })),
       slTimers: [15, 30, 45, 60, 0].map((v) => ({ label: v ? v + '분' : '계속', bg: st.mins === v ? '#C9B8FF' : 'rgba(255,255,255,0.06)', fg: st.mins === v ? '#1B1630' : '#E6E0FF', pick: () => { this.setState({ sleep: Object.assign({}, this.state.sleep, { mins: v }) }); if (this.state.sleep.on) setTimeout(() => this.slStart(), 0); } })),
       slOn: !!st.on, slBtn: st.on ? '멈추기' : '틀기',
@@ -3285,8 +3326,8 @@ class Component extends DCLogic {
     const F = this.state.fd;
     const save = (o) => { this.setState({ fd: o }); try { window.localStorage.setItem('hmm_fold_v1', JSON.stringify(o)); } catch (e) { } };
     const out = {};
-    const SHOP = ['sWheel', 'sSec', 'sIn', 'sPlan', 'sRule'], DASH = ['dStat', 'dRec', 'dDiv', 'dFire', 'dAdv'];
-    SHOP.concat(DASH).forEach((k) => { const open = F[k] !== false; out['fd_' + k] = { open: open, lab: open ? '접기 ▴' : '펼치기 ▾', toggle: () => { this.sfx('click'); const o = Object.assign({}, this.state.fd); o[k] = !open; save(o); } }; });
+    const SHOP = ['sWheel', 'sSec', 'sIn', 'sPlan', 'sRule', 'sDiv', 'sFire'], DASH = ['dStat', 'dRec', 'dDiv', 'dFire', 'dAdv'];
+    SHOP.concat(DASH).forEach((k) => { const open = F[k] !== false; out['fd_' + k] = { open: open, closed: !open, lab: open ? '접기 ▴' : '펼치기 ▾', toggle: () => { this.sfx('click'); const o = Object.assign({}, this.state.fd); o[k] = !open; save(o); } }; });
     const shopAnyOpen = SHOP.some((k) => F[k] !== false) || this.state.shopListOpen !== false || !!(this.state.bt && this.state.bt.open);
     const dashAnyOpen = DASH.some((k) => F[k] !== false);
     out.fdShopAllLabel = shopAnyOpen ? '모두 접기 ▴' : '모두 펼치기 ▾';
