@@ -2988,7 +2988,8 @@ class Component extends DCLogic {
     try { window.localStorage.setItem('hmm_px_ext', JSON.stringify(X)); } catch (er) { return '저장 공간이 부족해 그래프를 이어 붙이지 못했어요.'; }
     const canReload = !this.inFrame() || !!(window.claude && window.claude.use), quiet = !!(opt && opt.auto);
     // 자동 동기화는 사용 중에 새로 고치지 않음(메뉴가 먹통·소리 끊김) → 앱을 내려 둘 때(백그라운드) 조용히 반영
-    if (canReload && quiet) { if (!window.__hmmLater) { window.__hmmLater = 1; document.addEventListener('visibilitychange', () => { if (document.hidden) { try { window.location.reload(); } catch (er) { } } }); } }
+    // 아이폰은 백그라운드에서 네트워크를 끊어서, 숨겨질 때 새로 고치면 '네트워크 유실' 검은 화면이 됨 → 앱으로 돌아오는 순간(보이게 될 때) 새로 고침
+    if (canReload && quiet) { window.__hmmPendingReload = 1; if (!window.__hmmLater) { window.__hmmLater = 1; let wasHidden = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { wasHidden = true; return; } if (wasHidden && window.__hmmPendingReload && navigator.onLine !== false) { window.__hmmPendingReload = 0; setTimeout(() => { try { window.location.reload(); } catch (er) { } }, 150); } }); } }
     else if (canReload) setTimeout(() => { try { window.location.reload(); } catch (er) { } }, 1600);
     return '✓ ' + add.length + '일치 시세를 이어 붙였어요 (' + lastTxt + '까지) · 보유 종목 ' + nShop + '개' + vTxt + ' · 백테스팅 반영. ' + (canReload && quiet ? '그래프는 앱을 잠깐 내렸다 다시 열면 반영돼요.' : canReload ? '잠시 후 앱이 새로 열려요.' : '그래프는 앱을 다시 열면 반영돼요 (이 미리보기 화면에선 자동으로 새로 열 수 없어요).');
   }
