@@ -430,6 +430,7 @@ input[type=range]{accent-color:#4FA3FF}
 <span style="font-size: 16px; font-weight: 800">실러 CAPE · 10년 이익으로 본 주가</span>
 <span style="font-size: 12px; color: #C3CDDD; line-height: 1.6">로버트 실러의 CAPE는 S&amp;P 500 가격을 최근 10년 물가 조정 이익의 평균으로 나눈 값이에요. 한 해 이익의 들쭉날쭉을 걸러서 "지금 주식이 장기적으로 비싼가"를 봅니다. 높을수록 이후 10년 수익률이 낮았던 경향이 있어요.</span>
 <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #C3CDDD">지금 CAPE<input type="text" inputmode="decimal" aria-label="실러 CAPE" value="{{cyCapeIn}}" onChange="{{onCyCape}}" style="width: 100px; min-height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid #3A4E74; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 16px; text-align: right"></input>배</label>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; color: #9AA8BF">{{cyCapeAutoTxt}}</span><sc-if value="{{cyCapeManual}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{cyCapeReset}}" style="min-height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #C3CDDD; font: inherit; font-size: 12px; cursor: pointer">↺ 자동 추정으로</button></sc-if></div>
 <sc-if value="{{cyCapeOk}}" hint-placeholder-val="{{ true }}">
 <div style="position: relative; height: 26px; border-radius: 13px; background: linear-gradient(90deg, #8FD3B0 0%, #8FD3B0 24%, #C3CDDD 34%, #F3CF85 50%, #FF9B7A 60%, #E05A5A 100%)"><div style="position: absolute; top: -5px; left: {{cyCapeL}}; width: 8px; height: 36px; margin-left: -4px; border-radius: 4px; background: #FFFFFF; border: 2px solid #0E1729"></div></div>
 <div style="display: flex; justify-content: space-between; font-size: 10px; color: #9AA8BF; font-family: 'IBM Plex Mono', monospace"><span>0</span><span>12</span><span>17 평균</span><span>25</span><span>30</span><span>40</span><span>50</span></div>
@@ -459,7 +460,7 @@ input[type=range]{accent-color:#4FA3FF}
 <span>· 예전보다 높게 나오는 이유: 회계 기준 변화, 자사주 매입, 이익률이 높은 기술 기업 비중 증가, 낮았던 금리 때문에 "새로운 평균"이 올라갔다는 반론도 있어요.</span>
 <span>· 실러의 보완 지표: 금리를 함께 보는 초과 CAPE 수익률(1 ÷ CAPE − 10년 실질 국채 금리). 낮을수록 주식이 채권보다 덜 매력적이에요.</span>
 </div>
-<span style="font-size: 11px; color: #8393AE; line-height: 1.6">참고: 2026년 8월 CAPE는 약 41.2로 1,700여 개 월간 기록 중 상위 1% 수준이었어요. 기록 최고는 1999년 12월 44.2, 1929년 고점은 32.6, 장기 중간값은 약 17. 최신 값은 multpl.com이나 실러 교수 홈페이지에서 확인해 넣어 주세요. CAPE가 높아도 몇 년씩 더 오를 수 있어서 타이밍 도구로는 약해요.</span>
+<span style="font-size: 11px; color: #8393AE; line-height: 1.6">참고: 2026년 8월 CAPE는 약 41.2(실러 데이터)로 1,700여 개 월간 기록 중 상위 1% 수준이었어요. 기록 최고는 1999년 12월 44.2, 1929년 고점은 32.6, 장기 중간값은 약 17. 최신 값은 multpl.com이나 실러 교수 홈페이지에서 확인해 넣어 주세요. CAPE가 높아도 몇 년씩 더 오를 수 있어서 타이밍 도구로는 약해요.</span>
 </div>
 <div data-bc="vl" style="display: flex; flex-direction: column; gap: 10px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px">
 <span style="font-size: 16px; font-weight: 800">버핏지수 · 주식위험프리미엄</span>
@@ -2720,7 +2721,7 @@ class Component extends DCLogic {
   }
   // ================= 경제지표 동기화 (/api/macro) =================
   mcGet() { try { const r = window.localStorage.getItem('hmm_macro'); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-  mcSync() { fetch('/api/macro', { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((j) => { if (!j || !j.m) return; try { window.localStorage.setItem('hmm_macro', JSON.stringify(j)); } catch (e) { } if (j.m.cape && j.m.cape.v > 0) { this.cycLoad(); this.cycSet({ cape: j.m.cape.v.toFixed(1) }); } this.setState({ mcT: Date.now() }); }).catch(() => { }); }
+  mcSync() { fetch('/api/macro', { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((j) => { if (!j || !j.m) return; try { window.localStorage.setItem('hmm_macro', JSON.stringify(j)); } catch (e) { } if (j.m.cape && j.m.cape.v > 0 && (this.state.cyc || {}).capeMode !== 'manual') { this.cycLoad(); this.cycSet({ cape: j.m.cape.v.toFixed(1) }); } this.setState({ mcT: Date.now() }); }).catch(() => { }); }
   mcVals(curTab) {
     const on = this.pxSyncAvail(), J = this.mcGet(), M = (J && J.m) || {}, has = Object.keys(M).length > 0;
     const f2 = (x) => (x == null ? '—' : (+x).toFixed(2)), sg = (x) => (x > 0 ? '+' : '') + x.toFixed(2);
@@ -2739,7 +2740,7 @@ class Component extends DCLogic {
     add('hy', '하이일드 스프레드', '%p', (o) => o.v < 3 ? '아주 좁음 · 신용 느슨 (막스: 탐욕 쪽)' : o.v < 5 ? '보통' : '넓음 · 신용 긴장 (공포 쪽)', (o) => (o.v < 3 ? Y : o.v < 5 ? G : R));
     add('vix', 'VIX 공포지수', '', (o) => o.v < 15 ? '아주 평온 · 방심 주의' : o.v < 25 ? '보통' : o.v < 35 ? '불안' : '공포 · 패닉', (o) => (o.v < 15 ? Y : o.v < 25 ? G : R));
     add('tips', '10년 실질금리 (TIPS)', '%', (o) => o.v >= 2 ? '2% 이상 · 채권도 꽤 매력적' : o.v >= 1 ? '보통' : '낮음', (o) => (o.v >= 2 ? Y : G));
-    const BF = M.buffett, capeNow = (() => { this.cycLoad(); const c = parseFloat((this.state.cyc || {}).cape); return isFinite(c) && c > 0 ? c : (M.cape ? M.cape.v : null); })();
+    const BF = M.buffett, capeNow = this.capeNow();
     if (BF) rows.push({ n: '버핏지수 (시총 ÷ GDP)', v: BF.v.toFixed(0) + '%', ch: BF.p12 != null ? (BF.v > BF.p12 ? '▲ ' : '▼ ') + '1년 전 ' + BF.p12.toFixed(0) + '%' : '', note: '1951년 이후 상위 ' + Math.max(0.1, (1 - BF.rank) * 100).toFixed(1) + '% · 평균 ' + BF.avg.toFixed(0) + '%', c: BF.rank >= 0.9 ? R : BF.rank >= 0.7 ? Y : G });
     const erp = capeNow && M.tips ? 100 / capeNow - M.tips.v : null;
     if (erp != null) rows.push({ n: '주식위험프리미엄 (1/CAPE − 실질금리)', v: (erp >= 0 ? '+' : '') + erp.toFixed(2) + '%p', ch: '', note: erp < 0.5 ? '거의 0 이하 · 주식의 추가 보상이 얇음' : erp < 2 ? '얇은 편' : '보통 이상', c: erp < 0.5 ? R : erp < 2 ? Y : G });
@@ -3474,7 +3475,7 @@ class Component extends DCLogic {
   bcScenes() {
     const cur = this.state.cur, R = this.summaryVals(), rows = R.sumRows || [], spy = rows[0] || {}, pf = rows[2] || {}, me = rows.find((r) => r.name === '내 계좌');
     const C = this.coachVals(), MC = this.mcGet && this.mcGet(), M = (MC && MC.m) || {}, now = this.bmNow(), hide = this.state.bcHide !== false;
-    const BF = M.buffett, capeNow = (() => { this.cycLoad(); const c = parseFloat((this.state.cyc || {}).cape); return isFinite(c) && c > 0 ? c : (M.cape ? M.cape.v : null); })();
+    const BF = M.buffett, capeNow = this.capeNow();
     const erp = capeNow && M.tips ? 100 / capeNow - M.tips.v : null, dd = (now.dd * 100).toFixed(1);
     const goPage = (page, extra) => () => { this.stop(); this.setState(Object.assign({ page: page }, extra || {})); };
     const goCycle = (tab) => () => { this.stop(); this.cycLoad(); this.cycSet({ tab: tab }); this.setState({ page: 'cycle' }); };
@@ -3617,6 +3618,15 @@ class Component extends DCLogic {
   bmHomeLine() {
     try { const now = this.bmNow(); if (now.depth < 0.1) return null; const X = Math.max(0.1, Math.min(0.4, Math.floor(now.depth * 10) / 10)), L = this.bmLadder(X), d0 = L.deeper[0]; if (!L.n || !d0) return null; return '과거 −' + Math.round(X * 100) + '% 넘게 빠진 ' + L.n + '번 중 ' + d0.k + '번은 −' + Math.round(d0.y * 100) + '% 이상까지 갔어요 → 반등이 와도 한 번에 넣지 말고 나눠서'; } catch (e) { return null; }
   }
+  // CAPE 현재값: 손으로 넣지 않았으면 2026년 8월 실러 CAPE 41.2를 기준으로, 그 뒤 S&P 500(SPY) 등락과 이익(E10) 추세로 매일 추정
+  capeEst() {
+    if (this._capeE && this._capeE.n === (this._D && this._D.d.length)) return this._capeE;
+    const D = this._D; let a = 0, k = 0; for (let i = 0; i < D.d.length; i++) if (D.d[i] >= 20260801 && D.d[i] <= 20260831 && D.spy[i] != null) { a += D.spy[i]; k++; }
+    const li = D.d.length - 1, last = D.spy[li], ld = D.d[li]; if (!k || !last) return (this._capeE = { v: 41.2, d: 20260831, n: D.d.length });
+    const mo = (Math.floor(ld / 10000) - 2026) * 12 + (Math.floor(ld / 100) % 100) - 8 + ((ld % 100) - 15) / 30, g = (this.vlData().g || 0.007);
+    return (this._capeE = { v: +(41.2 * last / (a / k) / Math.pow(1 + g, Math.max(0, mo))).toFixed(1), d: ld, n: D.d.length });
+  }
+  capeNow() { this.cycLoad(); const S = this.state.cyc || {}, c = parseFloat(S.cape); if (S.capeMode === 'manual' && isFinite(c) && c > 0) return c; return this.capeEst().v; }
   cycLoad() { if (this._cycL) return; this._cycL = true; let d = null; try { const r = window.localStorage && window.localStorage.getItem('hmm_cycle_v1'); if (r) d = JSON.parse(r); } catch (e) { } this.state.cyc = Object.assign({ tab: 'sum', egg: '', growth: '', infl: '', marks: {}, cape: '41.2' }, d || {}); }
   cycSet(p) { const n = Object.assign({}, this.state.cyc, p); this.setState({ cyc: n }); try { const o = Object.assign({}, n); delete o.tab; window.localStorage.setItem('hmm_cycle_v1', JSON.stringify(o)); } catch (e) { } }
   calEvents() {
@@ -3707,7 +3717,7 @@ class Component extends DCLogic {
     const tempTxt = temp === null ? '아래 12문항에 답하면 온도가 나와요' : temp >= 75 ? '뜨거움 · 탐욕 구간' : temp >= 58 ? '따뜻함' : temp > 42 ? '보통' : temp > 25 ? '서늘함' : '차가움 · 공포 구간';
     const tempAdv = temp === null ? '' : temp >= 75 ? '막스: "남들이 탐욕스러울 때 조심하라." 공격을 줄이고 방어를 늘릴 때예요.' : temp >= 58 ? '조금씩 조심할 때. 무리한 레버리지나 유행 종목은 피하세요.' : temp > 42 ? '중립. 정해 둔 비중대로 꾸준히.' : temp > 25 ? '남들이 겁낼 때. 계획대로 조금씩 더 담을 만해요.' : '막스: "남들이 두려워할 때 공격적으로." 장기 투자자에게 기회가 되는 때예요.';
     // CAPE
-    const cape = parseFloat(S.cape), cOk = isFinite(cape) && cape > 0;
+    const cape = this.capeNow(), cOk = isFinite(cape) && cape > 0, capeAuto = S.capeMode !== 'manual';
     const capeZone = !cOk ? '' : cape >= 40 ? '역사적 극단 · 1999~2000년 닷컴 버블 수준' : cape >= 30 ? '매우 비쌈 · 1929년 고점(32.6)보다 높은 구간' : cape >= 25 ? '비쌈' : cape >= 17 ? '보통 ~ 조금 비쌈 (장기 평균 약 17)' : cape >= 12 ? '쌈' : '아주 쌈 · 역사적 바닥권';
     const CP = {"start":"1881-01","step":3,"v":[18.5,17.9,18.1,16.3,15.7,14.9,15.2,15.8,15.3,15.5,15.9,15.1,14.4,14.3,13.0,13.3,13.1,13.6,14.3,16.0,16.7,16.8,17.9,18.6,17.5,17.8,17.4,15.9,15.4,15.0,15.3,15.7,15.8,16.1,16.9,17.1,17.2,17.3,17.6,15.5,15.4,15.4,15.6,17.7,19.0,19.9,19.2,19.0,17.7,17.1,14.3,15.3,15.7,17.4,16.3,16.5,16.5,16.4,17.6,17.9,16.6,17.6,16.6,16.4,17.0,16.7,18.6,19.0,19.2,17.7,19.9,19.9,22.9,23.1,21.6,20.1,18.7,18.9,17.7,18.1,21.0,24.4,23.1,22.2,22.3,22.8,22.4,20.6,20.3,19.0,16.9,15.2,15.9,15.6,16.0,17.6,18.5,19.5,19.2,19.9,20.1,18.9,18.2,18.1,17.2,14.7,13.6,10.8,11.9,12.4,13.3,13.7,14.8,14.7,15.2,15.0,14.6,13.6,12.3,13.9,14.1,14.8,15.1,13.1,13.8,13.7,13.8,13.9,13.2,12.4,11.5,11.5,11.6,11.5,10.7,10.6,10.4,11.4,11.1,12.6,12.5,11.9,11.8,12.1,11.0,9.6,9.0,7.4,6.6,6.5,6.4,6.3,6.1,6.5,7.0,6.8,6.0,5.6,5.1,5.3,5.1,5.3,5.2,5.5,6.3,7.3,7.6,8.4,8.2,8.4,7.3,7.3,8.1,7.9,8.4,8.4,9.7,9.5,10.0,10.7,11.3,10.4,11.9,12.4,13.2,14.5,15.8,17.5,18.8,21.3,21.1,23.6,27.1,27.6,29.9,29.0,22.3,25.8,21.6,18.2,16.7,16.9,15.5,11.2,9.3,7.2,5.8,8.5,8.7,8.7,13.8,11.7,13.0,13.5,11.7,11.1,11.5,11.1,13.2,14.8,17.1,18.7,19.4,20.9,21.6,20.6,19.6,14.4,13.5,11.8,14.8,16.1,15.6,13.9,15.3,16.8,16.4,16.4,13.4,14.3,13.9,12.4,12.7,11.6,10.1,8.5,9.2,9.6,10.2,11.0,11.8,11.2,11.1,10.9,11.7,11.6,12.0,12.6,12.9,14.4,15.6,16.0,14.5,11.4,11.5,10.9,11.7,11.1,10.4,10.8,11.1,10.8,10.2,9.8,9.6,10.2,10.8,11.2,10.5,11.7,11.9,11.9,11.8,12.3,12.5,12.2,12.7,12.1,13.0,12.2,11.8,11.4,12.0,12.9,13.8,14.6,16.0,16.7,18.4,17.8,18.3,19.4,18.9,17.4,16.7,16.1,16.9,14.2,13.8,13.9,15.0,16.6,18.0,18.4,19.1,18.0,18.3,17.4,17.4,16.6,18.5,20.4,20.1,20.9,21.2,20.7,17.1,16.7,19.3,20.1,20.0,20.9,21.6,22.4,23.0,23.2,23.3,23.4,22.3,23.8,24.1,23.1,21.4,18.8,20.4,21.7,21.8,22.1,21.5,21.3,21.8,22.0,21.2,20.4,18.7,18.4,17.1,15.9,13.7,15.1,16.5,17.9,16.9,16.4,17.3,17.9,17.4,17.5,18.7,16.9,15.9,15.9,13.5,12.6,10.4,8.7,8.9,10.2,10.9,10.3,11.2,11.7,11.8,11.3,11.4,10.6,10.6,9.8,9.2,9.3,9.4,9.5,9.3,9.1,8.8,8.7,8.8,7.8,8.9,9.4,9.3,9.1,8.4,7.7,7.4,7.3,6.6,8.0,8.8,9.5,10.0,10.0,9.9,9.3,8.9,9.6,10.0,10.4,11.0,10.6,11.7,13.6,13.6,13.4,14.9,16.2,17.3,15.5,13.9,14.4,14.6,14.8,15.1,15.7,17.0,17.6,17.1,16.8,17.8,14.8,15.6,18.2,18.1,18.4,19.8,19.3,19.6,19.4,20.3,20.5,20.6,21.1,21.4,20.1,20.1,20.4,20.2,21.6,23.4,23.9,24.8,25.4,24.9,26.5,28.3,27.6,32.8,32.9,32.9,37.3,38.3,33.8,40.6,42.7,43.8,40.5,43.8,43.5,42.8,39.4,37.0,32.2,32.2,28.6,30.3,29.0,23.5,22.0,22.9,22.4,24.9,25.7,27.7,26.9,25.7,25.4,26.6,25.4,26.3,24.9,26.5,26.1,24.7,26.5,27.2,27.0,27.4,27.3,24.0,23.4,20.9,16.4,15.2,15.0,16.7,19.4,20.5,21.8,19.7,21.2,23.0,23.1,22.6,20.2,21.2,21.8,21.0,21.6,21.9,22.6,23.5,23.8,24.9,24.8,25.8,25.2,26.5,26.8,26.4,25.5,24.2,25.9,26.7,26.5,28.1,28.9,30.0,30.9,33.3,31.0,31.9,31.0,28.4,30.1,30.0,28.8,31.0,25.9,29.6,31.3,34.5,36.7,37.4,37.2,36.9,33.9,29.0,27.1,28.3,28.8,30.9],"last":"2023-09"};
     const W = 600, H = 200, cmax = 50, xs = (i) => (i / (CP.v.length - 1) * (W - 40) + 30).toFixed(1), ys = (v) => (H - 20 - Math.min(v, cmax) / cmax * (H - 30)).toFixed(1);
@@ -3738,7 +3748,7 @@ class Component extends DCLogic {
       cyDqHas: !!dk, cyDqName: dk ? DQ[dk][0] : '', cyDqDesc: dk ? DQ[dk][1] : '', cyDqWheel: dk ? DQ[dk][2] : '',
       cyMarks: MK.map((x, i) => ({ k: x[0], lo: x[1], hi: x[2], b: [-1, 0, 1].map((v) => ({ t: v < 0 ? '❄' : v > 0 ? '🔥' : '·', bg: mv[i] === v ? (v < 0 ? '#7FB8FF' : v > 0 ? '#FF9B7A' : '#C3CDDD') : 'transparent', fg: mv[i] === v ? '#0E1729' : '#C3CDDD', pick: () => { const m2 = Object.assign({}, mv); m2[i] = v; this.cycSet({ marks: m2 }); } })) })),
       cyTemp: temp === null ? '—' : temp + '℃', cyTempTxt: tempTxt, cyTempAdv: tempAdv, cyTempW: temp === null ? '0%' : temp + '%', cyTempN: answered + ' / 12 문항',
-      cyCapeIn: S.cape, onCyCape: (e) => this.cycSet({ cape: e.target.value }), cyCapeZone: capeZone, cyCapeOk: cOk, cyCapeY: cOk ? (100 / cape).toFixed(1) + '%' : '—', cyCapeL: cOk ? Math.min(98, Math.max(2, cape / 50 * 100)).toFixed(1) + '%' : '0%',
+      cyCapeIn: capeAuto ? String(cape) : S.cape, onCyCape: (e) => this.cycSet({ cape: e.target.value, capeMode: 'manual' }), cyCapeAutoTxt: capeAuto ? '자동 추정 · ' + String(this.capeEst().d).replace(/(\d{4})(\d{2})(\d{2})/, '$1.$2.$3') + ' S&P 500 기준' : '직접 입력한 값', cyCapeManual: !capeAuto, cyCapeReset: () => this.cycSet({ capeMode: 'auto' }), cyCapeZone: capeZone, cyCapeOk: cOk, cyCapeY: cOk ? (100 / cape).toFixed(1) + '%' : '—', cyCapeL: cOk ? Math.min(98, Math.max(2, cape / 50 * 100)).toFixed(1) + '%' : '0%',
       cyCapePath: capePath, cyCapeNowY: cOk ? ys(cape) : '-10', cyCapeMeanY: ys(17), cyCapeY30: ys(30), cyCapeLastX: xs(CP.v.length - 1), cyCapeLastY: ys(CP.v[CP.v.length - 1]),
       cyCapeBins: BINS.map((b) => { const on = cOk && cape >= b[1] && cape < b[2]; return { name: b[0], med: (b[3] >= 0 ? '+' : '') + b[3].toFixed(1) + '%', rng: b[4].toFixed(1) + '% ~ ' + b[5].toFixed(1) + '%', bg: on ? '#2A2418' : 'transparent', fw: on ? '800' : '500', mark: on ? '◀ 지금' : '', c: b[3] < 0 ? '#FF9B7A' : b[3] < 5 ? '#F3CF85' : '#8FD3B0' }; })
     };
@@ -3909,7 +3919,7 @@ class Component extends DCLogic {
     const lim = this.state.ddLimit, pm = pf._p ? pf._p.mddW : 0;
     const pre = this.presets.find((p) => p.id === this.state.preset);
     const tu = this.state.tut, doneN = Object.keys(tu.done || {}).filter((k) => tu.done[k]).length;
-    const TMP = (() => { const M = this.mcGet && this.mcGet(); const m = M && M.m; if (!m) return null; const out = []; if (m.buffett) out.push((m.buffett.rank >= 0.9 ? '🔴' : m.buffett.rank >= 0.7 ? '🟡' : '🟢') + ' 버핏지수 ' + m.buffett.v.toFixed(0) + '%'); this.cycLoad(); const c = parseFloat((this.state.cyc || {}).cape) || (m.cape && m.cape.v); if (c && m.tips) { const e = 100 / c - m.tips.v; out.push((e < 0.5 ? '🔴' : e < 2 ? '🟡' : '🟢') + ' 위험프리미엄 ' + (e >= 0 ? '+' : '') + e.toFixed(2) + '%p'); } if (m.vix) out.push((m.vix.v >= 30 ? '🔴' : m.vix.v >= 20 ? '🟡' : '🟢') + ' VIX ' + m.vix.v.toFixed(1)); return out.length ? out : null; })();
+    const TMP = (() => { const M = this.mcGet && this.mcGet(); const m = M && M.m; if (!m) return null; const out = []; if (m.buffett) out.push((m.buffett.rank >= 0.9 ? '🔴' : m.buffett.rank >= 0.7 ? '🟡' : '🟢') + ' 버핏지수 ' + m.buffett.v.toFixed(0) + '%'); const c = this.capeNow(); if (c && m.tips) { const e = 100 / c - m.tips.v; out.push((e < 0.5 ? '🔴' : e < 2 ? '🟡' : '🟢') + ' 위험프리미엄 ' + (e >= 0 ? '+' : '') + e.toFixed(2) + '%p'); } if (m.vix) out.push((m.vix.v >= 30 ? '🔴' : m.vix.v >= 20 ? '🟡' : '🟢') + ' VIX ' + m.vix.v.toFixed(1)); return out.length ? out : null; })();
     return {
       sumBmTxt: this.bmHomeLine() || '', sumBmOn: !!this.bmHomeLine(), goBottom: () => { this.sfx('click'); this.cycLoad(); this.cycSet({ tab: 'bottom' }); this.setState({ page: 'cycle' }); },
       sumTempOn: !!TMP, sumTempTxt: TMP ? TMP.join('  ·  ') : '', goCycleH: () => { this.sfx('click'); this.setState({ page: 'cycle' }); },
