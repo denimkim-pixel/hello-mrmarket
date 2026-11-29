@@ -302,6 +302,38 @@ input[type=range]{accent-color:#4FA3FF}
 <span style="font-size: 11px; color: #8393AE; line-height: 1.5">각 도구는 내가 고른 판단을 모은 것이에요. 시장을 맞히려는 게 아니라, 지금 상황에서 어느 쪽에 대비해 둘지 정리하는 용도예요. 투자 권유가 아닙니다.</span>
 </div>
 </sc-if>
+<sc-if value="{{cyBm}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px; background: linear-gradient(180deg, #3A2338, #24182A); border: 1px solid #8A4A5E; border-radius: 16px; padding: 14px">
+<span style="font-size: 18px; font-weight: 900; color: #FFD6E2">🐾 찐 바닥 측정기</span>
+<span style="font-size: 13px; color: #E8C9D4; line-height: 1.6">"지금 살까?"가 아니라 <b style="color: #FFFFFF">"과거엔 이럴 때 얼마나 더 떨어졌나"</b>를 보여 줘요. 반등에 흥분해서 한 번에 몰아 사는 걸 막는 브레이크예요.</span>
+<div style="display: flex; flex-direction: column; gap: 2px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 10px 12px"><span style="font-size: 12px; color: #E8C9D4">지금 S&amp;P 500</span><span style="font-size: 15px; font-weight: 800; line-height: 1.5">{{bmNowTxt}}</span><span style="font-size: 11px; color: #B89AA6">{{bmAsof}}</span></div>
+<sc-if value="{{bmCalm}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #FFE58A; line-height: 1.5">{{bmCalmTxt}}</span></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px">
+<span style="font-size: 16px; font-weight: 900">① 이만큼 빠지면, 결국 어디까지 갔나</span>
+<div role="group" aria-label="낙폭 단계" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-size: 12px; color: #9AA8BF">고점 대비</span><sc-for list="{{bmXs}}" as="bx" hint-placeholder-count="4"><button type="button" onClick="{{bx.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #8A4A5E; background: {{bx.bg}}; color: {{bx.fg}}; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{bx.name}}</button></sc-for><sc-if value="{{bmAutoOn}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{bmAuto}}" style="min-height: 34px; padding: 0 10px; border-radius: 9px; border: 1px dashed #5A6C8F; background: transparent; color: #C3CDDD; font: inherit; font-size: 12px; cursor: pointer">지금 상태로</button></sc-if></div>
+<span style="font-size: 13px; color: #C3CDDD">{{bmLadHead}}</span>
+<sc-for list="{{bmLadder}}" as="ld" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr) 82px; gap: 8px; align-items: center"><span style="font-size: 12px; color: #E8EDF5">{{ld.lab}}</span><div style="height: 14px; border-radius: 7px; background: #0E1729; overflow: hidden"><div style="height: 100%; width: {{ld.w}}; background: {{ld.c}}"></div></div><span style="font-size: 12px; font-weight: 800; text-align: right; font-family: 'IBM Plex Mono', monospace">{{ld.txt}}</span></div>
+</sc-for>
+<span style="font-size: 13px; color: #E8EDF5; line-height: 1.6">{{bmLadSay}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px">
+<span style="font-size: 16px; font-weight: 900">② 반등이 나왔을 때, 찐 바닥이었나</span>
+<div role="group" aria-label="반등 크기" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-size: 12px; color: #9AA8BF">저점에서</span><sc-for list="{{bmRs}}" as="br" hint-placeholder-count="4"><button type="button" onClick="{{br.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #8A4A5E; background: {{br.bg}}; color: {{br.fg}}; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{br.name}}</button></sc-for><span style="font-size: 12px; color: #9AA8BF">반등</span></div>
+<span style="font-size: 13px; color: #C3CDDD">{{bmCatHead}}</span>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-size: 30px; color: #FF9B7A; font-family: 'IBM Plex Mono', monospace">{{bmCatBig}}</b><span style="font-size: 13px; color: #FFB59C; font-weight: 800">저점을 다시 깸 {{bmCatPct}}</span></div>
+<span style="font-size: 13px; color: #E8EDF5; line-height: 1.6">{{bmCatSay}}</span>
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 4px">
+<span style="font-size: 12px; color: #9AA8BF">최근 사례</span>
+<sc-for list="{{bmCases}}" as="cs" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid #1E2A44"><span style="font-size: 12px; color: #9AA8BF; font-family: 'IBM Plex Mono', monospace">{{cs.d}}</span><span style="font-size: 12px; color: #C3CDDD">{{cs.sit}}</span><span style="font-size: 12px; font-weight: 800; color: {{cs.c}}">{{cs.res}}</span></div></sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start; background: #13281F; border: 2px solid #2F6B52; border-radius: 16px; padding: 14px"><span style="font-size: 22px">🧭</span><span style="font-size: 14px; font-weight: 800; color: #B8F0D0; line-height: 1.6">{{bmTodo}}</span></div>
+<span style="font-size: 11px; color: #8393AE; line-height: 1.6">{{bmNote}}</span>
+</div>
+</sc-if>
 <sc-if value="{{cyCal}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 10px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px">
 <span style="font-size: 16px; font-weight: 800">📅 캘린더 · 흔들릴 날을 미리 알기</span>
@@ -647,6 +679,7 @@ input[type=range]{accent-color:#4FA3FF}
 </div>
 </sc-for>
 </div>
+<sc-if value="{{sumBmOn}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{goBottom}}" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; background: linear-gradient(180deg, #3A2338, #24182A); border: 1px solid #8A4A5E; border-radius: 14px; padding: 12px 14px; color: #F4F7FB; font: inherit; cursor: pointer"><span style="font-size: 13px; font-weight: 800; color: #FFB3C7">🐾 찐 바닥 측정기 ▶</span><span style="font-size: 14px; font-weight: 700; line-height: 1.6">{{sumBmTxt}}</span></button></sc-if>
 <sc-if value="{{sumTempOn}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{goCycleH}}" style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left; background: #16223A; border: 1px solid #2F7A6E; border-radius: 14px; padding: 12px 14px; color: #F4F7FB; font: inherit; cursor: pointer"><span style="font-size: 13px; font-weight: 800; color: #7FD1C1">🌡 시장 온도 · 비싼가 싼가 ▶</span><span style="font-size: 14px; font-weight: 700; line-height: 1.6">{{sumTempTxt}}</span><span style="font-size: 11px; color: #8393AE">온도계일 뿐, 떨어질 시점을 알려 주지는 않아요.</span></button></sc-if>
 <span style="font-size: 11px; color: #8393AE">과거 데이터 기반 교육용 화면이며 투자 권유가 아닙니다.</span>
 </section>
@@ -3262,6 +3295,69 @@ class Component extends DCLogic {
     }, 1500);
   }
   // ================= 시장 사이클 판정 =================
+  // ================= 찐 바닥 측정기: 과거 하락장에서 "더 떨어질 확률" 기저율 =================
+  // 실러 월별 총수익(1871~1992, 배당·물가 반영) + SPY 일별(1993~, 배당 포함)으로 하락 구간을 모아 통계를 냄. 매수 신호가 아니라 '한 번에 몰아 사지 않기' 브레이크.
+  bmSeries() {
+    if (this._bmS) return this._bmS;
+    const LD = this.lfData(), M = []; let v = 100;
+    for (let k = 0; k < LD.N; k++) { v *= 1 + LD.s[k]; const d = LD.ym(k) * 100 + 28; if (d >= 19930100) break; M.push([d, v]); }
+    const D = this._D, Dd = []; for (let k = 0; k < D.d.length; k++) if (D.spy[k] != null) Dd.push([D.d[k], D.spy[k]]);
+    this._bmS = { M: M, Dd: Dd }; return this._bmS;
+  }
+  bmCycles() {
+    if (this._bmC) return this._bmC;
+    const run = (S, pm) => { const out = []; let P = S[0][1], Pi = 0, Lw = P, Li = 0; for (let k = 1; k < S.length; k++) { const x = S[k][1]; if (x >= P) { if (1 - Lw / P >= 0.05) out.push({ peak: S[Pi][0], bottom: S[Li][0], depth: 1 - Lw / P, toBottom: (Li - Pi) / pm, toRec: (k - Pi) / pm }); P = x; Pi = k; Lw = x; Li = k; continue; } if (x < Lw) { Lw = x; Li = k; } } return out; };
+    const B = this.bmSeries(); this._bmC = run(B.M, 1).concat(run(B.Dd, 21)); return this._bmC;
+  }
+  bmEvents(X, R) {
+    this._bmE = this._bmE || {}; const key = X + '_' + R; if (this._bmE[key]) return this._bmE[key];
+    const run = (S, pm) => { const out = []; let P = S[0][1], Lw = P, trig = null;
+      const close = (end) => { if (trig) { let mn = Infinity, mi = -1; for (let q = trig.i + 1; q <= end; q++) if (S[q][1] < mn) { mn = S[q][1]; mi = q; } const nl = mn < trig.L; out.push({ d: S[trig.i][0], depth: trig.depth, b: trig.b, nl: nl, extra: nl ? 1 - mn / S[trig.i][1] : 0, toB: nl ? (mi - trig.i) / pm : 0 }); } trig = null; };
+      for (let k = 1; k < S.length; k++) { const x = S[k][1]; if (x >= P) { close(k); P = x; Lw = x; continue; } if (x < Lw) Lw = x; if (!trig && 1 - Lw / P >= X && x / Lw - 1 >= R) trig = { i: k, L: Lw, depth: 1 - Lw / P, b: x / Lw - 1 }; }
+      return out; };
+    const B = this.bmSeries(); this._bmE[key] = run(B.M, 1).concat(run(B.Dd, 21)); return this._bmE[key];
+  }
+  bmNow() {
+    const S = this.bmSeries().Dd; let P = 0, Pi = 0, Lw = Infinity, Li = 0;
+    S.forEach((x, k) => { if (x[1] >= P) { P = x[1]; Pi = k; Lw = x[1]; Li = k; } if (x[1] < Lw) { Lw = x[1]; Li = k; } });
+    const c = S[S.length - 1][1];
+    return { peak: S[Pi][0], low: S[Li][0], asof: S[S.length - 1][0], depth: 1 - Lw / P, dd: 1 - c / P, b: c / Lw - 1 };
+  }
+  bmLadder(X) { const c = this.bmCycles().filter((e) => e.depth >= X), med = (a) => { a = a.slice().sort((p, q) => p - q); return a.length ? a[Math.floor(a.length / 2)] : 0; }; return { n: c.length, deeper: [0.2, 0.3, 0.4, 0.5].filter((y) => y > X + 0.001).map((y) => ({ y: y, k: c.filter((e) => e.depth >= y).length })), stop: c.filter((e) => e.depth < Math.max(0.2, X + 0.1)).length, recMed: med(c.map((e) => e.toRec)), list: c }; }
+  bmVals() {
+    const S = this.state.bm || {}, now = this.bmNow(), dt = (d) => String(d).replace(/(\d{4})(\d{2})(\d{2})/, '$1.$2.$3'), ym = (d) => String(d).slice(0, 4) + '.' + String(d).slice(4, 6);
+    const autoX = Math.max(0.1, Math.min(0.4, Math.floor(now.depth * 10) / 10)), autoR = now.b >= 0.2 ? 0.2 : now.b >= 0.15 ? 0.15 : now.b >= 0.1 ? 0.1 : 0.05;
+    const X = S.x || autoX, R = S.r || autoR, active = now.depth >= 0.1;
+    const set = (o) => () => { this.sfx('click'); this.setState({ bm: Object.assign({}, this.state.bm || {}, o) }); };
+    const chip = (v, cur, k, lab) => ({ name: lab, bg: Math.abs(v - cur) < 1e-9 ? '#FFB3C7' : 'transparent', fg: Math.abs(v - cur) < 1e-9 ? '#24182A' : '#E8C9D4', pick: set({ [k]: v }) });
+    const L = this.bmLadder(X), n = L.n, pc = (k) => (n ? Math.round(k / n * 100) : 0);
+    const ladder = [{ lab: '−' + Math.round(Math.max(0.2, X + 0.1) * 100) + '% 전에 멈춤', k: L.stop, c: '#8FD3B0' }].concat(L.deeper.map((d) => ({ lab: '−' + Math.round(d.y * 100) + '% 이상까지', k: d.k, c: d.y >= 0.4 ? '#E05A5A' : d.y >= 0.3 ? '#FF9B7A' : '#F3CF85' }))).map((r) => Object.assign(r, { w: pc(r.k) + '%', txt: r.k + '번 (' + pc(r.k) + '%)' }));
+    const E = this.bmEvents(X, R), nl = E.filter((e) => e.nl), med = (a) => { a = a.slice().sort((p, q) => p - q); return a.length ? a[Math.floor(a.length / 2)] : 0; };
+    const exMed = med(nl.map((e) => e.extra)), exMax = nl.reduce((m, e) => Math.max(m, e.extra), 0), tbMed = med(nl.map((e) => e.toB));
+    return {
+      cyBm: (this.state.cyc || {}).tab === 'bottom',
+      bmNowTxt: '고점(' + dt(now.peak) + ') 대비 ' + (now.dd * 100 <= 0.05 ? '0%' : '−' + (now.dd * 100).toFixed(1) + '%') + ' · 이번 하락의 저점 −' + (now.depth * 100).toFixed(1) + '% · 저점 대비 반등 +' + (now.b * 100).toFixed(1) + '%',
+      bmAsof: dt(now.asof) + ' 종가 · SPY 배당 포함',
+      bmActive: active, bmCalm: !active,
+      bmCalmTxt: '지금은 고점에서 −10%도 안 빠진 평범한 흔들림이에요. 아래 숫자는 "만약 이만큼 빠진다면"의 예시로 보세요.',
+      bmXs: [0.1, 0.2, 0.3, 0.4].map((v) => chip(v, X, 'x', '−' + v * 100 + '%')), bmRs: [0.05, 0.1, 0.15, 0.2].map((v) => chip(v, R, 'r', '+' + v * 100 + '%')),
+      bmAutoOn: !!(S.x || S.r), bmAuto: set({ x: 0, r: 0 }),
+      bmX: '−' + Math.round(X * 100) + '%', bmR: '+' + Math.round(R * 100) + '%',
+      bmLadHead: '과거 고점에서 −' + Math.round(X * 100) + '% 넘게 빠진 하락 ' + n + '번',
+      bmLadder: ladder,
+      bmLadSay: n && L.deeper[0] ? n + '번 중 ' + L.deeper[0].k + '번(' + pc(L.deeper[0].k) + '%)은 −' + Math.round(L.deeper[0].y * 100) + '% 이상으로 이어졌고, 나머지는 그 전에 멈췄어요. 고점 회복까지는 중간값 ' + Math.round(L.recMed) + '개월.' : '',
+      bmCatHead: '고점 −' + Math.round(X * 100) + '% 이후 저점에서 +' + Math.round(R * 100) + '% 반등했을 때 ' + E.length + '번',
+      bmCatBig: E.length ? nl.length + ' / ' + E.length : '—',
+      bmCatSay: E.length ? (nl.length ? nl.length + '번은 저점을 한 번 더 깼어요 (데드캣). 그때 반등 시점에 샀다면 중간값 −' + (exMed * 100).toFixed(0) + '%, 최악 −' + (exMax * 100).toFixed(0) + '%를 더 맞았고, 진짜 바닥까지 중간값 ' + Math.max(1, Math.round(tbMed)) + '개월이 더 걸렸어요.' : '이 조건에선 저점을 다시 깬 적이 없어요. 그래도 표본이 ' + E.length + '번뿐이에요.') : '이 조건에 맞는 과거 사례가 없어요.',
+      bmCatPct: E.length ? Math.round(nl.length / E.length * 100) + '%' : '',
+      bmCases: E.slice().reverse().slice(0, 12).map((e) => ({ d: e.d < 19930100 ? ym(e.d) : dt(e.d), sit: '−' + (e.depth * 100).toFixed(0) + '% 뒤 +' + (e.b * 100).toFixed(0) + '%', res: e.nl ? '❌ 데드캣 · 더 −' + (e.extra * 100).toFixed(0) + '%' : '✅ 찐 바닥', c: e.nl ? '#FF9B7A' : '#8FD3B0' })),
+      bmTodo: '그래서 할 일: 반등이 나와도 남은 현금을 한 번에 넣지 마세요. 3~6번으로 나눠 정비일마다 넣고, 약속한 낙폭 한도 안이면 팔지 않아요.',
+      bmNote: '데이터: 1871~1992년은 실러 교수의 S&P 월별 총수익(배당·물가 반영), 1993년부터는 SPY 일별(배당 포함). 월별 데이터는 달 중간의 깊은 저점을 놓쳐서 실제보다 얕게 잡혀요. 하락 구간마다 한 번만 세고, 아직 끝나지 않은 지금 하락은 빼요. 과거 기저율일 뿐, 이번에도 그렇다는 보장은 없어요.'
+    };
+  }
+  bmHomeLine() {
+    try { const now = this.bmNow(); if (now.depth < 0.1) return null; const X = Math.max(0.1, Math.min(0.4, Math.floor(now.depth * 10) / 10)), L = this.bmLadder(X), d0 = L.deeper[0]; if (!L.n || !d0) return null; return '과거 −' + Math.round(X * 100) + '% 넘게 빠진 ' + L.n + '번 중 ' + d0.k + '번은 −' + Math.round(d0.y * 100) + '% 이상까지 갔어요 → 반등이 와도 한 번에 넣지 말고 나눠서'; } catch (e) { return null; }
+  }
   cycLoad() { if (this._cycL) return; this._cycL = true; let d = null; try { const r = window.localStorage && window.localStorage.getItem('hmm_cycle_v1'); if (r) d = JSON.parse(r); } catch (e) { } this.state.cyc = Object.assign({ tab: 'sum', egg: '', growth: '', infl: '', marks: {}, cape: '41.2' }, d || {}); }
   cycSet(p) { const n = Object.assign({}, this.state.cyc, p); this.setState({ cyc: n }); try { const o = Object.assign({}, n); delete o.tab; window.localStorage.setItem('hmm_cycle_v1', JSON.stringify(o)); } catch (e) { } }
   calEvents() {
@@ -3336,7 +3432,7 @@ class Component extends DCLogic {
   }
   cycVals() {
     this.cycLoad(); const S = this.state.cyc;
-    const tabs = [['sum', '종합'], ['egg', '코스톨라니 달걀'], ['dalio', '달리오 4계절'], ['cape', '밸류에이션'], ['cal', '📅 캘린더']];
+    const tabs = [['sum', '종합'], ['egg', '코스톨라니 달걀'], ['dalio', '달리오 4계절'], ['cape', '밸류에이션'], ['bottom', '🐾 찐 바닥'], ['cal', '📅 캘린더']];
     const goTab = (t) => () => { this.sfx('click'); if (this.state.page !== 'cycle') this.setState({ page: 'cycle' }); this.cycSet({ tab: t }); };
     const curTab = S.tab;
     // Kostolany
@@ -3374,6 +3470,7 @@ class Component extends DCLogic {
       isCycle: this.state.page === 'cycle', goCycle: () => { this.sfx('click'); this.setState({ page: 'cycle' }); },
       ...this.mcVals(curTab),
       cycTabs: tabs.map((t) => ({ name: t[1], bg: curTab === t[0] ? '#7FD1C1' : 'transparent', fg: curTab === t[0] ? '#0E1729' : '#C3CDDD', pick: goTab(t[0]) })),
+      ...(S.tab === 'bottom' ? this.bmVals() : { cyBm: false }),
       cySum: S.tab === 'sum' || S.tab === 'marks', cyEgg: S.tab === 'egg', cyDalio: S.tab === 'dalio', cyCape: S.tab === 'cape',
       cyParts: parts.map((x) => ({ k: x.k, v: x.v, w: Math.round(x.d * 100) + '%', c: x.d >= 0.7 ? '#FF9B7A' : x.d >= 0.45 ? '#F3CF85' : '#8FD3B0' })), cyHasParts: parts.length > 0, cyNoParts: !parts.length, cySumTxt: sumTxt, cyGauge: gauge, cyGaugeC: avg === null ? '#5A6C8E' : avg >= 0.7 ? '#FF9B7A' : avg >= 0.45 ? '#F3CF85' : '#8FD3B0', cyGoDash: () => { this.sfx('click'); this.setState({ page: 'dash' }); }, cyGoShop: () => { this.sfx('click'); this.setState({ page: 'shop' }); },
       cyEggBtns: egg, cyEggHas: !!EGG[S.egg], cyEggName: S.egg && EGG[S.egg] ? S.egg + ' · ' + EGG[S.egg][0] : '', cyEggDesc: S.egg && EGG[S.egg] ? EGG[S.egg][1] : '', cyEggX: S.egg && eggPos[S.egg] ? eggPos[S.egg][0] + '%' : '50%', cyEggY: S.egg && eggPos[S.egg] ? eggPos[S.egg][1] + '%' : '50%',
@@ -3554,6 +3651,7 @@ class Component extends DCLogic {
     const tu = this.state.tut, doneN = Object.keys(tu.done || {}).filter((k) => tu.done[k]).length;
     const TMP = (() => { const M = this.mcGet && this.mcGet(); const m = M && M.m; if (!m) return null; const out = []; if (m.buffett) out.push((m.buffett.rank >= 0.9 ? '🔴' : m.buffett.rank >= 0.7 ? '🟡' : '🟢') + ' 버핏지수 ' + m.buffett.v.toFixed(0) + '%'); this.cycLoad(); const c = parseFloat((this.state.cyc || {}).cape) || (m.cape && m.cape.v); if (c && m.tips) { const e = 100 / c - m.tips.v; out.push((e < 0.5 ? '🔴' : e < 2 ? '🟡' : '🟢') + ' 위험프리미엄 ' + (e >= 0 ? '+' : '') + e.toFixed(2) + '%p'); } if (m.vix) out.push((m.vix.v >= 30 ? '🔴' : m.vix.v >= 20 ? '🟡' : '🟢') + ' VIX ' + m.vix.v.toFixed(1)); return out.length ? out : null; })();
     return {
+      sumBmTxt: this.bmHomeLine() || '', sumBmOn: !!this.bmHomeLine(), goBottom: () => { this.sfx('click'); this.cycLoad(); this.cycSet({ tab: 'bottom' }); this.setState({ page: 'cycle' }); },
       sumTempOn: !!TMP, sumTempTxt: TMP ? TMP.join('  ·  ') : '', goCycleH: () => { this.sfx('click'); this.setState({ page: 'cycle' }); },
       sumSpyDd: spy.dd, sumDate: this.label(L) + ' 기준 · ' + (cur === 'krw' ? '원화' : '달러'), sumRows: rows, wx: wx,
       wxSun: wx.icon === 'sun', wxCloud: wx.icon === 'cloud' || wx.icon === 'cloudy', wxRain: wx.icon === 'rain' || wx.icon === 'storm',
