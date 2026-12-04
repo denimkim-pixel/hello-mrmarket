@@ -1301,6 +1301,7 @@ input[type=range]{accent-color:#4FA3FF}
 <ol style="margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: #C3CDDD; line-height: 1.7">
 <li>주사위를 굴리면 이름, 태어난 해와 도시, 집안이 정해집니다. 눈이 클수록 넉넉한 집안입니다.</li>
 <li>인생은 자동으로 흘러갑니다. 시장은 1871년 이후 실제 미국 주식 수익률과 물가 그대로 움직입니다.</li>
+<li>왼쪽 위 그래프는 태어난 달부터 지금까지의 S&amp;P 500이에요(배당 재투자·물가 조정). 고점에서 20% 넘게 빠진 구간은 빨간색이에요.</li>
 <li>10세 어린이 계좌, 18세 진학, 첫 월급, 폭락장, 버블, 은퇴처럼 큰 결정만 직접 고릅니다.</li>
 <li>계좌가 빠질 때마다 멘탈이 깎이고, 멘탈이 바닥나면 폭락장에서 버틸 수 없습니다.</li>
 <li>고향 산업이 무너지는 해에는 해고될 확률이 크게 올라갑니다.</li>
@@ -2396,6 +2397,28 @@ class Component extends DCLogic {
     ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 15px monospace'; ctx.textAlign = 'left';
     ctx.fillText(L ? year + '.' + String(mon).padStart(2, '0') + '  ' + L.age + '세 · ' + L.city.name : '1,860분의 1', 10, 20);
     if (L && kk >= 12) { ctx.textAlign = 'right'; ctx.fillStyle = yr >= 0 ? '#8FD3B0' : '#FF9B7A'; ctx.fillText('시장 ' + (yr >= 0 ? '+' : '−') + Math.abs(yr * 100).toFixed(0) + '%', W - 10, 20); }
+    if (L) this.lfChart(ctx, W, H, D, L);
+  }
+  // S&P 500 미니 차트: 태어난 달부터 지금까지 실제 주가(실러 데이터, 배당 재투자·물가 조정), 로그 눈금. 고점 대비 −20% 넘는 구간은 빨갛게
+  lfChart(ctx, W, H, D, L) {
+    if (!D.cum) { const c = new Float64Array(D.N + 1); c[0] = 0; for (let k = 0; k < D.N; k++) c[k + 1] = c[k] + Math.log(1 + D.s[k]); D.cum = c; }
+    const a = Math.max(0, L.st), b = Math.min(D.N, L.st + L.m); if (b - a < 3) return;
+    const pw = Math.min(220, Math.round(W * 0.5)), ph = Math.min(78, Math.round(H * 0.22)), x0 = 8, y0 = 36, ix = x0 + 8, iw = pw - 16, iy = y0 + 20, ih = ph - 26;
+    ctx.fillStyle = 'rgba(14,23,41,0.72)'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x0, y0, pw, ph, 8); else ctx.rect(x0, y0, pw, ph); ctx.fill();
+    let lo = Infinity, hi = -Infinity; for (let k = a; k <= b; k++) { const v = D.cum[k]; if (v < lo) lo = v; if (v > hi) hi = v; }
+    const span = Math.max(1e-6, hi - lo), X = (k) => ix + (k - a) / (b - a) * iw, Y = (v) => iy + ih - (v - lo) / span * ih;
+    const step = Math.max(1, Math.floor((b - a) / (iw * 1.5)));
+    ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; let pk = D.cum[a], prev = null, prevC = null;
+    for (let k = a; k <= b; k += step) {
+      const v = D.cum[k]; if (v > pk) pk = v; const c = v - pk < Math.log(0.8) ? '#FF9B7A' : '#8FD3B0';
+      if (prev) { ctx.strokeStyle = c; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(X(k), Y(v)); ctx.stroke(); }
+      prev = [X(k), Y(v)]; prevC = c;
+    }
+    const vb = D.cum[b]; if (prev) { ctx.strokeStyle = prevC; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(X(b), Y(vb)); ctx.stroke(); }
+    ctx.fillStyle = '#FFE58A'; ctx.beginPath(); ctx.arc(X(b), Y(vb), 3, 0, Math.PI * 2); ctx.fill();
+    const mult = Math.exp(vb - D.cum[a]), dd = 1 - Math.exp(vb - pk);
+    ctx.font = 'bold 11px monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#E8EDF5'; ctx.fillText('S&P 500', x0 + 8, y0 + 14);
+    ctx.textAlign = 'right'; ctx.fillStyle = dd > 0.2 ? '#FF9B7A' : '#FFE58A'; ctx.fillText((mult >= 10 ? mult.toFixed(0) : mult.toFixed(1)) + '배' + (dd > 0.03 ? ' · 고점 −' + (dd * 100).toFixed(0) + '%' : ''), x0 + pw - 8, y0 + 14);
   }
 
   lifeVals() {
