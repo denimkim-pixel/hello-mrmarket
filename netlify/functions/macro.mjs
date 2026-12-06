@@ -36,7 +36,9 @@ async function effr() {
 async function cape() { const h = await get('https://www.multpl.com/shiller-pe', 5000); const m = h.match(/Current Shiller PE Ratio[^0-9]*([0-9]+\.[0-9]+)/i) || h.match(/id="current"[\s\S]{0,400}?([0-9]{1,3}\.[0-9]{1,2})/); return m ? +m[1] : null; }
 
 const back = (rows, days) => { const t = new Date(rows[rows.length - 1][0]).getTime() - days * 864e5; let v = null; for (const [d, x] of rows) { if (new Date(d).getTime() <= t) v = x; else break; } return v; };
-const yoy = (rows) => { const m = new Map(rows); return rows.map(([d, v]) => { const p = m.get((+d.slice(0, 4) - 1) + d.slice(4)); return p ? [d, +((v / p - 1) * 100).toFixed(2)] : null; }).filter(Boolean); };
+// 전년비: 1년 전 달 값이 없으면(2025년 10월 셧다운으로 CPI 미발표) 앞뒤 달의 기하평균으로 메움 → 그 점은 est 표시
+const ymAdd = (d, n) => { const t = new Date(d.slice(0, 7) + '-01T00:00:00Z'); t.setUTCMonth(t.getUTCMonth() + n); return t.toISOString().slice(0, 10); };
+const yoy = (rows) => { const m = new Map(rows); return rows.map(([d, v]) => { const ya = ymAdd(d, -12); let p = m.get(ya), est = false; if (!p) { const a = m.get(ymAdd(ya, -1)), b = m.get(ymAdd(ya, 1)); if (a && b) { p = Math.sqrt(a * b); est = true; } } return p ? [d, +((v / p - 1) * 100).toFixed(2), est] : null; }).filter(Boolean); };
 const safe = (p) => p.catch(() => null);
 // 버핏지수: 비금융 기업 주식 시가총액(연준 Z.1, 분기) ÷ 명목 GDP. 분기 말 이후는 S&P 500 등락으로 오늘 값을 추정.
 async function buffett() {
@@ -64,7 +66,7 @@ export default async () => {
   if (S.cpi) S.cpi = yoy(S.cpi); if (S.core) S.core = yoy(S.core);
   if (vx && vx.length) S.vix = vx;
   const out = {};
-  Object.entries(S).forEach(([k, rows]) => { if (!rows || !rows.length) return; const [d, v] = rows[rows.length - 1]; out[k] = { v: +v.toFixed(2), d, p3: back(rows, 91), p12: back(rows, 365) }; });
+  Object.entries(S).forEach(([k, rows]) => { if (!rows || !rows.length) return; const [d, v] = rows[rows.length - 1]; out[k] = { v: +v.toFixed(2), d, p3: back(rows, 91), p12: back(rows, 365) }; if (rows[rows.length - 1][2]) out[k].est = true; });
   if (cp) out.cape = { v: cp, d: iso(new Date()) };
   if (bf) { out.buffett = bf; src.buffett = 'fred-z1'; }
   // 10년 실질금리 월평균 (2023.09~) — 주식위험프리미엄 그래프용
