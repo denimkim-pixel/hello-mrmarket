@@ -2751,7 +2751,7 @@ class Component extends DCLogic {
     const ch = (o, u) => (o && o.p3 != null ? (o.v > o.p3 + 0.005 ? '▲ ' : o.v < o.p3 - 0.005 ? '▼ ' : '― ') + sg(o.v - o.p3) + u : '');
     const G = '#8FD3B0', Y = '#F3CF85', R = '#FF9B7A', N = '#9AA8BF';
     const rows = [];
-    const add = (k, n, u, note, c) => { const o = M[k]; if (!o) return; rows.push({ n: n, v: f2(o.v) + u, ch: ch(o, u === '%' ? '%p' : u), note: note(o), c: c(o) }); };
+    const add = (k, n, u, note, c) => { const o = M[k]; if (!o) return; rows.push({ n: n, v: f2(o.v) + u, ch: ch(o, u === '%' ? '%p' : u), note: note(o) + (o.est ? ' · ' + (+o.d.slice(5, 7)) + '월분, 작년 같은 달 자료가 없어 앞뒤 달로 추정' : ''), c: c(o) }); };
     add('fed', J && J.src && J.src.fed === 'nyfed-effr' ? '미국 연방기금 실효금리' : '미국 기준금리 (상단)', '%', (o) => o.p12 != null && o.v < o.p12 ? '1년 전보다 낮아짐 · 인하 사이클' : o.p12 != null && o.v > o.p12 ? '1년 전보다 높아짐 · 인상 사이클' : '1년째 비슷', () => N);
     add('10y', '미국 10년물 금리', '%', (o) => o.v >= 5 ? '5% 이상 · 주식에 부담' : o.v >= 4 ? '높은 편' : '보통', (o) => (o.v >= 5 ? R : o.v >= 4 ? Y : G));
     add('2y', '미국 2년물 금리', '%', () => '기준금리 기대를 반영', () => N);
