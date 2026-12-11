@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>헬로! 월드 프로젝트</title>
+<meta name="description" content="헬로! 월드 프로젝트 — 자산관리와 사업관리를 돕는 헬로 시리즈 앱 모음">
+<meta name="theme-color" content="#0B1324">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1324; --bg2:#101B33; --line:#24345A; --ink:#EEF2F8; --sub:#9AA8BF;
+  --asset:#7CC4FF; --asset2:#1E3A66; --biz:#FFD166; --biz2:#5A4416; --core:#FFE58A;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 45%,#16244A 0%,var(--bg) 62%) fixed,var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;overflow-x:hidden}
+.stage{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(20px,4vw,56px) clamp(16px,4vw,64px);max-width:1500px;margin:0 auto;position:relative}
+.wing{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,20px)}
+.wing h2{display:flex;align-items:center;gap:10px;font-size:clamp(15px,1.5vw,20px);font-weight:900;letter-spacing:.02em}
+.wing h2 small{font-family:Oswald,sans-serif;font-size:.72em;letter-spacing:.18em;color:var(--sub);font-weight:600}
+.wing.asset h2 b{color:var(--asset)} .wing.biz h2 b{color:var(--biz)}
+.wing.biz{text-align:left}
+.card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(12px,1.4vw,18px);padding:clamp(14px,1.6vw,22px);border-radius:20px;text-decoration:none;color:inherit;background:linear-gradient(160deg,var(--bg2),#0D162B);border:1.5px solid var(--line);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;position:relative}
+.asset .card:hover,.asset .card:focus-visible{border-color:var(--asset);box-shadow:0 0 0 4px rgba(124,196,255,.12),0 18px 40px -18px rgba(124,196,255,.45);transform:translateY(-3px)}
+.biz .card:hover,.biz .card:focus-visible{border-color:var(--biz);box-shadow:0 0 0 4px rgba(255,209,102,.12),0 18px 40px -18px rgba(255,209,102,.45);transform:translateY(-3px)}
+.card:focus-visible{outline:none}
+.ico{width:clamp(52px,5vw,68px);height:clamp(52px,5vw,68px);border-radius:16px;display:grid;place-items:center}
+.asset .ico{background:var(--asset2);color:var(--asset)} .biz .ico{background:var(--biz2);color:var(--biz)}
+.ico svg{width:58%;height:58%}
+.txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.name{font-size:clamp(17px,1.7vw,23px);font-weight:900;line-height:1.25}
+.what{font-size:clamp(13px,1.15vw,15px);color:var(--sub);line-height:1.5}
+.tag{display:inline-block;align-self:flex-start;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.tag.live{color:#8FE3B0} .tag.proto{color:#C9B6FF} .tag.dev{color:#FFB38A}
+.go{font-size:20px;color:var(--sub);transition:transform .18s ease}
+.card:hover .go{transform:translateX(4px);color:var(--ink)}
+/* center */
+.core{position:relative;width:clamp(220px,24vw,330px);aspect-ratio:1;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,229,138,.35);animation:spin 60s linear infinite}
+.ring.r2{inset:9%;border:1.5px solid rgba(255,229,138,.18);animation-duration:90s;animation-direction:reverse}
+.dot{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--core);box-shadow:0 0 14px var(--core)}
+.ring.r2 .dot{background:var(--asset);box-shadow:0 0 12px var(--asset);width:9px;height:9px;margin-left:-4.5px;top:-5px}
+.disc{position:relative;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2A3E70,#14204A 70%);border:2px solid rgba(255,229,138,.55);box-shadow:0 0 60px -10px rgba(255,229,138,.35),inset 0 0 40px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:12%}
+.disc .hi{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(28px,3.2vw,46px);line-height:1;color:var(--core);letter-spacing:.01em}
+.disc .hi span{color:var(--ink)}
+.disc .pj{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(12px,1.1vw,15px);letter-spacing:.34em;color:var(--ink)}
+.disc .kr{font-size:clamp(11px,.95vw,13px);color:var(--sub);margin-top:4px;line-height:1.5}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* connector lines */
+.wires{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.foot{position:fixed;left:0;right:0;bottom:12px;text-align:center;font-size:12px;color:#5E6E8C;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}.card,.go{transition:none}}
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr;gap:28px;padding-top:28px;padding-bottom:56px}
+  .core{order:-1;justify-self:center;width:min(70vw,280px)}
+  .wires{display:none}
+  .foot{position:static;padding:0 16px 20px}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+  <section class="wing asset" aria-label="자산관리 프로젝트">
+    <h2><b>자산관리</b> 프로젝트 <small>ASSET</small></h2>
+    <a class="card" href="https://hello-mrmarket.netlify.app/" target="_blank" rel="noopener">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><path d="M15 8h4v4"/></svg></div>
+      <div class="txt"><span class="name">헬로! Mr.마켓</span><span class="what">주식 투자 관리 · 사륜구동 포트폴리오, 낙폭 한도, 월말 정비</span><span class="tag live">운영 중</span></div>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="card" href="https://claude.ai/artifact/6ghHfYG88bCzcE6u7ZEoty" target="_blank" rel="noopener">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+      <div class="txt"><span class="name">헬로! 내집마련</span><span class="what">부동산 투자 관리 · 수도권 실거래가 시세 지도, 갈아타기 시나리오</span><span class="tag proto">시제품</span></div>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <div class="core" id="core">
+    <div class="ring"><span class="dot"></span></div>
+    <div class="ring r2"><span class="dot"></span></div>
+    <div class="disc">
+      <div class="hi">HELLO!<br><span>WORLD</span></div>
+      <div class="pj">PROJECT</div>
+      <div class="kr">큰 결정 앞에서<br>흔들리지 않게</div>
+    </div>
+  </div>
+
+  <section class="wing biz" aria-label="사업관리 프로젝트">
+    <h2><b>사업관리</b> 프로젝트 <small>BUSINESS</small></h2>
+    <a class="card" href="https://hello-dangsao.netlify.app/" target="_blank" rel="noopener">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 5.2a3 3 0 010 5.6"/><path d="M18 14.6c1.6.7 2.7 2.3 3 4.4"/></svg></div>
+      <div class="txt"><span class="name">헬로! 당사오</span><span class="what">F45 당산 회원 관리 · 첫 방문 안내, 이용 규정, 코치 소개</span><span class="tag live">운영 중</span></div>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="card" href="https://claude.ai/artifact/5zVsFgZDRfmFQs81UPDXzM" target="_blank" rel="noopener">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.2" r="1"/><circle cx="18" cy="13.8" r="1"/></svg></div>
+      <div class="txt"><span class="name">당사오 유니버스</span><span class="what">하이브리드 레이스 SLG 게임 · 타이쿤, 카드 리그, 레이스 — 상용화 목표</span><span class="tag dev">개발 중</span></div>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </section>
+</main>
+<p class="foot">헬로! 월드 프로젝트 · 카드를 누르면 해당 앱이 새 탭으로 열려요</p>
+<script>
+// 가운데 원에서 네 앱 카드로 이어지는 선 (넓은 화면에서만)
+function wire(){
+  const st=document.getElementById('stage'),sv=document.getElementById('wires'),core=document.getElementById('core');
+  if(innerWidth<=900){sv.innerHTML='';return}
+  const S=st.getBoundingClientRect(),C=core.getBoundingClientRect(),cx=C.left+C.width/2-S.left,cy=C.top+C.height/2-S.top,r=C.width*0.37;
+  sv.setAttribute('viewBox','0 0 '+S.width+' '+S.height);sv.setAttribute('width',S.width);sv.setAttribute('height',S.height);
+  let h='';
+  document.querySelectorAll('.card').forEach(c=>{
+    const R=c.getBoundingClientRect(),left=c.closest('.asset'),x=(left?R.right:R.left)-S.left,y=R.top+R.height/2-S.top;
+    const sx=cx+(left?-r:r),mx=(sx+x)/2,col=left?'#7CC4FF':'#FFD166';
+    h+='<path d="M'+sx+' '+cy+' C'+mx+' '+cy+' '+mx+' '+y+' '+x+' '+y+'" fill="none" stroke="'+col+'" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 6"/>';
+    h+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+col+'"/>';
+  });
+  sv.innerHTML=h;
+}
+addEventListener('resize',wire);addEventListener('load',wire);document.fonts&&document.fonts.ready.then(wire);
+</script>
+</body>
+</html>
