@@ -25,7 +25,7 @@ async function nasdaq(sym) {
     const left = 8500 - (Date.now() - T0.t);
     if (left > 1500) {
       const inf = await j(`https://api.nasdaq.com/api/quote/${q}/info?assetclass=${ac}`, Math.min(3000, left - 500)).catch(() => null);
-      try { const p = num(inf?.data?.primaryData?.lastSalePrice); const ts = String(inf?.data?.primaryData?.lastTradeTimestamp || ''); const dm = ts.match(/([A-Z][a-z]{2}) (\d{1,2}), (\d{4})/); if (p > 0 && dm) m.set(iso(new Date(`${dm[1]} ${dm[2]}, ${dm[3]} 12:00 UTC`)), p); } catch (e) { }
+      try { const p = num(inf?.data?.primaryData?.lastSalePrice); const ts = String(inf?.data?.primaryData?.lastTradeTimestamp || ''); const dm = ts.match(/([A-Z][a-z]{2}) (\d{1,2}), (\d{4})/); if (p > 0 && dm) { const dd = iso(new Date(`${dm[1]} ${dm[2]}, ${dm[3]} 12:00 UTC`)), ks = [...m.keys()].sort(), lk = ks[ks.length - 1]; /* 일별 종가가 있으면 그걸 우선, 새 날짜인데 값이 직전 종가와 똑같으면(장 마감 직후 갱신 전 값) 버림 */ if (!m.has(dd) && !(dd > lk && Math.abs(p - m.get(lk)) < 1e-6)) m.set(dd, p); } } catch (e) { }
     }
     return m;
   }
