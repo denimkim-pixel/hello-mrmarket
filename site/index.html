@@ -26,22 +26,6 @@ input[type=range]{accent-color:#4FA3FF}
 </helmet>
 <div style="min-height: 100vh; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 16px; line-height: 1.5; box-sizing: border-box; padding: 12px 12px 32px">
 <div onPointerDown="{{auUnlock}}" onTouchEnd="{{auUnlock}}" onClick="{{auUnlock}}" style="max-width: {{bcWrapW}}; margin: {{bcWrapM}}; padding-bottom: {{bcPadB}}; display: flex; flex-direction: column; gap: 8px">
-<sc-if value="{{bcPhone}}" hint-placeholder-val="{{ false }}">
-<div role="region" aria-label="방송 프롬프터" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: rgba(8, 12, 22, 0.94); border-top: 2px solid #FFE58A">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; color: #FFE58A; font-weight: 800">🎬 {{bcStep}}</span><div style="display: flex; gap: 6px"><button type="button" onClick="{{bcPrev}}" aria-label="이전 문장" style="min-width: 40px; min-height: 34px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">◀</button><button type="button" onClick="{{bcPause}}" aria-label="일시정지 또는 재생" style="min-width: 40px; min-height: 34px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">{{bcPauseIco}}</button><button type="button" onClick="{{bcFwd}}" aria-label="다음 문장" style="min-width: 40px; min-height: 34px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">▶</button><button type="button" onClick="{{bcExit}}" aria-label="방송 끝내기" style="min-width: 40px; min-height: 34px; border-radius: 8px; border: 1px solid #8A4A5E; background: transparent; color: #FFB3C7; font: inherit; cursor: pointer">✕</button></div></div>
-<span style="font-size: 22px; font-weight: 900; color: #FFFFFF; line-height: 1.45">{{bcLine}}</span>
-<span style="font-size: 13px; color: #8393AE; line-height: 1.4">{{bcNext}}</span>
-</div>
-</sc-if>
-<sc-if value="{{bcSq}}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position: fixed; left: 4px; top: 4px; width: 664px; height: 664px; z-index: 9998; pointer-events: none; background: linear-gradient(#FFE58A, #FFE58A) top left / 18px 3px no-repeat, linear-gradient(#FFE58A, #FFE58A) top left / 3px 18px no-repeat, linear-gradient(#FFE58A, #FFE58A) top right / 18px 3px no-repeat, linear-gradient(#FFE58A, #FFE58A) top right / 3px 18px no-repeat, linear-gradient(#FFE58A, #FFE58A) bottom left / 18px 3px no-repeat, linear-gradient(#FFE58A, #FFE58A) bottom left / 3px 18px no-repeat, linear-gradient(#FFE58A, #FFE58A) bottom right / 18px 3px no-repeat, linear-gradient(#FFE58A, #FFE58A) bottom right / 3px 18px no-repeat"></div>
-<div role="region" aria-label="방송 프롬프터" style="position: fixed; left: 690px; top: 12px; right: 12px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 16px; background: rgba(8, 12, 22, 0.96); border: 2px solid #FFE58A">
-<span style="font-size: 12px; color: #FFE58A; font-weight: 800">🎬 {{bcStep}} · 녹화 영역은 왼쪽 노란 모서리 안 (640×640)</span>
-<span style="font-size: 30px; font-weight: 900; color: #FFFFFF; line-height: 1.45">{{bcLine}}</span>
-<span style="font-size: 16px; color: #8393AE; line-height: 1.5">{{bcNext}}</span>
-<div style="display: flex; gap: 8px"><button type="button" onClick="{{bcPrev}}" style="min-width: 52px; min-height: 40px; border-radius: 10px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">◀ 이전</button><button type="button" onClick="{{bcPause}}" style="min-width: 52px; min-height: 40px; border-radius: 10px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">{{bcPauseIco}}</button><button type="button" onClick="{{bcFwd}}" style="min-width: 52px; min-height: 40px; border-radius: 10px; border: 1px solid #3A4E74; background: transparent; color: #E8EDF5; font: inherit; cursor: pointer">다음 ▶</button><button type="button" onClick="{{bcExit}}" style="min-width: 52px; min-height: 40px; border-radius: 10px; border: 1px solid #8A4A5E; background: transparent; color: #FFB3C7; font: inherit; cursor: pointer">✕ 끝내기</button></div>
-</div>
-</sc-if>
 
 <sc-if value="{{notTitle}}" hint-placeholder-val="{{ true }}">
 <nav aria-label="메인 메뉴" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
@@ -50,7 +34,7 @@ input[type=range]{accent-color:#4FA3FF}
 <button type="button" onClick="{{goDash}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 2px 2px; border-radius: 10px; border: 1px solid #3A5A86; background: {{dashBg}}; color: {{dashFg}}; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer"><span aria-hidden="true" style="font-size: 17px; line-height: 1.1">📈</span><span>대시보드</span></button>
 <button type="button" onClick="{{goShop}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 2px 2px; border-radius: 10px; border: 1px solid #8A7440; background: {{shopBg}}; color: {{shopFg}}; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer"><span aria-hidden="true" style="font-size: 17px; line-height: 1.1">🔧</span><span>정비소</span></button>
 <button type="button" onClick="{{goCycle}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 2px 2px; border-radius: 10px; border: 1px solid #2F7A6E; background: {{cyBgN}}; color: {{cyFgN}}; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer"><span aria-hidden="true" style="font-size: 17px; line-height: 1.1">🧭</span><span>사이클</span></button>
-<button type="button" onClick="{{navStart}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 2px 2px; border-radius: 10px; border: 1px solid #5B4A80; background: {{startBg}}; color: {{startFg}}; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer"><span aria-hidden="true" style="font-size: 17px; line-height: 1.1">🎓</span><span>배우기</span></button>
+<button type="button" onClick="{{goTq}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 2px 2px; border-radius: 10px; border: 1px solid #8A4A5E; background: {{tqBgN}}; color: {{tqFgN}}; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer"><span aria-hidden="true" style="font-size: 17px; line-height: 1.1">♾️</span><span>무한매수</span></button>
 </div>
 <div style="order: 1; margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap"><sc-if value="{{pxSyncOn}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="시세 동기화" title="{{pxSyncTitle}}" onClick="{{pxSyncGo}}" style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-height: 42px; min-width: 46px; padding: 2px 6px; border-radius: 10px; border: 1px solid #8A7440; background: transparent; color: #FFE58A; font: inherit; cursor: pointer; white-space: nowrap; line-height: 1.1"><span style="font-size: 17px">{{pxSyncIco}}</span><span style="font-size: 10px; font-weight: 800">{{pxSyncAgoTxt}}</span></button></sc-if>
 <button type="button" aria-label="숙면 라디오" title="숙면 라디오" onClick="{{goSleep}}" style="min-width: 40px; min-height: 40px; border-radius: 10px; border: 1px solid #5B4A80; background: {{sleepBg}}; color: #E6E0FF; font: inherit; font-size: 17px; cursor: pointer">🌙</button>
@@ -225,15 +209,7 @@ input[type=range]{accent-color:#4FA3FF}
 </sc-if>
 
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; background: linear-gradient(180deg, #2A2418, #16223A); border: 2px solid #FFE58A; border-radius: 16px; padding: 14px">
-<span style="font-size: 17px; font-weight: 900; color: #FFE58A">🎬 방송 모드 · 유튜브 딸깍</span>
-<span style="font-size: 13px; color: #E8EDF5; line-height: 1.6">오늘 숫자로 대본을 써서, 화면을 알아서 넘기며 프롬프터로 띄워요. 화면 녹화를 켜고 읽기만 하면 돼요.<br><span style="color: #C3CDDD">콜드 오픈 → 오늘 → 대시보드 레이스(자동 재생) → 밸류에이션 → 찐 바닥 → 정비소 배당 → 질문으로 마무리</span></span>
-<div role="group" aria-label="촬영 화면" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{bcFrames}}" as="bf" hint-placeholder-count="2"><button type="button" onClick="{{bf.pick}}" style="min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid #FFE58A; background: {{bf.bg}}; color: {{bf.fg}}; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{bf.name}}</button></sc-for></div>
-<button type="button" onClick="{{bcHideTg}}" style="align-self: flex-start; min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #5A6C8F; background: transparent; color: #E8EDF5; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{bcHideTxt}}</button>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{bcStart}}" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: #FFE58A; color: #0E1729; font: inherit; font-size: 16px; font-weight: 900; cursor: pointer">▶ 방송 시작</button><button type="button" onClick="{{bcPrevTg}}" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #FFE58A; background: transparent; color: #FFE58A; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">📝 대본 미리 보기</button></div>
-<sc-if value="{{bcPrevOpen}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; background: #0E1729; border-radius: 12px; padding: 12px"><sc-for list="{{bcScript}}" as="sc" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 13px; color: #FFE58A">{{sc.t}}</b><span style="font-size: 13px; color: #E8EDF5; line-height: 1.6">{{sc.body}}</span></div></sc-for></div></sc-if>
-<span style="font-size: 11px; color: #8393AE; line-height: 1.6">아이폰: 제어 센터의 화면 기록을 켜고 ▶ 방송 시작. 프롬프터가 아래에 떠요(편집 때 아래를 잘라 쓰세요). 맥북: 왼쪽 640×640 노란 모서리 안만 녹화(Shift+⌘+5 → 선택 영역), 프롬프터는 오른쪽에 떠요. ◀ ⏸ ▶로 속도를 조절하고, 문장은 읽는 속도에 맞춰 넘어가요.</span>
-</div>
+<button type="button" onClick="{{stOpenLife}}" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; background: #2A2240; border: 1px solid #C49BFF; border-radius: 16px; padding: 14px; color: #E8DDFF; font: inherit; cursor: pointer"><span style="font-size: 16px; font-weight: 900">🎲 1,860분의 1 · 투자 인생 게임</span><span style="font-size: 12px; color: #C9BFE6; line-height: 1.5">1871년 이후 아무 달에 태어나, 실제 미국 주식 수익률로 한 번의 인생을 살아 봐요.</span></button>
 <div style="display: flex; flex-direction: column; gap: 10px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px"><span style="font-size: 16px; font-weight: 800">📂 파일 주고받기</span><span style="font-size: 12px; color: #9AA8BF; line-height: 1.5">엑셀 · CSV로 내려받고, 고쳐서 다시 올리는 곳을 한데 모았어요. 열 순서가 달라도 머리글 이름으로 읽어요.</span>
 <div style="display: flex; flex-direction: column; gap: 8px; background: #0E1729; border: 1px solid #26344F; border-radius: 12px; padding: 12px">
 <span style="font-size: 15px; font-weight: 800">정비소 · 보유 종목</span>
@@ -488,6 +464,38 @@ input[type=range]{accent-color:#4FA3FF}
 </sc-if>
 </section>
 </sc-if>
+<sc-if value="{{isTq}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px; background: linear-gradient(180deg, #3A2338, #1E1A2E); border: 1px solid #8A4A5E; border-radius: 16px; padding: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-size: 18px; font-weight: 900; color: #FFD6E2">♾️ TQQQ 무한매수</span><span style="font-size: 12px; color: #E8C9D4">{{tqAsof}}</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-family: 'IBM Plex Mono', monospace; font-size: 34px">{{tqPx}}</b><span style="font-size: 15px; font-weight: 800; color: {{tqDayC}}">{{tqDay}}</span><span style="font-size: 13px; color: #E8C9D4">고점 대비 {{tqDd}}</span></div>
+<sc-if value="{{tqHas}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px; background: #0E1729; border-radius: 12px; padding: 12px"><span style="font-size: 12px; color: #B89AA6">진행 회차 (T)</span><b style="font-family: 'IBM Plex Mono', monospace; font-size: 26px">{{tqT}}</b><span style="font-size: 12px; color: {{tqHalfC}}; font-weight: 700">{{tqHalf}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; background: #0E1729; border-radius: 12px; padding: 12px"><span style="font-size: 12px; color: #B89AA6">평가 손익</span><b style="font-family: 'IBM Plex Mono', monospace; font-size: 26px; color: {{tqPlC}}">{{tqPlPct}}</b><span style="font-size: 12px; color: #C3CDDD">{{tqPl}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; background: #0E1729; border-radius: 12px; padding: 12px"><span style="font-size: 12px; color: #B89AA6">목표 매도가 (+{{tqTgt}}%)</span><b style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; color: #8FD3B0">{{tqSell}}</b><span style="font-size: 12px; color: #C3CDDD">{{tqToSell}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; background: #0E1729; border-radius: 12px; padding: 12px"><span style="font-size: 12px; color: #B89AA6">1회 매수금</span><b style="font-family: 'IBM Plex Mono', monospace; font-size: 22px">{{tqUnit}}</b><span style="font-size: 12px; color: #C3CDDD">{{tqUnitQ}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 12px; color: #E8C9D4"><span>시드 소진 {{tqUsedPct}}</span><span>남은 시드 {{tqLeft}} · 남은 회차 {{tqLeftT}}</span></div><div style="height: 14px; border-radius: 7px; background: #0E1729; overflow: hidden"><div style="height: 100%; width: {{tqUsedW}}; background: {{tqUsedBar}}"></div></div></div>
+<span style="font-size: 13px; color: #FFE58A; line-height: 1.6">{{tqSay}}</span>
+</sc-if>
+<sc-if value="{{tqEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #E8C9D4; line-height: 1.6">아래에 시드와 지금 평단 · 보유 수량을 넣으면 회차와 목표 매도가를 계산해요.</span></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 900">내 무한매수 설정</span><button type="button" onClick="{{tqReset}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid #5A6C8E; background: transparent; color: #9AA8BF; font: inherit; font-size: 12px; cursor: pointer">새 사이클 시작</button></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0">시드 ($)<input type="text" inputmode="decimal" value="{{tqF.seed}}" placeholder="예: 20000" onChange="{{tqOn.seed}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 17px"></input></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0">분할 수<input type="text" inputmode="numeric" value="{{tqF.n}}" placeholder="40" onChange="{{tqOn.n}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 17px"></input></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0">목표 수익 (%)<input type="text" inputmode="decimal" value="{{tqF.tgt}}" placeholder="10" onChange="{{tqOn.tgt}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 17px"></input></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0">지금 평단 ($)<input type="text" inputmode="decimal" value="{{tqF.avg}}" placeholder="봇 화면의 평단" onChange="{{tqOn.avg}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 17px"></input></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0">보유 수량 (주)<input type="text" inputmode="decimal" value="{{tqF.qty}}" placeholder="0" onChange="{{tqOn.qty}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 17px"></input></label>
+</div>
+<span style="font-size: 11px; color: #8393AE; line-height: 1.6">회차(T) = 지금까지 산 금액 ÷ 1회 매수금. 매수 · 매도 주문은 봇이 하고, 여기선 진행 상황만 봐요. 숫자는 이 폰에만 저장돼요. 현재가는 🔄 동기화 기준이에요.</span>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{isShop}}" hint-placeholder-val="{{ false }}">
 <section aria-label="월말 정비소" style="display: flex; flex-direction: column; gap: 12px; max-width: 900px; width: 100%; margin: 0 auto; padding-top: 4px">
 <div style="display: flex; gap: 12px; align-items: center">
@@ -587,24 +595,23 @@ input[type=range]{accent-color:#4FA3FF}
 <div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 800">{{r.t}}</span><span style="font-size: 11px; color: #9AA8BF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.n}}</span></div>
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C3CDDD; text-align: right">{{r.qShow}}</span>
 <div style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700">{{r.val}}</span><span style="font-size: 11px; color: #9AA8BF">{{r.wt}}</span></div>
-<button type="button" aria-label="편집" onClick="{{r.toggle}}" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #9FC4FF; font: inherit; font-size: 14px; cursor: pointer">✎</button>
+<button type="button" aria-label="편집" onClick="{{r.toggle}}" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #3A4E74; background: transparent; color: #9FC4FF; font: inherit; font-size: 14px; cursor: pointer">✎</button>
 </div>
 <sc-if value="{{r.warn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #FF9B7A; padding: 2px 2px 4px">⚠ 현재가를 넣어 주세요 (✎)</span></sc-if>
 <sc-if value="{{r.editing}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 4px; background: #0E1729; border-radius: 10px; padding: 8px; margin: 2px 0 6px">
-<div style="display: grid; grid-template-columns: 1fr 1.4fr 1fr 0.8fr auto; gap: 4px; align-items: center">
-<input aria-label="티커" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" value="{{r.t}}" placeholder="티커" onChange="{{r.onT}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 34px; padding: 0 6px; border-radius: 7px; border: 1px solid #2C3B58; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700"></input>
-<input aria-label="이름" type="text" value="{{r.n}}" placeholder="이름" onChange="{{r.onN}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 34px; padding: 0 6px; border-radius: 7px; border: 1px solid #2C3B58; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-family: inherit"></input>
-<select aria-label="바퀴" value="{{r.w}}" onChange="{{r.onW}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 34px; padding: 0 4px; border-radius: 7px; border: 1px solid #2C3B58; background: #0E1729; color: #E8EDF5; font: inherit; font-size: 12px"><sc-for list="{{shopWheelOpts}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}">{{o.v}}</option></sc-for></select>
-<select aria-label="통화" value="{{r.c}}" onChange="{{r.onC}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 34px; padding: 0 4px; border-radius: 7px; border: 1px solid #2C3B58; background: #0E1729; color: #E8EDF5; font: inherit; font-size: 12px"><sc-for list="{{shopCurOpts}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.v}}</option></sc-for></select>
-<button type="button" aria-label="삭제" onClick="{{r.del}}" style="min-height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid #5A3A44; background: transparent; color: #FF9B7A; font: inherit; font-size: 12px; cursor: pointer">삭제</button>
+<div data-shedit="1" style="display: flex; flex-direction: column; gap: 12px; background: #0E1729; border: 1px solid #4FA3FF; border-radius: 14px; padding: 14px; margin: 4px 0 8px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0">티커<input aria-label="티커" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" value="{{r.t}}" placeholder="예: SPY · 005930" onChange="{{r.onT}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-size: 17px; font-family: 'IBM Plex Mono', monospace; font-weight: 800; text-transform: uppercase"></input></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0">이름<input aria-label="이름" type="text" value="{{r.n}}" placeholder="자동으로 채워져요" onChange="{{r.onN}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-size: 17px; font-family: inherit"></input></label>
 </div>
-<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px">
-<label style="display: flex; flex-direction: column; font-size: 10px; color: #9AA8BF">수량<input type="text" inputmode="decimal" value="{{r.q}}" onChange="{{r.onQ}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 34px; padding: 0 6px; border-radius: 7px; border: 1px solid #2C3B58; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 13px"></input></label>
-<label style="display: flex; flex-direction: column; font-size: 10px; color: #9AA8BF">현재가 <span style="color: {{r.srcC}}">{{r.src}}</span><input type="text" inputmode="decimal" value="{{r.p}}" placeholder="{{r.ph}}" onChange="{{r.onP}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 34px; padding: 0 6px; border-radius: 7px; border: 1px solid #2C3B58; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 13px"></input></label>
-<label style="display: flex; flex-direction: column; font-size: 10px; color: #9AA8BF">평단 (선택)<input type="text" inputmode="decimal" value="{{r.a}}" onChange="{{r.onA}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 34px; padding: 0 6px; border-radius: 7px; border: 1px solid #2C3B58; background: #0E1729; color: #E8EDF5; font-family: 'IBM Plex Mono', monospace; font-size: 13px"></input></label>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0">수량 (주)<input type="text" inputmode="decimal" value="{{r.q}}" placeholder="0" onChange="{{r.onQ}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-size: 17px; font-family: 'IBM Plex Mono', monospace"></input></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0">평단 (선택)<input type="text" inputmode="decimal" value="{{r.a}}" placeholder="—" onChange="{{r.onA}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-size: 17px; font-family: 'IBM Plex Mono', monospace"></input></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #9AA8BF; min-width: 0"><span>현재가 <span style="color: {{r.srcC}}">{{r.src}}</span></span><input type="text" inputmode="decimal" value="{{r.p}}" placeholder="{{r.ph}}" onChange="{{r.onP}}" style="min-width: 0; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid #3A4E74; background: #0B1324; color: #E8EDF5; font-size: 17px; font-family: 'IBM Plex Mono', monospace"></input></label>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #C3CDDD"><span>평가액 <b style="font-family: 'IBM Plex Mono', monospace">{{r.val}}</b></span><span>비중 <b style="font-family: 'IBM Plex Mono', monospace">{{r.wt}}</b></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #9AA8BF">바퀴</span><div role="group" aria-label="바퀴" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{r.wOpts}}" as="o" hint-placeholder-count="6"><button type="button" onClick="{{o.pick}}" style="min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{o.v}}</button></sc-for></div></div>
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #9AA8BF">통화</span><div role="group" aria-label="통화" style="display: flex; gap: 6px"><sc-for list="{{r.cOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{o.v}}</button></sc-for></div><span style="margin-left: auto; font-size: 13px; color: #C3CDDD">평가액 <b style="font-family: 'IBM Plex Mono', monospace">{{r.val}}</b> · {{r.wt}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><button type="button" aria-label="삭제" onClick="{{r.del}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #5A3A44; background: transparent; color: #FF9B7A; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">종목 삭제</button><button type="button" onClick="{{r.toggle}}" style="min-height: 44px; padding: 0 22px; border-radius: 10px; border: 0; background: #4FA3FF; color: #0E1729; font: inherit; font-size: 15px; font-weight: 900; cursor: pointer">완료</button></div>
 </div>
 </sc-if>
 </sc-for>
@@ -679,6 +686,9 @@ input[type=range]{accent-color:#4FA3FF}
 <span style="display: inline-flex; align-items: center; gap: 6px; color: #4FA3FF"><span style="width: 18px; height: 4px; border-radius: 2px; background: #4FA3FF"></span>파랑 · SPY만 샀다면</span>
 </div>
 <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="width: 100%; height: 200px; background: #0E1729; border-radius: 10px" aria-label="누적 수익 비교 그래프 (로그 눈금)"><line x1="0" x2="600" y1="{{btZeroY}}" y2="{{btZeroY}}" stroke="#3A4E74" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></line><path d="{{btPathSpy}}" fill="none" stroke="#4FA3FF" stroke-width="2" vector-effect="non-scaling-stroke"></path><path d="{{btPathTgt}}" fill="none" stroke="#8FD3B0" stroke-width="2" vector-effect="non-scaling-stroke"></path><path d="{{btPathMine}}" fill="none" stroke="#C49BFF" stroke-width="3" vector-effect="non-scaling-stroke"></path></svg>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 6px"><span style="font-size: 14px; font-weight: 900; color: #9FD4FF">🌊 얼마나 깊이 잠겼나</span><span style="font-size: 12px; color: #C3CDDD">{{btUwNow}}</span></div>
+<div style="position: relative"><svg viewBox="0 0 600 190" preserveAspectRatio="none" style="display: block; width: 100%; height: 190px; border-radius: 10px; background: linear-gradient(180deg, #24406E 0%, #0E1729 100%)" aria-label="고점 대비 낙폭 언더워터 그래프"><defs><linearGradient id="uwWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FA3FF" stop-opacity="0.85"></stop><stop offset="1" stop-color="#123A6E" stop-opacity="0.95"></stop></linearGradient></defs><rect x="0" y="0" width="600" height="{{btUwTop}}" fill="#2E4F84"></rect><sc-for list="{{btUwGrid}}" as="ug" hint-placeholder-count="3"><line x1="0" x2="600" y1="{{ug.y}}" y2="{{ug.y}}" stroke="#3A4E74" stroke-dasharray="3 5" stroke-width="1"></line></sc-for><path d="{{btUwArea}}" fill="url(#uwWater)"></path><path d="{{btUwSpy}}" fill="none" stroke="#FFE58A" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.9"></path><path d="{{btUwTgt}}" fill="none" stroke="#8FD3B0" stroke-width="1.4" opacity="0.8"></path><g><path d="M0 22 Q15 16 30 22 T60 22 T90 22 T120 22 T150 22 T180 22 T210 22 T240 22 T270 22 T300 22 T330 22 T360 22 T390 22 T420 22 T450 22 T480 22 T510 22 T540 22 T570 22 T600 22 T630 22 T660 22" fill="none" stroke="#BFE3FF" stroke-width="2" opacity="0.9"><animateTransform attributeName="transform" type="translate" from="0 0" to="-60 0" dur="3s" repeatCount="indefinite"></animateTransform></path></g><circle cx="{{btUwDotX}}" cy="{{btUwDotY}}" r="5" fill="#FFB59C" stroke="#0E1729" stroke-width="2"></circle></svg><sc-for list="{{btUwGrid}}" as="ug" hint-placeholder-count="3"><span style="position: absolute; right: 6px; top: {{ug.pct}}; transform: translateY(-110%); font-size: 11px; color: #8FA6C8">{{ug.lab}}</span></sc-for><span style="position: absolute; left: {{btUwLabL}}; top: {{btUwLabT}}; font-size: 12px; font-weight: 800; color: #FFD6C8; white-space: nowrap; text-shadow: 0 1px 2px #0E1729">{{btUwLab}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 6px; color: #9FD4FF"><span style="width: 18px; height: 10px; border-radius: 2px; background: #4FA3FF"></span>물 = 내 계좌가 잠긴 깊이</span><span style="display: inline-flex; align-items: center; gap: 6px; color: #FFE58A"><span style="width: 18px; height: 0; border-top: 2px dashed #FFE58A"></span>SPY</span><span style="display: inline-flex; align-items: center; gap: 6px; color: #8FD3B0"><span style="width: 18px; height: 3px; background: #8FD3B0"></span>목표 비중</span></div>
 <div style="overflow-x: auto"><div style="display: flex; flex-direction: column; gap: 0">
 <div style="display: grid; grid-template-columns: 150px repeat(6, minmax(64px, 1fr)); gap: 6px; align-items: center; min-width: 600px; padding: 4px 0"><span style="font-size: 11px; color: #9AA8BF">주자</span><span style="font-size: 11px; color: #9AA8BF; text-align: right">누적 수익</span><span style="font-size: 11px; color: #9AA8BF; text-align: right">연평균</span><span style="font-size: 11px; color: #9AA8BF; text-align: right">최대 낙폭</span><span style="font-size: 11px; color: #9AA8BF; text-align: right">최장 잠김</span><span style="font-size: 11px; color: #9AA8BF; text-align: right">변동성</span><span style="font-size: 11px; color: #9AA8BF; text-align: right">지금 고점 대비</span></div>
 <sc-for list="{{btRows}}" as="br" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 150px repeat(6, minmax(64px, 1fr)); gap: 6px; align-items: center; min-width: 600px; padding: 7px 0; border-top: 1px solid #2A2545; font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-align: right"><span style="display: flex; align-items: center; gap: 6px; text-align: left; font-family: inherit; font-weight: 800; color: {{br.c}}; white-space: nowrap"><span style="width: 14px; height: 4px; border-radius: 2px; background: {{br.c}}"></span>{{br.name}}</span><span>{{br.tr}}</span><span>{{br.cagr}}</span><span style="color: #FF9B7A">{{br.mdd}}</span><span>{{br.uw}}</span><span>{{br.vol}}</span><span>{{br.cur}}</span></div></sc-for>
@@ -699,6 +709,14 @@ input[type=range]{accent-color:#4FA3FF}
 <sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
 <section aria-label="오늘의 요약" style="display: flex; flex-direction: column; gap: 12px; max-width: 760px; width: 100%; margin: 0 auto; padding-top: 4px">
 <button type="button" onClick="{{goBrief}}" style="display: flex; gap: 10px; align-items: center; text-align: left; width: 100%; min-height: 56px; padding: 10px 14px; border-radius: 14px; border: 2px solid {{brCardBorder}}; background: #16223A; color: #E8EDF5; font: inherit; cursor: pointer"><span style="font-size: 24px">{{brIcon}}</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 900">{{brTitle}}</span><span style="font-size: 12px; color: #9AA8BF">{{brMini}}</span></span><span style="font-size: 13px; font-weight: 800; color: #FFE58A">브리핑 ▶</span></button>
+<div aria-label="시장이 왜 움직였나" style="display: flex; flex-direction: column; gap: 10px; background: #16223A; border: 1px solid #26344F; border-radius: 16px; padding: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 900">🔎 시장이 왜 움직였나</span><div role="tablist" aria-label="기간" style="display: flex; gap: 4px; background: #0E1729; border-radius: 10px; padding: 3px"><sc-for list="{{whyTabs}}" as="w" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{w.sel}}" onClick="{{w.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: {{w.bg}}; color: {{w.fg}}; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{w.name}}</button></sc-for></div></div>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><b style="font-family: 'IBM Plex Mono', monospace; font-size: 28px; color: {{whyC}}">{{whyBig}}</b><span style="font-size: 15px; font-weight: 800; line-height: 1.45">{{whyHead}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 0">
+<sc-for list="{{whyRows}}" as="y" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid #1E2A44"><span aria-hidden="true" style="font-size: 18px">{{y.ico}}</span><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; font-weight: 700">{{y.t}}</span><span style="font-size: 12px; color: #9AA8BF; line-height: 1.5">{{y.d}}</span></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 800; color: {{y.c}}; white-space: nowrap">{{y.v}}</span></div></sc-for>
+</div>
+<span style="font-size: 11px; color: #8393AE; line-height: 1.5">{{whyNote}}</span>
+</div>
 
 <div style="display: flex; gap: 12px; align-items: center">
 <img src="{{__a_feaf2288d6770e7df3dad2a29278ff40}}" alt="송매미" style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid #C49BFF"></img>
@@ -2923,7 +2941,7 @@ class Component extends DCLogic {
     Promise.resolve().then(() => this.btAuto(false)).catch(() => { }).then(() => this.divSync(false)).catch(() => { }).then(fin, fin);
   }
   slowSyncBoot() { if (!this.pxSyncAvail() || window.__hmmSlowBoot) return; window.__hmmSlowBoot = 1; let pend = false; try { pend = window.localStorage.getItem('hmm_slow_pending') === '1'; } catch (e) { } setTimeout(() => this.slowSync(), pend ? 2500 : 6000); }
-  pxSyncAuto() { if (!this.pxSyncAvail() || window.__hmmAutoSync) return; window.__hmmAutoSync = 1; setTimeout(() => { if (Date.now() - this.pxSyncT() < 3600e3) return; this.pxSync(true); }, 1200); }
+  pxSyncAuto() { if (!this.pxSyncAvail() || window.__hmmAutoSync) return; window.__hmmAutoSync = 1; window.__hmmBootT = Date.now(); const touch = () => { window.__hmmTouched = 1; }; ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, touch, { once: true, passive: true })); setTimeout(() => { if (Date.now() - this.pxSyncT() < 10 * 60e3) return; this.pxSync(true); }, 150); document.addEventListener('visibilitychange', () => { if (document.hidden || Date.now() - this.pxSyncT() < 10 * 60e3 || window.__hmmPendingReload) return; window.__hmmBootT = Date.now(); window.__hmmTouched = 0; ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, touch, { once: true, passive: true })); this.pxSync(true); }); }
   // ================= 백테스팅용 장기 시세: 정비소 보유 종목을 그대로 (/api/history) =================
   btAutoTickers() { this.shopLoad(); const t = ['SPY']; (this.state.shop.rows || []).forEach((r) => { const k = String(r.t || '').trim().toUpperCase(); if (k && (parseFloat(r.q) || 0) > 0 && /^[A-Z0-9][A-Z0-9.\-]{0,9}$/.test(k) && t.indexOf(k) < 0) t.push(k); }); return t; }
   btAutoMeta() { try { return JSON.parse(window.localStorage.getItem('hmm_ph_auto') || 'null') || {}; } catch (e) { return {}; } }
@@ -3019,6 +3037,8 @@ class Component extends DCLogic {
     const canReload = !this.inFrame() || !!(window.claude && window.claude.use), quiet = !!(opt && opt.auto);
     // 자동 동기화는 사용 중에 새로 고치지 않음(메뉴가 먹통·소리 끊김) → 앱을 내려 둘 때(백그라운드) 조용히 반영
     // 아이폰은 백그라운드에서 네트워크를 끊어서, 숨겨질 때 새로 고치면 '네트워크 유실' 검은 화면이 됨 → 앱으로 돌아오는 순간(보이게 될 때) 새로 고침
+    // 앱을 켠 직후 아직 아무것도 누르지 않았다면 바로 새로 열어 오늘 시세를 반영 (사용 중 멈춤 문제는 손대기 전이라 없음)
+    if (canReload && quiet && !window.__hmmTouched && Date.now() - (window.__hmmBootT || 0) < 15000 && navigator.onLine !== false && !document.hidden) { try { window.localStorage.setItem('hmm_slow_pending', '1'); } catch (e) { } setTimeout(() => { try { window.location.reload(); } catch (er) { } }, 60); return '✓ 오늘 시세 반영 중'; }
     if (canReload && quiet) { window.__hmmPendingReload = 1; setTimeout(() => this.setState({ pxPending: lastTxt }), 0); if (!window.__hmmLater) { window.__hmmLater = 1; let wasHidden = false; document.addEventListener('visibilitychange', () => { if (document.hidden) { wasHidden = true; return; } if (wasHidden && window.__hmmPendingReload && navigator.onLine !== false) { window.__hmmPendingReload = 0; setTimeout(() => { try { window.location.reload(); } catch (er) { } }, 150); } }); } }
     else if (canReload) setTimeout(() => { try { window.location.reload(); } catch (er) { } }, 1600);
     return '✓ ' + add.length + '일치 시세를 이어 붙였어요 (' + lastTxt + '까지) · 보유 종목 ' + nShop + '개' + vTxt + ' · 백테스팅 반영. ' + (canReload && quiet ? '그래프는 앱을 잠깐 내렸다 다시 열면 반영돼요.' : canReload ? '잠시 후 앱이 새로 열려요.' : '그래프는 앱을 다시 열면 반영돼요 (이 미리보기 화면에선 자동으로 새로 열 수 없어요).');
@@ -3082,7 +3102,18 @@ class Component extends DCLogic {
     const rows = [row('내 계좌 그대로', R.sm, '#C49BFF'), row('목표 비중으로 맞췄다면', R.st, '#8FD3B0'), row('SPY만 샀다면', R.ss, '#4FA3FF')].filter(Boolean);
     const d0 = String(R.dates[0]), d1 = String(R.dates[R.dates.length - 1]);
     const verdict = R.sm && R.ss ? (R.sm.mdd < R.ss.mdd ? '내 계좌는 SPY보다 최대 낙폭이 ' + ((R.ss.mdd - R.sm.mdd) * 100).toFixed(1) + '%p 얕았고, ' : '내 계좌는 SPY보다 최대 낙폭이 ' + ((R.sm.mdd - R.ss.mdd) * 100).toFixed(1) + '%p 깊었고, ') + '연환산 수익률은 ' + (R.sm.cagr >= R.ss.cagr ? ((R.sm.cagr - R.ss.cagr) * 100).toFixed(1) + '%p 높았어요.' : ((R.ss.cagr - R.sm.cagr) * 100).toFixed(1) + '%p 낮았어요.') : '';
-    return Object.assign(base, { btRes: true, btNoHold: false, btPathMine: path(R.mine), btPathSpy: path(R.spy), btPathTgt: path(R.tgt), btZeroY: zeroY, btRows: rows,
+    // 🌊 언더워터 차트: 고점 대비 낙폭을 물속 깊이로
+    const UH = 190, top = 22, ddOf = (v) => { if (!v) return null; let pk = 0; return v.map((x) => { if (x > pk) pk = x; return x / pk - 1; }); };
+    const DM = ddOf(R.mine), DS = ddOf(R.spy), DT = ddOf(R.tgt); let deep = 0.05; [DM, DS, DT].forEach((a) => a && a.forEach((x) => { if (-x > deep) deep = -x; }));
+    deep = Math.ceil(deep * 10) / 10; const uy = (x) => top + (-x) / deep * (UH - top - 8);
+    const uline = (a) => { if (!a) return ''; let d = ''; for (let k = 0; k < n; k += step) d += (d ? 'L' : 'M') + (k / (n - 1) * Wd).toFixed(1) + ' ' + uy(a[k]).toFixed(1); return d + 'L' + Wd + ' ' + uy(a[n - 1]).toFixed(1); };
+    let mi = 0; DM.forEach((x, k) => { if (x < DM[mi]) mi = k; });
+    const md = String(R.dates[mi]), uwGrid = []; for (let g = 0.1; g <= deep + 1e-9; g += deep > 0.4 ? 0.2 : 0.1) uwGrid.push({ y: uy(-g).toFixed(1), pct: (uy(-g) / UH * 100).toFixed(1) + '%', lab: '−' + Math.round(g * 100) + '%' });
+    const uwX = mi / (n - 1) * Wd, uwY = uy(DM[mi]);
+    const uwOut = { btUwArea: uline(DM) + 'L' + Wd + ' ' + top + 'L0 ' + top + 'Z', btUwSpy: uline(DS), btUwTgt: uline(DT), btUwTop: String(top), btUwGrid: uwGrid,
+      btUwDotX: uwX.toFixed(1), btUwDotY: uwY.toFixed(1), btUwLabL: Math.min(62, Math.max(1, uwX / Wd * 100 - 12)).toFixed(1) + '%', btUwLabT: (Math.min(UH - 20, uwY + 6) / UH * 100).toFixed(1) + '%',
+      btUwLab: '가장 깊이 ' + (DM[mi] * 100).toFixed(1) + '% · ' + md.slice(0, 4) + '.' + md.slice(4, 6), btUwNow: DM[n - 1] > -0.0005 ? '지금은 수면 위(고점)예요' : '지금 수심 ' + (DM[n - 1] * 100).toFixed(1) + '% · 고점까지 ' + ((1 / (1 + DM[n - 1]) - 1) * 100).toFixed(1) + '% 올라야 해요' };
+    return Object.assign(base, uwOut, { btRes: true, btNoHold: false, btPathMine: path(R.mine), btPathSpy: path(R.spy), btPathTgt: path(R.tgt), btZeroY: zeroY, btRows: rows,
       btSpan: d0.slice(0, 4) + '.' + d0.slice(4, 6) + ' ~ ' + d1.slice(0, 4) + '.' + d1.slice(4, 6) + ' · ' + (opt.cur === 'krw' ? '원화 기준' : '달러 기준') + ' · ' + (opt.reb === 'm' ? '매달 리밸런싱' : '리밸런싱 없음'),
       btVerdict: verdict, btNote: (R.late.length && opt.mode === 'proxy' ? '늦게 상장한 종목: ' + R.late.join(', ') + ' — 상장 전에는 나머지 종목 비중을 키워 계산했어요. ' : '') + (R.miss.length ? '주가 기록이 없어 빠진 종목: ' + R.miss.join(', ') + '. ' : '') + '배당은 재투자, 세금·수수료는 빠진 계산이에요.', btHind: hold.filter((h) => h.v > 0 && h.w === '전략' || (h.v > 0 && ['AAPL', 'AMZN', 'GOOGL', 'NVDA', 'MSFT', 'META', 'TSLA'].indexOf(h.t) >= 0)).length > 0 && opt.per !== '1' && opt.per !== '3' });
   }
@@ -3093,6 +3124,58 @@ class Component extends DCLogic {
     return out;
   }
   dashPresetName() { const p = (this.presets || []).find((x) => x.id === this.state.preset); return p ? p.name : '직접 입력한 비중'; }
+  // ================= 🔎 시장이 왜 움직였나: 같은 기간 금리·변동성·섹터·나스닥이 어떻게 움직였는지로 짐작 =================
+  whyVals() {
+    if (this.state.page !== 'home') return {};
+    const k = this.state.whyK === 'w' ? 5 : 1, L = this.last, U = (nm) => { const e = this.data.usd.find((x) => x.name === nm); return e ? e.v : null; };
+    const chg = (arr, j) => { if (!arr) return null; let a = arr[j], b = arr[j - k]; return a && b ? (a / b - 1) * 100 : null; };
+    const lastIdx = (arr) => { if (!arr) return -1; for (let j = arr.length - 1; j >= 0; j--) if (arr[j] != null) return j; return -1; };
+    const compChg = (t) => { const a = this.comp && this.comp[t]; const j = lastIdx(a); return j >= k ? chg(a, j) : null; };
+    const spy = chg(U('SPY'), L), qqq = chg(U('QQQ'), L), soxl = chg(U('SOXL'), L), fxA = this.fx, fx = fxA && fxA[L] && fxA[L - k] ? (fxA[L] / fxA[L - k] - 1) * 100 : null;
+    const MC = this.mcGet && this.mcGet(), M = (MC && MC.m) || {}, dv = (o) => (o && o.v != null ? (k === 1 ? o.p1 : o.pw) : null), dd = (o) => { const p = dv(o); return p != null ? o.v - p : null; };
+    const y10 = dd(M['10y']), vix = M.vix, vixD = dd(vix), hy = dd(M.hy);
+    const f1 = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1) + '%', th = k === 1 ? 1 : 2;
+    const rows = [], tags = [];
+    if (spy == null) return { whyTabs: [], whyBig: '—', whyHead: '🔄 동기화하면 오늘 움직임을 풀어 줘요', whyC: '#C3CDDD', whyRows: [], whyNote: '' };
+    const up = spy >= 0, C = (x) => (x >= 0 ? '#8FD3B0' : '#FF9B7A');
+    if (qqq != null) { const g = qqq - spy; rows.push({ ico: '💻', t: '기술주(나스닥 100)', d: Math.abs(g) < 0.3 * th ? '시장과 비슷하게 움직였어요' : (g > 0) === up ? '기술주가 시장을 ' + (up ? '끌어올렸어요' : '더 끌어내렸어요') : '기술주는 시장과 반대로 버텼어요', v: f1(qqq), c: C(qqq) }); if (Math.abs(g) >= 0.3 * th && (g > 0) === up) tags.push('기술주 주도'); }
+    if (soxl != null && Math.abs(soxl / 3) >= 1.5 * th) { rows.push({ ico: '🔌', t: '반도체', d: '반도체 3배(SOXL) ' + f1(soxl) + ' · 반도체가 크게 흔들렸어요', v: f1(soxl / 3), c: C(soxl) }); tags.push('반도체 ' + (soxl > 0 ? '강세' : '약세')); }
+    const SEC = { XLV: '헬스케어', XLF: '금융', XLE: '에너지', XLI: '산업재', SCHD: '배당주' }, sec = Object.keys(SEC).map((t) => [t, compChg(t)]).filter((x) => x[1] != null).sort((a, b) => b[1] - a[1]);
+    if (sec.length >= 2) { const b = sec[0], w = sec[sec.length - 1]; rows.push({ ico: '🏭', t: '섹터 1등 · 꼴등', d: SEC[b[0]] + ' ' + f1(b[1]) + ' · ' + SEC[w[0]] + ' ' + f1(w[1]), v: f1(b[1] - w[1]).replace('+', '') + 'p', c: '#C3CDDD' }); }
+    if (y10 != null) { const bp = Math.round(y10 * 100); rows.push({ ico: '🏦', t: '미국 10년 금리 ' + M['10y'].v.toFixed(2) + '%', d: Math.abs(bp) < 4 * th ? '금리는 거의 그대로예요' : bp > 0 ? '금리가 올라 주식엔 부담이에요(특히 기술주)' : '금리가 내려 주식엔 숨통이에요', v: (bp >= 0 ? '+' : '−') + Math.abs(bp) + 'bp', c: bp > 0 ? '#FF9B7A' : '#8FD3B0' }); if (Math.abs(bp) >= 4 * th && (bp > 0) !== up) tags.push(bp > 0 ? '금리 상승 부담' : '금리 하락'); }
+    if (vix && vix.v != null) { const lv = vix.v; rows.push({ ico: '🌡', t: '공포지수(VIX) ' + lv.toFixed(1), d: lv >= 30 ? '공포 구간이에요. 크게 출렁이는 날이 이어질 수 있어요' : lv >= 20 ? '불안이 커졌어요' : '대체로 차분해요', v: vixD != null ? (vixD >= 0 ? '+' : '−') + Math.abs(vixD).toFixed(1) : '', c: vixD > 0 ? '#FF9B7A' : '#8FD3B0' }); if (vixD != null && vixD >= 2 * th) tags.push('불안 확대'); }
+    if (hy != null && Math.abs(hy) >= 0.1) { rows.push({ ico: '💳', t: '하이일드 스프레드', d: hy > 0 ? '회사채 위험 가산금리가 벌어졌어요. 신용 경계 신호예요' : '회사채 시장은 안심하는 쪽이에요', v: (hy >= 0 ? '+' : '−') + Math.abs(hy).toFixed(2) + '%p', c: hy > 0 ? '#FF9B7A' : '#8FD3B0' }); if (hy > 0.15) tags.push('신용 경계'); }
+    if (fx != null && Math.abs(fx) >= 0.4 * th) rows.push({ ico: '💱', t: '원·달러 환율', d: fx > 0 ? '달러가 비싸져 원화로 본 내 계좌는 덜 빠지거나 더 올라요' : '원화가 강해져 원화로 본 수익이 깎여요', v: f1(fx), c: '#C3CDDD' });
+    const size = Math.abs(spy) < 0.3 * th ? '보합' : Math.abs(spy) >= 2 * th ? (up ? '급등' : '급락') : up ? '상승' : '하락';
+    return { whyTabs: [['d', '오늘'], ['w', '이번 주']].map(([id, nm]) => ({ name: nm, sel: (this.state.whyK || 'd') === id, bg: (this.state.whyK || 'd') === id ? '#FFE58A' : 'transparent', fg: (this.state.whyK || 'd') === id ? '#0E1729' : '#C3CDDD', pick: () => this.setState({ whyK: id }) })),
+      whyBig: 'S&P ' + f1(spy), whyC: C(spy), whyHead: size + (tags.length ? ' · ' + tags.slice(0, 3).join(', ') : ''), whyRows: rows.slice(0, 6),
+      whyNote: '뉴스 해설이 아니라, 같은 ' + (k === 1 ? '하루' : '한 주') + ' 함께 움직인 숫자로 짐작한 거예요. ' + this.label(L) + ' 종가 기준 · 금리·VIX는 경제지표 동기화 기준.' };
+  }
+  // ================= ♾️ TQQQ 무한매수 현황 =================
+  tqLoad() { if (this.state.tq) return; let d = null; try { d = JSON.parse(window.localStorage.getItem('hmm_tq_v1') || 'null'); } catch (e) { } this.state.tq = Object.assign({ seed: '', n: '40', tgt: '10', avg: '', qty: '' }, d || {}); }
+  tqSet(p) { const t = Object.assign({}, this.state.tq, p); try { window.localStorage.setItem('hmm_tq_v1', JSON.stringify(t)); } catch (e) { } this.setState({ tq: t }); }
+  tqVals() {
+    const on = this.state.page === 'tq'; if (!on) return { isTq: false, tqBgN: 'transparent', tqFgN: '#C3CDDD', goTq: () => { this.sfx('click'); this.stop(); this.tqLoad(); this.setState({ page: 'tq' }); } };
+    this.tqLoad(); const F = this.state.tq, n = (x) => { const v = parseFloat(String(x == null ? '' : x).replace(/[,$\s]/g, '')); return isFinite(v) ? v : 0; };
+    const L = this.last, e = this.data.usd.find((x) => x.name === 'TQQQ'), v = e ? e.v : [], P = (e && e.v[L]) || 0, P0 = (e && e.v[L - 1]) || 0;
+    let hi = 0; v.forEach((x) => { if (x > hi) hi = x; });
+    const seed = n(F.seed), N = Math.max(1, Math.round(n(F.n)) || 40), tgt = n(F.tgt) || 10, avg = n(F.avg), qty = n(F.qty);
+    const unit = seed / N, cost = avg * qty, T = unit > 0 ? cost / unit : 0, has = seed > 0 && avg > 0 && qty > 0, pl = (P - avg) * qty, plp = avg > 0 ? (P / avg - 1) * 100 : 0, sell = avg * (1 + tgt / 100);
+    const usd = (x) => '$' + (Math.abs(x) >= 1000 ? Math.round(x).toLocaleString('en-US') : x.toFixed(2)), pct = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1) + '%';
+    const used = seed > 0 ? Math.min(1, cost / seed) : 0, half = T >= N / 2, over = T >= N;
+    const say = over ? '⚠ 회차가 분할 수를 다 썼어요. 봇의 소진 규칙(쿼터 손절 등)이 맞게 돌았는지 확인할 때예요.' : plp >= tgt ? '🎯 현재가가 목표 매도가를 넘었어요. 오늘 장에서 매도가 체결될 수 있어요.' : half ? '후반전이에요. 매수 속도가 바뀌는 구간이라 남은 시드를 같이 보세요.' : '전반전이에요. 계획대로 매일 1회분씩, 화면은 가끔만 봐도 돼요.';
+    const touch = (k) => (ev) => this.tqSet({ [k]: ev.target.value });
+    const d = this.D && this.D.d && this.D.d[L];
+    return { isTq: true, tqBgN: '#FFB3C7', tqFgN: '#0E1729', goTq: () => { }, tqF: F, tqOn: { seed: touch('seed'), n: touch('n'), tgt: touch('tgt'), avg: touch('avg'), qty: touch('qty') },
+      tqReset: () => { this.sfx('click'); this.tqSet({ avg: '', qty: '' }); },
+      tqAsof: this.label ? this.label(L) + ' 기준' : '', tqPx: P ? usd(P) : '—', tqDay: P && P0 ? pct((P / P0 - 1) * 100) : '', tqDayC: P >= P0 ? '#8FD3B0' : '#FF9B7A', tqDd: hi && P ? pct((P / hi - 1) * 100) : '—',
+      tqHas: has, tqEmpty: !has, tqT: has ? T.toFixed(1) : '—', tqHalf: (has ? N + '분할 중 · ' : '') + (over ? '시드 소진' : half ? '후반전' : '전반전'), tqHalfC: over ? '#FF9B7A' : half ? '#FFE58A' : '#8FD3B0',
+      tqPl: has ? (pl >= 0 ? '+' : '−') + usd(Math.abs(pl)) : '', tqPlPct: has ? pct(plp) : '—', tqPlC: plp >= 0 ? '#8FD3B0' : '#FF9B7A',
+      tqTgt: String(tgt), tqSell: has ? usd(sell) : '—', tqToSell: has && P ? (P >= sell ? '현재가가 이미 넘음' : '현재가에서 ' + pct((sell / P - 1) * 100)) : '',
+      tqUnit: unit ? usd(unit) : '—', tqUnitQ: unit && P ? '현재가로 약 ' + (unit / P).toFixed(1) + '주' : '',
+      tqUsedPct: Math.round(used * 100) + '%', tqUsedW: Math.round(used * 100) + '%', tqUsedBar: over ? '#FF9B7A' : half ? '#FFE58A' : '#8FD3B0', tqLeft: usd(Math.max(0, seed - cost)), tqLeftT: Math.max(0, N - T).toFixed(1), tqSay: say };
+  }
+  shopKnownName(t) { const N = { SPY: 'S&P 500', VOO: 'S&P 500', IVV: 'S&P 500', QQQ: '나스닥 100', QQQM: '나스닥 100', TQQQ: '나스닥 100 3배', SOXL: '반도체 3배', SGOV: '초단기 국채', BIL: '초단기 국채', TLT: '미국 장기채', IEF: '미국 중기채', KOFR: 'KOFR 금리 ETF', SCHD: '배당성장', JEPQ: '나스닥 커버드콜', JEPI: 'S&P 커버드콜', IAU: '금', GLD: '금', XLV: '헬스케어', XLF: '금융', XLE: '에너지', XLI: '산업재', XLK: '기술', AAPL: '애플', MSFT: '마이크로소프트', NVDA: '엔비디아', GOOGL: '알파벳', AMZN: '아마존', META: '메타', TSLA: '테슬라', '005930': '삼성전자', '000660': 'SK하이닉스', '069500': 'KODEX 200' }; return N[t] || ''; }
   shopDefault() {
     // 처음 쓰는 사람용 예시: 1억 원, 대시보드 사륜구동 A형(균형형) 목표비중 그대로 (SPY·QQQ·SGOV·KOFR·SCHD·JEPQ 12.5%, XLV·XLF·XLE·XLI 6.25%) (2026.12.01 시세 기준 수량, 동기화하면 현재가로 바뀜). 이미 입력한 데이터가 있으면 그대로 씀
     const R = (t, w, c, n, q, p) => ({ t: t, w: w, c: c, n: n || '', q: q == null ? '' : String(q), p: p == null ? '' : String(p), a: '' });
@@ -3131,7 +3214,10 @@ class Component extends DCLogic {
       const upd = (field) => (e) => { const rows2 = sh.rows.slice(); rows2[i] = Object.assign({}, rows2[i]); rows2[i][field] = e.target.value; this.shopSet({ rows: rows2 }); };
       const fq = '';
       return { fq: fq, hasFq: !!fq, i: i, t: r.t, n: r.n, w: r.w, c: r.c, q: r.q, p: r.p, a: r.a, ph: bi ? String(Math.round(bi.p * 100) / 100) : '직접 입력', src: num(r.p) ? '입력' : bi ? '내장' : (q ? '가격 필요' : ''), srcC: num(r.p) ? '#C3CDDD' : bi ? '#8FD3B0' : '#FF9B7A', _v: val, _kr: r.w === '한국주식',
-        onT: upd('t'), onN: upd('n'), onW: upd('w'), onC: upd('c'), onQ: upd('q'), onP: upd('p'), onA: upd('a'),
+        onT: (e) => { const v = String(e.target.value || '').trim().toUpperCase(), rows2 = sh.rows.slice(), o = rows2[i] = Object.assign({}, rows2[i]), kr = /^\d{6}$/.test(v) || v === 'KOFR'; o.t = v; if (kr) { o.c = 'KRW'; if (!o.n && v !== 'KOFR') o.w = '한국주식'; } else if (v) o.c = 'USD'; const nm = this.shopKnownName(v); if (nm && (!o.n || o.n === r.n)) o.n = nm; if (v !== (r.t || '').toUpperCase()) o.p = ''; this.shopSet({ rows: rows2 }); },
+        onN: upd('n'), onW: upd('w'), onC: upd('c'), onQ: upd('q'), onP: upd('p'), onA: upd('a'),
+        wOpts: ['코어', '방어', '인컴', '전략', '한국주식', '현금'].map((v) => ({ v: v, bg: r.w === v ? '#4FA3FF' : 'transparent', fg: r.w === v ? '#0E1729' : '#C3CDDD', bd: r.w === v ? '#4FA3FF' : '#3A4E74', pick: () => upd('w')({ target: { value: v } }) })),
+        cOpts: ['USD', 'KRW'].map((v) => ({ v: v, bg: r.c === v ? '#4FA3FF' : 'transparent', fg: r.c === v ? '#0E1729' : '#C3CDDD', bd: r.c === v ? '#4FA3FF' : '#3A4E74', pick: () => upd('c')({ target: { value: v } }) })),
         del: () => { const rows2 = sh.rows.slice(); rows2.splice(i, 1); this.shopSet({ rows: rows2 }); } };
     });
     rows.forEach((r) => { r.val = r._v ? this.lfMoney(r._v) : '—'; r.wt = total > 0 ? (r._v / total * 100).toFixed(1) + '%' : '—'; });
@@ -3192,7 +3278,7 @@ class Component extends DCLogic {
       shopSay: total <= 0 ? '보유 수량을 넣어 주면 바로 정비를 시작할게. 가격은 SPY·QQQ·SCHD·JEPQ·SGOV는 자동, 나머지는 직접 넣어 줘.' : buys.length ? '이번 달 정비 계획이 나왔어. 파는 건 없고, 새로 넣는 돈으로만 모자란 바퀴를 채워.' : '새로 넣을 돈을 입력하면 무엇을 얼마나 살지 계산해 줄게.',
       onFx: (e) => this.shopSet({ fx: e.target.value }), onCash: (e) => this.shopSet({ cash: e.target.value }), onGold: (e) => this.shopSet({ gold: e.target.value }),
       onUs: (e) => this.shopSet({ us: e.target.value }), onKr: (e) => this.shopSet({ kr: e.target.value }),
-      shopAdd: () => { const rows2 = sh.rows.concat([{ t: '', w: '전략', c: 'USD', n: '', q: '', p: '', a: '' }]); this.shopSet({ rows: rows2 }); this.setState({ shopEdit: rows2.length - 1 }); },
+      shopAdd: () => { const rows2 = sh.rows.concat([{ t: '', w: '전략', c: 'USD', n: '', q: '', p: '', a: '' }]); this.shopSet({ rows: rows2 }); this.setState({ shopEdit: rows2.length - 1, shopListOpen: true }); setTimeout(() => { const el = document.querySelector('[data-shedit]'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); const ip = el.querySelector('input'); if (ip) ip.focus(); } }, 120); },
       shopGroups: (() => { const gc = { '코어': '#4FA3FF', '방어': '#8FD3B0', '인컴': '#F3CF85', '전략': '#C49BFF', '한국주식': '#FF6B8B', '현금': '#9AA8BF' }, showZero = !!this.state.shopShowZero, ed = this.state.shopEdit;
         return ['코어', '방어', '인컴', '전략', '한국주식', '현금'].map((w) => { const rs = rows.filter((r) => (r.w || '전략') === w && (showZero || r._v > 0 || r.i === ed || !(r.t || '').trim())); const sum = rs.reduce((a, r) => a + (r._v || 0), 0);
           rs.forEach((r) => { r.editing = r.i === ed; r.toggle = () => this.setState({ shopEdit: r.i === ed ? -1 : r.i }); r.qShow = r.q ? Number(r.q).toLocaleString('ko-KR') + '주' : '0주'; r.warn = r.src === '가격 필요'; r.rowBg = r.i === ed ? '#1B2A47' : 'transparent'; });
@@ -3374,7 +3460,6 @@ class Component extends DCLogic {
     { page: 'dash', sel: '[aria-label="기간 선택"]', t: '기간 고르기', d: 'YTD, 1년, 10년… "직접"을 누르면 2008년 금융위기 같은 구간도 바로 불러와. ▶ 재생을 누르면 그 기간을 처음부터 다시 달려.' },
     { page: 'shop', sel: '[aria-label="월말 정비소"]', t: '🔧 월말 정비소', d: '한 달에 한 번 계좌를 점검하는 곳이야. 보유 종목을 넣고 새로 넣을 돈을 적으면, 팔지 않고 모자란 바퀴만 채우는 매수 계획을 짜 줘. 아래에서 지금 비중 그대로 과거를 돌려 볼 수도 있어.' },
     { page: 'cycle', sel: '[aria-label="시장 사이클"]', t: '🧭 시장 사이클', d: '지금 시장이 비싼지 싼지 온도를 재는 곳이야. 예측이 아니라 대비를 위해 봐. 오른쪽 위 🔄를 누르면 지표가 새로 들어와.' },
-    { page: 'start', sel: '[aria-label="입문 코스"]', t: '🎓 배우기', d: '주식이 처음이라면 여기부터. 5단계 입문 코스와 1871년 이후 아무 달에 태어나 사는 투자 인생 게임이 있어.' },
     { page: 'home', sel: '[aria-label="메인 메뉴"]', t: '둘러보기 끝!', d: '위쪽 메뉴로 언제든 오갈 수 있어. 🌙는 밤에 주가창 대신 들을 숙면 라디오야.' }
   ]; }
   tourCustom(list, ret) { this._tourList = list; this._tourRet = ret || null; this.tourGo(0); }
@@ -3501,86 +3586,7 @@ class Component extends DCLogic {
     out.vlErpAvg = avg;
     return out;
   }
-  // ================= 🎬 방송 모드: 오늘 숫자로 대본을 쓰고, 화면을 알아서 넘기며 프롬프터로 띄움 =================
-  bcScenes() {
-    const cur = this.state.cur, R = this.summaryVals(), rows = R.sumRows || [], spy = rows[0] || {}, pf = rows[2] || {}, me = rows.find((r) => r.name === '내 계좌');
-    const C = this.coachVals(), MC = this.mcGet && this.mcGet(), M = (MC && MC.m) || {}, now = this.bmNow(), hide = this.state.bcHide !== false;
-    const BF = M.buffett, capeNow = this.capeNow();
-    const erp = capeNow && M.tips ? 100 / capeNow - M.tips.v : null, dd = (now.dd * 100).toFixed(1);
-    const goPage = (page, extra) => () => { this.stop(); this.setState(Object.assign({ page: page }, extra || {})); };
-    const goCycle = (tab) => () => { this.stop(); this.cycLoad(); this.cycSet({ tab: tab }); this.setState({ page: 'cycle' }); };
-    const S = [];
-    S.push({ t: '콜드 오픈', go: goPage('home'), sel: '[aria-label="오늘의 요약"]', lines: [
-      now.dd >= 0.03 ? 'S&P 500, 고점 대비 −' + dd + '%.' : 'S&P 500, 고점 바로 아래예요.',
-      BF ? '그런데 버핏지수는 ' + BF.v.toFixed(0) + '%. 1951년 이후 상위 ' + Math.max(0.1, (1 - BF.rank) * 100).toFixed(1) + '%입니다.' : '오늘 숫자부터 보겠습니다.',
-      '사륜구동 투자 일지, 오늘의 계기판입니다.'] });
-    S.push({ t: '오늘', go: goPage('home'), sel: '[aria-label="오늘의 요약"]', lines: [
-      (me ? '제 실제 계좌는' : '제 사륜구동 배분은') + ' 고점 대비 ' + (C.brPf || '') + ', 제가 정한 한도는 ' + (C.brLim || '') + '입니다.',
-      C.brTodo ? String(C.brTodo).replace(/<[^>]+>/g, '') : '오늘 할 일은 계획대로, 아무것도 안 하기입니다.'].filter(Boolean) });
-    S.push({ t: '대시보드 레이스', go: () => { this.stop(); this.setState({ page: 'dash', mode: 'account' }); this.pickTab(0); setTimeout(() => { if (this.state.bc && this.state.bc.on) this.start(); }, 1400); }, sel: '[aria-label="사분면 그래프"]', lines: [
-      '올해 레이스를 처음부터 다시 돌려 보겠습니다.',
-      'SPY는 올해 ' + (spy.ytd || '') + ', 지금 고점 대비 ' + (spy.dd || '') + '.',
-      '사륜구동은 ' + (pf.ytd || '') + ', 고점 대비 ' + (pf.dd || '') + '.',
-      me ? '제 실제 계좌는 올해 ' + me.ytd + ', 고점 대비 ' + me.dd + '입니다.' : '',
-      '왼쪽 위로 갈수록, 덜 아프게 번 겁니다.'].filter(Boolean) });
-    if (BF || erp != null) S.push({ t: '밸류에이션', go: goCycle('cape'), sel: '[data-bc="vl"]', lines: [
-      BF ? '버핏지수 ' + BF.v.toFixed(0) + '%. 장기 평균 ' + BF.avg.toFixed(0) + '%의 ' + (BF.v / BF.avg).toFixed(1) + '배입니다.' : '',
-      erp != null ? '주식위험프리미엄은 ' + (erp >= 0 ? '+' : '−') + Math.abs(erp).toFixed(2) + '%p. ' + (erp < 0 ? '물가를 뺀 국채 금리가 주식 이익수익률보다 높습니다.' : erp < 2 ? '주식을 들고 있는 대가가 얇은 구간입니다.' : '주식이 채권보다 매력적인 쪽입니다.') : '',
-      '다만 이건 온도계일 뿐, 언제 떨어질지 알려 주는 시계는 아닙니다.'].filter(Boolean) });
-    const lad = this.bmLadder(Math.max(0.1, Math.min(0.4, Math.floor(now.depth * 10) / 10))), d0 = lad.deeper[0];
-    S.push({ t: '찐 바닥 측정기', go: () => { goCycle('bottom')(); setTimeout(() => { const b = document.querySelector('button[aria-label="고양이 쓰다듬기"]'); if (b && this.state.bc && this.state.bc.on) b.click(); }, 2600); }, sel: '[aria-label="찐 바닥 측정기"]', lines: now.depth >= 0.1 && d0 ? [
-      '과거 고점에서 −' + Math.round(Math.max(0.1, Math.floor(now.depth * 10) / 10) * 100) + '% 넘게 빠진 하락 ' + lad.n + '번.',
-      '그중 ' + d0.k + '번은 −' + Math.round(d0.y * 100) + '% 이상까지 갔습니다.',
-      '그래서 반등이 와도, 한 번에 넣지 않습니다. 나눠서, 정비일에.'] : [
-      '지금은 고점 근처라 찐 바닥을 따질 때가 아닙니다.',
-      '과거엔 −10% 넘게 빠진 하락의 절반 가까이가 −20%까지 갔습니다.',
-      '그래서 미리 정해 둡니다. 빠지면 나눠서, 정비일에.'] });
-    const V = this.divCalc ? this.divCalc() : null;
-    if (V && V.annual > 0) { const tot = V.mon.map((o) => Object.keys(o).reduce((p, k) => p + o[k], 0)), hi = tot.indexOf(Math.max.apply(null, tot)), man = (x) => this.fmtMan1(x / 10000) + '만 원';
-      S.push({ t: '정비소 · 배당', go: goPage('shop'), sel: '[data-bc="div"]', lines: hide ? [
-        '제 계좌 배당수익률은 연 ' + (V.annual / V.total * 100).toFixed(2) + '%.',
-        '가장 많이 들어오는 달은 ' + (hi + 1) + '월입니다.'] : [
-        '1년 예상 배당은 세후 ' + man(V.after) + ', 한 달 평균 ' + man(V.after / 12) + '.',
-        '가장 많이 들어오는 달은 ' + (hi + 1) + '월, ' + man(tot[hi]) + '입니다.'] }); }
-    S.push({ t: '마무리 질문', go: goPage('home'), sel: '[aria-label="오늘의 요약"]', lines: [
-      '수익률은 시장이 정하고, 낙폭은 제가 정합니다.',
-      '여러분은 지금, 몇 % 하락까지 버틸 수 있나요? 댓글로 알려 주세요.'] });
-    return S;
-  }
-  bcGo(s, l) {
-    clearTimeout(this._bcT); const bc = this.state.bc || {}, S = this._bcS || [];
-    if (s >= S.length) { this.bcEnd(); return; }
-    if (s < 0) { s = 0; l = 0; }
-    const sceneChanged = s !== bc.s || !bc.on;
-    this.setState({ bc: Object.assign({}, bc, { on: true, s: s, l: l }) });
-    if (sceneChanged) { S[s].go(); setTimeout(() => { const el = S[s].sel && document.querySelector(S[s].sel); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600); }
-    if (!bc.paused) this.bcTick();
-  }
-  bcTick() {
-    clearTimeout(this._bcT); const bc = this.state.bc || {}, S = this._bcS || []; if (!bc.on || bc.paused || !S[bc.s]) return;
-    const line = S[bc.s].lines[bc.l] || '', ms = Math.max(2600, line.length * 140 + 900);
-    this._bcT = setTimeout(() => { const b = this.state.bc || {}; if (!b.on || b.paused) return; const sc = S[b.s]; if (b.l + 1 < sc.lines.length) this.bcGo(b.s, b.l + 1); else this.bcGo(b.s + 1, 0); }, ms);
-  }
-  bcEnd() { clearTimeout(this._bcT); this.stop(); this.setState({ bc: Object.assign({}, this.state.bc || {}, { on: false, paused: false }) }); }
-  bcVals() {
-    const bc = this.state.bc || {}, on = !!bc.on, sq = bc.frame === 'square', S = on ? (this._bcS || []) : [], sc = S[bc.s] || { lines: [] };
-    const step = (ds) => () => { const b = this.state.bc || {}, sc2 = S[b.s]; if (!sc2) return; let s = b.s, l = b.l + ds; if (l >= sc2.lines.length) { s += 1; l = 0; } else if (l < 0) { s -= 1; l = s >= 0 && S[s] ? S[s].lines.length - 1 : 0; } this.bcGo(s, l); };
-    const frameChip = (id, name) => ({ name: name, bg: (bc.frame || 'phone') === id ? '#FFE58A' : 'transparent', fg: (bc.frame || 'phone') === id ? '#0E1729' : '#E8EDF5', pick: () => this.setState({ bc: Object.assign({}, this.state.bc || {}, { frame: id }) }) });
-    return {
-      bcOn: on, bcSq: on && sq, bcPhone: on && !sq,
-      bcWrapW: on && sq ? '640px' : '1400px', bcWrapM: on && sq ? '0' : '0 auto', bcPadB: on && !sq ? '190px' : '76px',
-      bcLine: sc.lines[bc.l] || '', bcNext: sc.lines[bc.l + 1] || (S[bc.s + 1] ? '▶ 다음: ' + S[bc.s + 1].t : '끝'),
-      bcStep: on ? (bc.s + 1) + ' / ' + S.length + ' · ' + sc.t : '',
-      bcPrev: step(-1), bcFwd: step(1), bcPause: () => { const b = Object.assign({}, this.state.bc || {}); b.paused = !b.paused; this.setState({ bc: b }, () => { if (!b.paused) this.bcTick(); else clearTimeout(this._bcT); }); }, bcPauseIco: bc.paused ? '▶' : '⏸', bcExit: () => this.bcEnd(),
-      bcFrames: [frameChip('phone', '📱 아이폰 화면 녹화'), frameChip('square', '🖥 맥북 1:1 (640×640)')],
-      bcHideOn: this.state.bcHide !== false, bcHideTxt: this.state.bcHide !== false ? '🙈 금액 숨기기 켜짐 (%만 말해요)' : '💰 금액도 말하기', bcHideTg: () => this.setState({ bcHide: this.state.bcHide === false }),
-      bcStart: () => { this.auUnlock(); this._bcS = this.bcScenes(); this.setState({ bc: Object.assign({}, this.state.bc || {}, { on: false, paused: false, s: -1, l: 0 }) }, () => this.bcGo(0, 0)); },
-      bcPrevOpen: !!this.state.bcPrevOpen, bcPrevTg: () => this.setState({ bcPrevOpen: !this.state.bcPrevOpen }),
-      bcScript: this.state.bcPrevOpen ? this.bcScenes().map((x, k) => ({ t: (k + 1) + '. ' + x.t, body: x.lines.join(' ') })) : []
-    };
-  }
-  // ================= 찐 바닥 측정기: 과거 하락장에서 "더 떨어질 확률" 기저율 =================
-  // 실러 월별 총수익(1871~1992, 배당·물가 반영) + SPY 일별(1993~, 배당 포함)으로 하락 구간을 모아 통계를 냄. 매수 신호가 아니라 '한 번에 몰아 사지 않기' 브레이크.
+  bcVals() { return { bcWrapW: '1400px', bcWrapM: '0 auto', bcPadB: '76px' }; }
   bmSeries() {
     if (this._bmS) return this._bmS;
     const LD = this.lfData(), M = []; let v = 100;
@@ -3970,8 +3976,7 @@ class Component extends DCLogic {
           M('📈 대시보드', '내 계좌 vs SPY 레이스', '#4FA3FF', goP('dash')),
           M('🔧 정비소', '매달 점검 · 백테스트', '#F3CF85', goP('shop')),
           M('🧭 사이클', '버핏지수 · 경제지표', '#7FD1C1', goP('cycle')),
-          M('🎓 배우기', '입문 코스 · 투자 인생', '#C49BFF', goP('start'))];
-        if (fresh) out.unshift(M('👋 처음이세요?', '🎓 입문 코스부터 · 10분', '#FFE58A', goP('start'), { mh: '58px', fs: '19px', bg: '#FFE58A' }));
+          M('♾️ 무한매수', 'TQQQ 회차 · 목표 매도가', '#FFB3C7', () => { this.tqLoad(); goP('tq')(); })];
         return out;
       })()
     };
@@ -4738,7 +4743,7 @@ class Component extends DCLogic {
     { const tu0 = this.state.tut, keep = {}; Object.keys(tu0).forEach((k) => { if (['view', 'course', 'step', 'picks'].indexOf(k) < 0) keep[k] = tu0[k]; }); const js = JSON.stringify(keep); if (js !== this._tutSaved) { this._tutSaved = js; try { window.localStorage && window.localStorage.setItem('hmm_tut_v1', js); } catch (e) { } } }
     if (this._sdoc) this.syncKick();
     try { if (['shop', 'cycle'].indexOf(this.state.page) >= 0 && this._lastTool !== this.state.page) { this._lastTool = this.state.page; window.localStorage.setItem('hmm_last_tool', this.state.page); } } catch (e) { }
-    const TV = Object.assign(this.bcVals(), this.startVals(), this.coachVals(), this.fdVals(), this.tutVals(), this.lifeVals(), this.summaryVals(), this.slVals(), this.tourVals(), this.impVals(), this.setVals(), (() => { const t = this.dashWheelTg(); return { dTgC: t['코어'], dTgD: t['방어'], dTgI: t['인컴'], dTgS: t['전략'] }; })(), { dGoShop: () => { this.sfx('click'); this.setState({ page: 'shop' }); } }, this.state.page === 'shop' ? this.shopVals() : {}, this.state.page === 'cycle' ? this.cycVals() : { isCycle: false, goCycle: () => { this.sfx('click'); this.setState({ page: 'cycle' }); } });
+    const TV = Object.assign(this.bcVals(), this.tqVals(), this.whyVals(), this.startVals(), this.coachVals(), this.fdVals(), this.tutVals(), this.lifeVals(), this.summaryVals(), this.slVals(), this.tourVals(), this.impVals(), this.setVals(), (() => { const t = this.dashWheelTg(); return { dTgC: t['코어'], dTgD: t['방어'], dTgI: t['인컴'], dTgS: t['전략'] }; })(), { dGoShop: () => { this.sfx('click'); this.setState({ page: 'shop' }); } }, this.state.page === 'shop' ? this.shopVals() : {}, this.state.page === 'cycle' ? this.cycVals() : { isCycle: false, goCycle: () => { this.sfx('click'); this.setState({ page: 'cycle' }); } });
     return Object.assign(TV, {
       auUnlock: () => this.auUnlock(), soundOn: this.state.sound, soundLabel: '', soundOff: !this.state.sound, soundAria: this.state.sound ? '소리 켜짐 (누르면 끄기)' : '소리 꺼짐 (누르면 켜기)',
       toggleSound: () => { this.auUnlock(); this.auSetSound(!this.state.sound); },

@@ -66,7 +66,7 @@ export default async () => {
   if (S.cpi) S.cpi = yoy(S.cpi); if (S.core) S.core = yoy(S.core);
   if (vx && vx.length) S.vix = vx;
   const out = {};
-  Object.entries(S).forEach(([k, rows]) => { if (!rows || !rows.length) return; const [d, v] = rows[rows.length - 1]; out[k] = { v: +v.toFixed(2), d, p3: back(rows, 91), p12: back(rows, 365) }; if (rows[rows.length - 1][2]) out[k].est = true; });
+  Object.entries(S).forEach(([k, rows]) => { if (!rows || !rows.length) return; const [d, v] = rows[rows.length - 1]; out[k] = { v: +v.toFixed(2), d, p1: rows.length > 1 ? rows[rows.length - 2][1] : null, pw: back(rows, 7), p3: back(rows, 91), p12: back(rows, 365) }; if (rows[rows.length - 1][2]) out[k].est = true; });
   if (cp) out.cape = { v: cp, d: iso(new Date()) };
   if (bf) { out.buffett = bf; src.buffett = 'fred-z1'; }
   // 10년 실질금리 월평균 (2023.09~) — 주식위험프리미엄 그래프용
