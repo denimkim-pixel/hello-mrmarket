@@ -2909,14 +2909,20 @@ class Component extends DCLogic {
       const last = {}, lines = ['Date,' + cols.join(',')]; Object.keys(byDate).sort().forEach((d) => { lines.push(d + ',' + cols.map((h) => { if (byDate[d][h] != null) last[h] = byDate[d][h]; return last[h] == null ? '' : last[h]; }).join(',')); });
       return [lines.join('\n') + '\n', miss.filter(Boolean).join(',')];
     }).then(([txt, miss]) => {
-      if (this.btAutoStale()) this.setState({ pxSyncMsg: auto ? '' : '오늘 시세 완료 · 백테스팅용 보유 종목 과거 시세도 받는 중이에요…' });
-      return this.btAuto(false).then((bm) => this.divSync(false).catch(() => { }).then(() => [txt, miss, bm]));
-    }).then(([txt, miss, bm]) => {
-      try { window.localStorage.setItem('hmm_px_sync', String(Date.now())); } catch (e) { }
+      // 오늘·대시보드에 필요한 시세부터 바로 반영. 백테스팅용 10년 시세·배당은 뒤에서 조용히 (slowSync)
+      try { window.localStorage.setItem('hmm_px_sync', String(Date.now())); window.localStorage.setItem('hmm_slow_pending', '1'); } catch (e) { }
       const msg = this.pxBuild(txt, 'live-sync.csv', { noBt: true, auto: !!auto }); if (!auto) this.sfx('coin');
-      done('✓ ' + this.pxSyncLastTxt() + ' 동기화 · ' + msg.replace(/^✓\s*/, '').replace(' · 백테스팅 반영', '') + (miss ? ' · 못 찾은 종목: ' + miss : '') + (bm ? ' · 백테스팅 ' + bm : ''));
+      done('✓ ' + this.pxSyncLastTxt() + ' 동기화 · ' + msg.replace(/^✓\s*/, '').replace(' · 백테스팅 반영', '') + (miss ? ' · 못 찾은 종목: ' + miss : ''));
+      if (!window.__hmmPendingReload) setTimeout(() => this.slowSync(), 800);
     }).catch(() => done(auto ? '' : '시세 서버에 연결하지 못했어요. 잠시 후 다시 눌러 주세요. 계속 안 되면 맥북 시세 파일로 올려 주세요.'));
   }
+  // 느린 동기화(정비소 백테스팅용 보유 종목 10년 시세 · 배당): 화면을 막지 않고 뒤에서, 하루 한 번 꼴로
+  slowSync() {
+    if (!this.pxSyncAvail() || this._slowBusy) return; this._slowBusy = true;
+    const fin = () => { this._slowBusy = false; try { window.localStorage.removeItem('hmm_slow_pending'); } catch (e) { } };
+    Promise.resolve().then(() => this.btAuto(false)).catch(() => { }).then(() => this.divSync(false)).catch(() => { }).then(fin, fin);
+  }
+  slowSyncBoot() { if (!this.pxSyncAvail() || window.__hmmSlowBoot) return; window.__hmmSlowBoot = 1; let pend = false; try { pend = window.localStorage.getItem('hmm_slow_pending') === '1'; } catch (e) { } setTimeout(() => this.slowSync(), pend ? 2500 : 6000); }
   pxSyncAuto() { if (!this.pxSyncAvail() || window.__hmmAutoSync) return; window.__hmmAutoSync = 1; setTimeout(() => { if (Date.now() - this.pxSyncT() < 3600e3) return; this.pxSync(true); }, 1200); }
   // ================= 백테스팅용 장기 시세: 정비소 보유 종목을 그대로 (/api/history) =================
   btAutoTickers() { this.shopLoad(); const t = ['SPY']; (this.state.shop.rows || []).forEach((r) => { const k = String(r.t || '').trim().toUpperCase(); if (k && (parseFloat(r.q) || 0) > 0 && /^[A-Z0-9][A-Z0-9.\-]{0,9}$/.test(k) && t.indexOf(k) < 0) t.push(k); }); return t; }
@@ -4724,7 +4730,7 @@ class Component extends DCLogic {
     const gv = this.state.game.view, pg = this.state.page;
     const mkey = pg === 'game' ? (gv === 'sleep' ? 'none' : gv === 'life' ? 'life' : 'arcade') : pg === 'home' ? 'home' : pg === 'dash' ? 'dash' : pg === 'shop' ? 'shop' : pg === 'cycle' ? 'dash' : pg === 'tut' || pg === 'start' ? 'tut' : 'title';
     if (!this.AU || this.AU.want !== mkey || !this.AU.timer) this.auMusic(mkey);
-    this.setLoad(); this.syncInit(); this.pxSyncAuto(); try { const P0 = this.plLoad(); if (P0.date && P0.lim) this.state.ddLimit = P0.lim; } catch (e) { }
+    this.setLoad(); this.syncInit(); this.pxSyncAuto(); this.slowSyncBoot(); try { const P0 = this.plLoad(); if (P0.date && P0.lim) this.state.ddLimit = P0.lim; } catch (e) { }
     if (!this._dwLoaded) { this._dwLoaded = true; try { const raw = window.localStorage && window.localStorage.getItem('hmm_dash_w_v1'); if (raw) { const d = JSON.parse(raw); if (d && d.w) { this.buildData(d.w); this.state.applied = d.w; this.state.preset = d.p || null; this.state.form = Object.assign({}, this.state.form, { wt: Object.assign({}, d.w) }); } } } catch (e) { } }
     { const js = JSON.stringify({ w: this.state.applied, p: this.state.preset }); if (js !== this._dwSaved) { this._dwSaved = js; try { window.localStorage && window.localStorage.setItem('hmm_dash_w_v1', js); } catch (e) { } } }
     if (this._setPreset) { const p = this.presets.find((x) => x.id === this._setPreset); this._setPreset = null; if (p) { const w = Object.assign({}, p.w); this.buildData(w); this.state.applied = w; this.state.preset = p.id; this.state.form = Object.assign({}, this.state.form, { wt: Object.assign({}, w) }); } }
