@@ -52,16 +52,27 @@ async function quote(s){
  return {s,d,v,src,p:prev?(v/prev-1)*100:null}
 }
 const QERR=[]
-async function quotes(syms){QERR.length=0;const T=Date.now(),out=new Map(),us=syms.filter(s=>!kr(s))
+async function quotes(syms){QERR.length=0;const T=Date.now(),out=new Map(),us=syms.filter(s=>!kr(s)),left=()=>8200-(Date.now()-T)
  const put=(s,rows,src)=>{rows=rows.filter(([d,v])=>d&&v>0&&Date.parse(d)>Date.now()-10*864e5&&Date.parse(d)<Date.now()+864e5).sort();if(!rows.length||out.has(s))return;const [d,v]=rows.at(-1),prev=rows.at(-2)?.[1];out.set(s,{s,d,v:+(+v).toFixed(4),src,p:prev?(v/prev-1)*100:null})}
- if(us.length)for(const host of ['query1','query2']){const need=us.filter(s=>!out.has(s));if(!need.length)break
-  try{const r=await j('https://'+host+'.finance.yahoo.com/v8/finance/spark?symbols='+need.map(s=>encodeURIComponent(s.replace('.','-'))).join(',')+'&range=5d&interval=1d',3500,{'User-Agent':UA['User-Agent']})
-   const list=r?.spark?.result?r.spark.result.map(x=>({s:x.symbol,m:x.response?.[0]})):Object.entries(r||{}).map(([s,x])=>({s,m:{timestamp:x.timestamp,meta:{currency:'USD'},indicators:{quote:[{close:x.close}]}}}))
-   for(const {s:ys,m} of list){const s=need.find(k=>k.replace('.','-')===ys);if(!s||!m?.timestamp)continue;if(m.meta?.currency&&m.meta.currency!=='USD')continue;const c=m.indicators?.quote?.[0]?.close||[];put(s,m.timestamp.map((t,i)=>[iso(new Date((t-14400)*1000)),c[i]]),'Yahoo Finance')}
-  }catch(e){QERR.push(host+' spark '+String(e&&e.message||e))}}
- {const need=us.filter(s=>!out.has(s));if(need.length)try{const r=await fetch('https://stooq.com/q/l/?s='+need.map(s=>s.toLowerCase().replace('.','-')+'.us').join('+')+'&f=sd2c&h&e=csv',{headers:{'User-Agent':UA['User-Agent']},signal:deadline(3500)});const t=await r.text()
-  for(const line of t.split(/\r?\n/).slice(1)){const [ys,d,c]=line.split(',');const s=need.find(k=>k.toLowerCase().replace('.','-')+'.us'===String(ys||'').toLowerCase());if(s&&/^\d{4}-\d{2}-\d{2}$/.test(d))put(s,[[d,+c]],'Stooq')}}catch(e){QERR.push('stooq '+String(e&&e.message||e))}}
- for(const s of syms){if(out.has(s))continue;if(Date.now()-T>6500){QERR.push(s+' skipped');continue}try{const q=await quote(s);if(q)out.set(s,q);else QERR.push(s+' none')}catch(e){QERR.push(s+' '+String(e&&e.message||e))}}
+ const miss=()=>us.filter(s=>!out.has(s))
+ // 1) CNBC 한 번에
+ if(miss().length)try{const r=await j('https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='+miss().map(encodeURIComponent).join('%7C')+'&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json',3000,{'User-Agent':UA['User-Agent'],Accept:'application/json'})
+  let L=r?.FormattedQuoteResult?.FormattedQuote||[];if(!Array.isArray(L))L=[L]
+  for(const x of L){const s=miss().find(k=>k===String(x.symbol||'').toUpperCase());const v=num(x.last),d=String(x.last_time||'').slice(0,10),cp=num(String(x.change_pct||'').replace('%',''));if(s&&v>0&&/^\d{4}-\d{2}-\d{2}$/.test(d)){put(s,[[d,v]],'CNBC');if(out.has(s)&&Number.isFinite(cp))out.get(s).p=cp}}
+  if(!L.length)QERR.push('cnbc empty')}catch(e){QERR.push('cnbc '+String(e&&e.message||e))}
+ // 2) 야후 spark 한 번에
+ if(miss().length)try{const need=miss(),r=await j('https://query2.finance.yahoo.com/v8/finance/spark?symbols='+need.map(s=>encodeURIComponent(s.replace('.','-'))).join(',')+'&range=5d&interval=1d',2500,{'User-Agent':UA['User-Agent']})
+  const list=r?.spark?.result?r.spark.result.map(x=>({s:x.symbol,m:x.response?.[0]})):Object.entries(r||{}).map(([s,x])=>({s,m:{timestamp:x.timestamp,meta:{currency:'USD'},indicators:{quote:[{close:x.close}]}}}))
+  for(const {s:ys,m} of list){const s=need.find(k=>k.replace('.','-')===ys);if(!s||!m?.timestamp)continue;if(m.meta?.currency&&m.meta.currency!=='USD')continue;const c=m.indicators?.quote?.[0]?.close||[];put(s,m.timestamp.map((t,i)=>[iso(new Date((t-14400)*1000)),c[i]]),'Yahoo Finance')}
+ }catch(e){QERR.push('spark '+String(e&&e.message||e))}
+ // 3) Stooq 한 번에
+ if(miss().length)try{const need=miss(),r=await fetch('https://stooq.com/q/l/?s='+need.map(s=>s.toLowerCase().replace('.','-')+'.us').join('+')+'&f=sd2c&h&e=csv',{headers:{'User-Agent':UA['User-Agent']},signal:deadline(2500)});const t=await r.text();let hit=0
+  for(const line of t.split(/\r?\n/).slice(1)){const [ys,d,c]=line.split(',');const s=need.find(k=>k.toLowerCase().replace('.','-')+'.us'===String(ys||'').toLowerCase());if(s&&/^\d{4}-\d{2}-\d{2}$/.test(d)){put(s,[[d,+c]],'Stooq');hit++}}
+  if(!hit)QERR.push('stooq '+r.status+' '+t.slice(0,60).replace(/\s+/g,' '))}catch(e){QERR.push('stooq '+String(e&&e.message||e))}
+ // 4) 남은 것: 야후 차트를 하나씩(호스트 번갈아), 그다음 기존 방식
+ let h=0;for(const s of syms){if(out.has(s))continue;if(left()<1200){QERR.push(s+' skipped');continue}
+  if(!kr(s))try{const sym=s.replace('.','-'),r=(await j('https://'+(h++%2?'query1':'query2')+'.finance.yahoo.com/v8/finance/chart/'+sym+'?interval=1d&range=5d',Math.min(2500,left()-500),{'User-Agent':UA['User-Agent']})).chart.result[0];if(r.meta.currency==='USD'){const c=r.indicators.quote[0].close;put(s,r.timestamp.map((t,i)=>[iso(new Date((t-14400)*1000)),c[i]]),'Yahoo Finance')}}catch(e){QERR.push(s+' chart '+String(e&&e.message||e))}
+  if(!out.has(s)&&(kr(s)||left()>4000))try{const q=await quote(s);if(q)out.set(s,q);else QERR.push(s+' none')}catch(e){QERR.push(s+' '+String(e&&e.message||e))}}
  return syms.map(s=>out.get(s)).filter(Boolean)}
 async function fxRate(){
  for(let url of ['https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW','https://api.frankfurter.app/latest?from=USD&to=KRW']){
