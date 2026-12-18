@@ -453,7 +453,7 @@ ${BUSY?'<div class="bub bot typ" role="status" aria-label="읽는 중"><i></i><i
 const slot=a=>{const v=val(a),t=total();return `<button class="slot" data-edit="${esc(a.id)}"><span class="ic">${(KIND[a.kind]||KIND.etc)[1]}</span><span class="nm"><b>${esc(label(a))}${a.acct?`<span class="chip">${esc(a.acct)}</span>`:''}</b><small>${a.ticker&&a.name!==a.ticker?esc(a.name)+' · ':''}${isAmt(a)?(KIND[a.kind]||KIND.etc)[0]:qtxt(a)+(a.price!=null?' × '+px(a):'')}</small></span><span class="vl">${v==null?'<b class="need">가격 필요</b>':`<b class="num">${won(v)}원</b>${a.avg&&a.price!=null&&!isAmt(a)?`<small class="num ${a.price>=a.avg?'gain':'loss'}">${(a.price>=a.avg?'+':'−')+Math.abs((a.price/a.avg-1)*100).toFixed(1)}%</small>`:`<small class="num">${t?(v/t*100).toFixed(0):0}%</small>`}`}</span><span class="editBadge">수정</span></button>`};
 V.stat=()=>{const t=total(),lv=Math.floor(t/1e7),g=S.group,need=S.assets.filter(a=>a.ticker&&a.price==null).length;
 const kinds=Object.keys(KIND).map(k=>({k,v:S.assets.filter(a=>a.kind===k).reduce((p,a)=>p+(val(a)||0),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
-let groups;if(g==='wheel')groups=WH.map(w=>({n:w,d:WD[w],c:WC[w],it:S.assets.filter(a=>a.wheel===w),keep:1})).concat([{n:'미분류',c:'var(--c0)',it:S.assets.filter(a=>!a.wheel)}]);
+let groups;if(g==='wheel')groups=WH.map(w=>({n:w,d:WD[w],c:WC[w],it:S.assets.filter(a=>a.wheel===w),keep:1})).concat([{n:'미분류',c:'var(--c0)',it:S.assets.filter(a=>!a.wheel&&!SEP(a))},{n:'IRP · 사륜구동과 별도',c:'#8a8f98',it:S.assets.filter(a=>SEP(a)),sep:1}]);
 else if(g==='kind')groups=Object.keys(KIND).map(k=>({n:KIND[k][0],it:S.assets.filter(a=>a.kind===k)}));
 else{const ac=[...new Set(S.assets.map(a=>a.acct||''))].sort((a,b)=>(a==='')-(b==='')||a.localeCompare(b));groups=ac.map(n=>({n:n||'계좌를 말하지 않은 것',it:S.assets.filter(a=>(a.acct||'')===n)}))}
 const B=S.assets.filter(a=>a.avg&&a.price!=null&&!isAmt(a)),cost=B.reduce((p,a)=>p+a.qty*a.avg*(a.cur==='USD'?S.fx:1),0),cur=B.reduce((p,a)=>p+val(a),0)
@@ -462,7 +462,7 @@ return `<div class="st"><div class="row"><b class="pt">차고${S.demo?' · 예�
 ${need?'<button class="lnk" data-quotes>현재가 '+need+'건이 합계에서 빠졌어요 ›</button>':''}
 <details class="fold"><summary>섹터 비중</summary><div class="inner">${sectorBlock()||"자산을 먼저 등록해 주세요."}</div></details><details class="fold"><summary>평가액과 수익 추이</summary><div class="inner"><div class="row"><b class="lv">${S.assets.some(x=>x.price==null)?"가격 입력분 평가액":"총 평가자산"}</b><button class="lnk" data-manage>자산 추가·수정 ›</button></div><p class="big num">${amt(t)}</p>${cost?`<div><b class="${cur>=cost?'gain':'loss'} num">${(cur>=cost?'+':'−')+won(Math.abs(cur-cost))}원 (${(cur>=cost?'+':'−')+Math.abs((cur/cost-1)*100).toFixed(2)}%)</b> <span class="sub">현재가와 평단이 있는 종목 기준</span></div>`:''}${principal()}${S.assets.some(x=>x.price==null)?'':chartSvg()}</div></details>${S.assets.length?`<div class="seg" role="group" aria-label="묶어 보기">${[['wheel','바퀴별'],['kind','종류별'],['acct','계좌별']].map(x=>`<button data-group="${x[0]}" aria-pressed="${g===x[0]}">${x[1]}</button>`).join('')}</div>
 <div class="row" style="justify-content:flex-end;margin:-4px 2px"><button class="lnk" data-gall>${groups.filter(G=>G.keep||G.it.length).some(G=>!(S.gf&&S.gf[g+':'+G.n]))?'모두 접기':'모두 펼치기'}</button></div>
-${groups.filter(G=>G.keep||G.it.length).map(G=>{const v=G.it.reduce((p,a)=>p+(val(a)||0),0);const gk=g+':'+G.n,op=!(S.gf&&S.gf[gk]);return `<details class="card grp gfold" data-gk="${esc(gk)}"${op?' open':''}><summary><h2>${G.c?`<i class="dot" style="background:${G.c}"></i>`:''}${esc(G.n)}<small class="num">${g==='wheel'?drivePct()[G.keep?WH.indexOf(G.n):4]:t?(v/t*100).toFixed(1):0}% · ${won(v)}원</small><span class="gchev" aria-hidden="true"></span></h2></summary>${G.it.length?G.it.slice().sort((a,b)=>(val(b)||0)-(val(a)||0)).map(slot).join(''):`<div class="empty">비어 있는 칸 · ${esc(G.d||'')}</div>`}</details>`}).join('')}`
+${groups.filter(G=>G.keep||G.it.length).map(G=>{const v=G.it.reduce((p,a)=>p+(val(a)||0),0);const gk=g+':'+G.n,op=!(S.gf&&S.gf[gk]);return `<details class="card grp gfold" data-gk="${esc(gk)}"${op?' open':''}><summary><h2>${G.c?`<i class="dot" style="background:${G.c}"></i>`:''}${esc(G.n)}<small class="num">${g==='wheel'?(G.sep?(t?(v/t*100).toFixed(1):0):drivePct()[G.keep?WH.indexOf(G.n):4]):t?(v/t*100).toFixed(1):0}% · ${won(v)}원</small><span class="gchev" aria-hidden="true"></span></h2></summary>${G.it.length?G.it.slice().sort((a,b)=>(val(b)||0)-(val(a)||0)).map(slot).join(''):`<div class="empty">비어 있는 칸 · ${esc(G.d||'')}</div>`}</details>`}).join('')}`
 :`<section class="card"><div class="empty">아직 등록된 자산이 없어요.<br>대화에서 가진 자산을 말해 주세요.</div><button class="btn" data-go="chat">상담으로 시작하기</button></section>`}
 <button class="btn ghost" data-import-action="start">파일에서 자산 가져오기</button><p class="sub"><b data-sync>${STXT[SYNC]}</b> · ${storageLabel()}</p></div>`};
 const MK=[['spx','S&P 500'],['ndx','나스닥 100'],['kospi','코스피'],['us10y','미국 10년 금리'],['usdkrw','원/달러 환율']];
@@ -589,8 +589,9 @@ const tabs=`<div class="period">${['1일','1주','1개월','3개월','1년','전
 if(v.length<2)return `<p class="sub" style="padding:34px 0;text-align:center">자산을 넣은 날이 이틀 이상 쌓이면 이 기간의 변화가 그려져요.</p>`+tabs;
 const lo=Math.min(...v),rg=Math.max(...v)-lo||1,pts=v.map((x,i)=>[(i*688/(v.length-1)+6).toFixed(1),(160-(x-lo)*140/rg).toFixed(1)]),ln=pts.map(p=>p.join(',')).join(' ');
 return `<svg class="chart" viewBox="0 0 700 180" preserveAspectRatio="none" role="img" aria-label="총 평가자산 변화"><defs><linearGradient id="cg" x2="0" y2="1"><stop stop-color="var(--acc)" stop-opacity=".24"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>${[40,95,150].map(y=>`<path d="M6 ${y}h688" stroke="var(--line)" stroke-dasharray="4 5"/>`).join('')}<polygon points="6,180 ${ln} 694,180" fill="url(#cg)"/><polyline points="${ln}" stroke="var(--acc)" fill="none" stroke-linejoin="round" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`+tabs}
+const SEP=a=>/IRP|퇴직연금|연금저축/i.test(a&&a.acct||''),sepVal=()=>S.assets.reduce((n,a)=>n+(SEP(a)?(val(a)||0):0),0),total4=()=>Math.max(0,total()-sepVal())
 function drivePct(){
- const t=total(),values=WH.map(k=>S.assets.reduce((n,a)=>n+(a.wheel===k?(val(a)||0):0),0))
+ const t=total4(),values=WH.map(k=>S.assets.reduce((n,a)=>n+(a.wheel===k&&!SEP(a)?(val(a)||0):0),0))
  values.push(Math.max(0,t-values.reduce((a,b)=>a+b,0)))
  const parts=values.map(v=>t?v/t*1000:0),ticks=parts.map(Math.floor)
  if(t)for(const i of [0,1,2,3,4].sort((a,b)=>(parts[b]-ticks[b])-(parts[a]-ticks[a])).slice(0,1000-ticks.reduce((a,b)=>a+b,0)))ticks[i]++
@@ -601,7 +602,7 @@ V.home=()=>{
  const t=total(),r=service(),miss=S.assets.filter(a=>a.price==null).length,l=S.live||{},w=r.rows.slice().sort((a,b)=>Math.abs(b.pct-b.goal)-Math.abs(a.pct-a.goal))[0]
  const gap=w.pct-w.goal
  const note=miss?'현재가 '+miss+'건이 합계에서 빠졌어요':r.other?'바퀴를 정하지 않은 자산 '+r.other+'건':!t?'보유 수량과 가격을 확인하세요':Math.abs(gap)<.05?'네 바퀴 모두 목표 비중과 일치해요':w.name+' 비중이 목표보다 '+Math.abs(gap).toFixed(1)+'%p '+(gap>0?'높아요':'낮아요')
- const labels=drivePct(),share=x=>t?100*x.amount/t:0,other=t?Math.max(0,100*(t-r.sum)/t):0
+ const t4=total4(),sv=t-t4,labels=drivePct(),share=x=>t4?100*x.amount/t4:0,other=t4?Math.max(0,100*(t4-r.sum)/t4):0
  const colors=['#ff7452','#5599ef','#42bd9e','#b196ed']
  return `<div class="st minimal">
  <header class="row"><b class="pt">헬로! Mr.마켓</b><button class="ecoMini" data-peace="${S.calm?'off':'on'}" aria-label="ECO 드라이빙 모드 ${S.calm?'끄기':'켜기'}">${leaf} ECO${S.calm?' 끄기':''}</button></header>
@@ -609,7 +610,7 @@ V.home=()=>{
  <section class="four"><div class="row"><b>사륜구동 비중</b><button class="lnk" data-go="garage">월간 정비소 ›</button></div>
  <div class="driveBar" aria-hidden="true">${r.rows.map((x,i)=>'<i style="width:'+share(x)+'%;background:'+colors[i]+'"></i>').join('')}</div>
  <div class="driveKeys">${r.rows.map((x,i)=>'<div><small><i style="background:'+colors[i]+'"></i>'+x.name+'</small><b>'+(t?labels[i]+'%':'—')+'</b></div>').join('')}</div>
- ${other>0.0001?'<small class="sub"><i class="unassigned"></i>미분류 '+labels[4]+'% · 전체 평가액 기준</small>':''}
+ ${other>0.0001?'<small class="sub"><i class="unassigned"></i>미분류 '+labels[4]+'% · IRP 제외 평가액 기준</small>':''}${sv>0?'<small class="sub">IRP '+amt(sv)+'은 사륜구동과 따로 계산해요</small>':''}
  <button class="cue" ${miss?'data-quotes':r.other||!t?'data-manage':'data-go="garage"'}>${note}<span>›</span></button></section>
  <div class="duo"><button data-go="mkt"><svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l5-6 4 3 6-8"/></svg>시장 브리핑</button><button data-go="chat"><svg viewBox="0 0 24 24"><path d="M6 4h12q3 0 3 3v8q0 3-3 3h-7l-6 3v-3q-2 0-2-3V7q0-3 3-3Z M8 10h8M8 14h4"/></svg>Mr.마켓 챗</button></div>
  ${S.demo?'<button class="lnk" data-demo="1">예시 체험 종료</button>':''}
@@ -775,7 +776,7 @@ else if(d.wh!==undefined){editDraft.wheel=d.wh||null;sin.querySelectorAll('[data
 },true)
 
 const openSheet=editorStart,closeSheet=editorFinish;
-function render(keep){if(EDIT)return;if(keep&&page==='classic'&&!calm()&&document.getElementById('clf'))return;applyTheme();const brandEl=document.getElementById('feedBrand');if(brandEl)brandEl.textContent=brand();window.bayObserver?.disconnect();document.querySelector('.shot[data-id="tape"]')?._player?.stop();if(calm()){DS.play=0;cancelAnimationFrame(DS.raf)}const y=scrollY,folds=keep?Array.from(document.querySelectorAll('.fold')).map(x=>x.open):[];document.getElementById('app').innerHTML=calm()?quietView():(revealed?'<div class="hideNow"><button class="lnk" data-hide-now="1">지금 가리기</button><button class="ecoOff" data-peace="off">ECO 끄기</button></div>':'')+V[page]();document.body.dataset.page=page;document.querySelectorAll('.fold').forEach((x,i)=>x.open=!!folds[i]);document.querySelectorAll('nav [data-go]').forEach(b=>{(b.dataset.go==='my'?(page==='chat'||page==='stat'||page==='garage'||page==='life'||page==='dash'):b.dataset.go===page)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+function render(keep){if(EDIT)return;autoWheel();if(keep&&page==='classic'&&!calm()&&document.getElementById('clf'))return;applyTheme();const brandEl=document.getElementById('feedBrand');if(brandEl)brandEl.textContent=brand();window.bayObserver?.disconnect();document.querySelector('.shot[data-id="tape"]')?._player?.stop();if(calm()){DS.play=0;cancelAnimationFrame(DS.raf)}const y=scrollY,folds=keep?Array.from(document.querySelectorAll('.fold')).map(x=>x.open):[];document.getElementById('app').innerHTML=calm()?quietView():(revealed?'<div class="hideNow"><button class="lnk" data-hide-now="1">지금 가리기</button><button class="ecoOff" data-peace="off">ECO 끄기</button></div>':'')+V[page]();document.body.dataset.page=page;document.querySelectorAll('.fold').forEach((x,i)=>x.open=!!folds[i]);document.querySelectorAll('nav [data-go]').forEach(b=>{(b.dataset.go==='my'?(page==='chat'||page==='stat'||page==='garage'||page==='life'||page==='dash'):b.dataset.go===page)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
 if(!calm()&&page==='chat'){scrollTo(0,document.body.scrollHeight);const c=document.getElementById('chT');if(c){c.value=DRAFT;if(S.chat.length>2&&!BUSY&&document.activeElement===document.body&&window.__typed)c.focus({preventScroll:true})}}else scrollTo(0,keep?y:0);feedInit();if(!calm()&&page==='dash')dashInit();if(!calm()&&page==='classic')classicInit();if(!H&&!calm()&&['dash','shorts','mkt'].includes(page))loadWeekly()}
 let MYP=null;const go=p=>{if(page==='life')document.getElementById('originalGame')?.contentWindow?.__dcComp?.persist?.();if(p==='my')p='stat';if(p==='chat'||p==='stat')MYP=p;if(page==='dash'){DS.play=0}if(!calm()&&p==='chat'&&!curQ()&&!BUSY&&QK.some(k=>S.me[k]==null)){nextQ();save()}page=p;ARM=0;render();if(p==="dash")histRefresh()};
 document.addEventListener('click',async e=>{if(e.target===sheet){DET?closeDet():closeSheet();return}if(DET){const x=e.target.closest('[data-close],[data-go]');if(x){const g=x.dataset.go,gt=!!sin.querySelector('.gtbox');closeDet();if(g)go(g);else if(gt)render(true)}return}const b=e.target.closest('[data-go],[data-say],[data-undo],[data-edit],[data-group],[data-new],[data-px],[data-wipe],[data-close],[data-del],[data-qs],[data-wh],[data-ans],[data-mkt],[data-shuf],[data-open],[data-ex],[data-per],[data-demo],[data-theme-t],[data-theme-s]');if(!b)return;const d=b.dataset,a=EDIT&&S.assets.find(x=>x.id===EDIT);
@@ -910,7 +911,17 @@ UNDO=JSON.stringify({a:S.assets,g:S.group,q:S.seq});S.chat.forEach(m=>delete m.u
 let lines=applyOps({ops});for(let op of ops){let a=op.id?S.assets.find(a=>a.id===op.id):null;if(a){if(!op.avg)a.avg=null;if(!op.price)a.price=null}}
 closeDet();proposal=null;assistant.clear();S.chat.push({r:'bot',t:'저장했어요. 가격 입력분 평가액은 '+amt(total())+'이에요.',ch:lines,u:1,st:1,qs:['계좌 진단','수익 기여도','사륜구동 분석']});save();render()
 }
-function myAnswer(q){const Q=q.replace(/\s+/g,'').toLowerCase(),t=total(),P=drivePct(),pc=w=>+P[WH.indexOf(w)],W=v=>won(Math.abs(v))+'원',QS=['사륜구동 비중','리밸런싱','오늘 시장','배당','가격 빠진 종목']
+const AWMAP={'코어':['SPY','QQQ','VOO','IVV','VTI','QQQM','SPLG','VT','DIA','133690','360750','379800','379810','381170','367380','069500','102110'],'방어':['SGOV','BIL','SHV','SHY','TLT','IEF','BND','AGG','IAU','GLD','GLDM','449170','KOFR','411060','453850'],'인컴':['SCHD','JEPQ','JEPI','DIVO','DGRO','VIG','QYLD','458730','441640']}
+function autoWheel(){if(S.demo||!S.assets||!S.assets.length)return;let ch=0;const by={};for(const a of S.assets)if(a.wheel&&a.ticker)(by[a.ticker]=by[a.ticker]||{})[a.wheel]=1
+ for(const a of S.assets){if(SEP(a)){if(a.wa&&a.wheel){a.wheel=null;ch++}continue}if(a.wheel||a.wa)continue;let w=null;const k=a.ticker&&by[a.ticker]?Object.keys(by[a.ticker]):[];if(k.length===1)w=k[0]
+  if(!w&&a.ticker){const t=String(a.ticker).toUpperCase();for(const [x,L] of Object.entries(AWMAP))if(L.includes(t))w=x}
+  if(!w&&/금현물|KRX금|골드|국채|단기채|KOFR|CD금리|머니마켓|MMF/i.test(a.name||''))w='방어'
+  if(!w&&/S&P|나스닥100|NASDAQ100|코스피200/i.test(a.name||'')&&!/채권혼합/.test(a.name||''))w='코어'
+  if(!w&&(a.kind==='gold'))w='방어'
+  if(!w&&a.kind==='us'&&a.ticker&&/^[A-Z.]{1,5}$/.test(a.ticker)&&!/ETF/i.test(a.name||''))w='전략'
+  if(w){a.wheel=w;a.wa=1;ch++}}
+ if(ch)save()}
+function myAnswer(q){const Q=q.replace(/\s+/g,'').toLowerCase(),t=total4(),P=drivePct(),pc=w=>+P[WH.indexOf(w)],W=v=>won(Math.abs(v))+'원',QS=['사륜구동 비중','리밸런싱','오늘 시장','배당','가격 빠진 종목']
 if(/^(안녕|하이|hi|hello|반가|헬로)/.test(Q))return {msg:'안녕하세요! 이 앱 안에서는 내 계좌 숫자로 답해요. 아래처럼 물어보세요.',qs:QS}
 if(/도움|뭐할수|뭘할수|뭐물어|기능|사용법|뭐해줘/.test(Q))return {msg:'이런 걸 물어볼 수 있어요.\n· 사륜구동 비중과 목표 비교\n· 목표에 맞추려면 얼마씩 사고팔아야 하는지\n· 오늘 시장(VIX·낙폭·환율·금리)\n· 예상 배당\n· 가격이 빠진 종목\n· "애플 10주 평단 180달러"처럼 종목 추가',qs:QS}
 if(!SMP&&/시장|증시|오늘|vix|공포|환율|금리|낙폭|비싸|싸|뉴스|분위기/.test(Q)){const m=gtData(),f=(k,u)=>m[k]&&Number.isFinite(m[k].v)?(+m[k].v).toFixed(k==='vix'?1:2).replace(/\.?0+$/,'')+(u||''):'-',v=m.vix?.v,dd=m.dd?.v,n=(S.live?.news||[])[0]
@@ -919,7 +930,7 @@ if(!SMP&&/시장|증시|오늘|vix|공포|환율|금리|낙폭|비싸|싸|뉴스
 if(!t)return null
 if(/리밸런|맞추|맞출|조정|얼마나사|얼마나팔|뭘사|뭐사|뭘팔|뭐팔/.test(Q)){const L=WH.map(w=>{const d=(target(w)-pc(w))/100*t;return '· '+w+' '+pc(w)+'% → 목표 '+target(w)+'% : '+(Math.abs(d)<t*.005?'거의 맞아요':d>0?'약 '+W(d)+' 더 필요':'약 '+W(d)+' 많아요')}),un=+P[4]
  return {msg:'네 바퀴를 목표에 맞추려면\n'+L.join('\n')+(un>0?'\n\n미분류가 '+un+'%(약 '+W(un/100*t)+') 있어요. 차고에서 바퀴를 먼저 정하면 계산이 정확해져요.':'')+'\n\n현재가 기준 참고 계산이에요. 사고팔지는 직접 판단하세요.',qs:['사륜구동 비중','가격 빠진 종목']}}
-if(/비중|사륜|바퀴|코어|방어|인컴|전략|미분류|포트폴리오|구성/.test(Q)){const un=+P[4];return {msg:'사륜구동 비중 (전체 평가액 '+W(t)+' 기준)\n'+WH.map(w=>'· '+w+' '+pc(w)+'% (목표 '+target(w)+'%, '+(pc(w)-target(w)>=0?'+':'')+(pc(w)-target(w)).toFixed(1)+'%p)').join('\n')+(un>0?'\n· 미분류 '+un+'%':''),qs:['리밸런싱','오늘 시장']}}
+if(/비중|사륜|바퀴|코어|방어|인컴|전략|미분류|포트폴리오|구성/.test(Q)){const un=+P[4];return {msg:'사륜구동 비중 (IRP 제외 평가액 '+W(t)+' 기준)\n'+WH.map(w=>'· '+w+' '+pc(w)+'% (목표 '+target(w)+'%, '+(pc(w)-target(w)>=0?'+':'')+(pc(w)-target(w)).toFixed(1)+'%p)').join('\n')+(un>0?'\n· 미분류 '+un+'%':''),qs:['리밸런싱','오늘 시장']}}
 if(/배당|분배금|월배당|현금흐름/.test(Q)){const D=S.assets.filter(a=>typeof a.dy==='number'&&a.dy>0&&val(a)).map(a=>[label(a),val(a)*a.dy/100]).sort((a,b)=>b[1]-a[1]),yr=D.reduce((p,x)=>p+x[1],0)
  return yr>0?{msg:'예상 배당(세전) 연 약 '+W(yr)+', 한 달 평균 약 '+W(yr/12)+'\n'+D.slice(0,5).map(x=>'· '+x[0]+' '+W(x[1])).join('\n')+'\n\n배당률이 들어간 '+D.length+'개 종목 기준이에요.',qs:['사륜구동 비중']}:{msg:'아직 배당률이 들어간 종목이 없어요. 시세가 갱신되면 채워지거나, 차고에서 종목을 눌러 배당률을 넣을 수 있어요.',qs:['가격 빠진 종목']}}
 if(/가격필요|가격없|가격빠|빠진|미수신|시세|업데이트|갱신/.test(Q)){const M=S.assets.filter(a=>a.ticker&&a.price==null);return {msg:M.length?'현재가가 없어 합계에서 빠진 종목 '+M.length+'개\n'+[...new Set(M.map(label))].join(', ')+'\n\n앱을 열 때와 켜 둔 동안 15분마다 시세를 다시 받아요. 계속 비어 있으면 차고 → 가격·환율 수정에서 직접 넣을 수 있어요.':'모든 종목에 현재가가 들어 있어요.'+(S.live?.time?' 마지막 조회 '+new Date(S.live.time).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):''),qs:['사륜구동 비중']}}
@@ -1051,7 +1062,7 @@ return `<button class="driveHero" data-open="lift"><small>4WD　 /　 ${monthKey
 const monthKey=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}).slice(0,7)
 const budget=()=>Math.max(0,Math.round(+S.me.monthly||0))
 function service(goals=WH.map(target),cash=budget()){
-const rows=WH.map((name,i)=>{const items=S.assets.filter(x=>x.wheel===name)
+const rows=WH.map((name,i)=>{const items=S.assets.filter(x=>x.wheel===name&&!SEP(x))
 return {name,items,goal:goals[i],amount:items.reduce((n,x)=>n+(val(x)||0),0)}})
 const sum=rows.reduce((n,w)=>n+w.amount,0)
 let pool=0
@@ -1059,7 +1070,7 @@ for(const w of rows){w.pct=sum?w.amount/sum*100:0;w.gap=w.goal*sum/100-w.amount;
 let remain=cash
 for(const w of rows){w.buy=pool?Math.floor(w.need/pool*cash):0;remain-=w.buy}
 for(const w of [...rows].sort((a,b)=>b.need-a.need))if(remain>0&&w.need){w.buy++;remain--}
-return {rows,sum,cash,missing:S.assets.filter(x=>WH.includes(x.wheel)&&x.price==null).length,other:S.assets.filter(x=>!WH.includes(x.wheel)).length}}
+return {rows,sum,cash,missing:S.assets.filter(x=>WH.includes(x.wheel)&&x.price==null).length,other:S.assets.filter(x=>!WH.includes(x.wheel)&&!SEP(x)).length}}
 function wheelInfo(i,r){
 const w=r.rows[i]
 return `<div class="row"><b style="color:${paint[i]}">${w.name} · ${w.items.length}건</b><strong>${amt(w.amount)}</strong></div>${!r.sum?'바퀴와 현재가를 입력하세요':r.missing?'가격 누락 · 조정액 계산 보류':Math.abs(w.gap)<.5?'목표와 일치':('목표보다 '+Math.abs(w.pct-w.goal).toFixed(1)+'%p '+(w.gap>0?'부족':'초과')+' · '+amt(Math.abs(w.gap)))}`}
